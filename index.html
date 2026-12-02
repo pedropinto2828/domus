@@ -426,6 +426,7 @@
                     <button type="button" class="scenario-chip" data-scenario="heatSoon">🌡️ Vem calor</button>
                     <button type="button" class="scenario-chip" data-scenario="careNoMotion">👵 Ninguém se mexe há horas</button>
                     <button type="button" class="scenario-chip" data-scenario="coldHouse">🥶 Casa fria</button>
+                    <button type="button" class="scenario-chip" id="simHelpButton">🔴 Botão de ajuda da casa</button>
                     <button type="button" class="scenario-chip" data-scenario="gasLeak">🔥 Fuga de gás</button>
                     <button type="button" class="scenario-chip" data-scenario="emptyTank">💧 Depósito vazio</button>
                     <button type="button" class="scenario-chip" data-scenario="gateOpen">🚗 Portão esquecido aberto</button>
@@ -891,6 +892,7 @@
                     <label class="connection-field">Casa quente acima de (°C)<input id="careMaxTemp" type="number" min="24" max="40" step="0.5"></label>
                     <label class="connection-field">Humidade alta acima de (%)<input id="careMaxHumidity" type="number" min="40" max="95" step="1"></label>
                 </div>
+                <label class="settings-check"><input id="careFast" type="checkbox"> <strong>Modo apresentação:</strong> avisos 60 vezes mais rápidos (1 hora sem movimento passa a 1 minuto, 30 minutos de frio passam a 30 segundos). Ligar só para mostrar a casa; desligar depois.</label>
                 <p class="settings-help">Frio ou calor: avisa se durar 30 minutos. Humidade: avisa se durar 2 horas. De noite e no modo Ausente, a falta de movimento não gera aviso. O botão <strong>🆘 Pedir ajuda</strong> do Início, e as frases "preciso de ajuda" ou "socorro" ao Telegram ou à Siri, avisam logo a família.</p>
                 <h3>Lembretes diários</h3>
                 <div class="care-reminders">
@@ -1087,13 +1089,13 @@
     </div>
     </main>
     <script src="app.js"></script>
-    <script src="interativo.js?v=21"></script>
-    <script src="previsao.js?v=21"></script>
-    <script src="energia.js?v=21"></script>
-    <script src="comandos.js?v=21"></script>
-    <script src="cuidar.js?v=21"></script>
-    <script src="casa.js?v=21"></script>
-    <script src="planos.js?v=21"></script>
-    <script src="aovivo.js?v=21"></script>
+    <script src="interativo.js?v=22"></script>
+    <script src="previsao.js?v=22"></script>
+    <script src="energia.js?v=22"></script>
+    <script src="comandos.js?v=22"></script>
+    <script src="cuidar.js?v=22"></script>
+    <script src="casa.js?v=22"></script>
+    <script src="planos.js?v=22"></script>
+    <script src="aovivo.js?v=22"></script>
 </body>
 </html>

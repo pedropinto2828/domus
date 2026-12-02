@@ -730,7 +730,7 @@ function bindInteractiveEvents() {
     ["simRain", "simMotion"].forEach((id) => $(id).addEventListener("change", readSimulatorInputs));
     document.querySelectorAll('input[name="simSeason"]').forEach((radio) =>
         radio.addEventListener("change", readSimulatorInputs));
-    document.querySelectorAll(".scenario-chip").forEach((chip) =>
+    document.querySelectorAll(".scenario-chip[data-scenario]").forEach((chip) =>
         chip.addEventListener("click", () => applyScenario(chip.dataset.scenario)));
     $("simResume").addEventListener("click", () => {
         simPauseUntil = 0;

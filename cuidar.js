@@ -23,6 +23,13 @@ const careReminderDone = {};   // "índice" -> "dia-hora-minuto" em que já toco
 
 const careSettings = () => ({ ...DEFAULT_SETTINGS.care, ...(houseSettings.care || {}) });
 
+/* ---------- modo apresentação (igual ao cuidar.h) ----------
+ * Na defesa não há tempo para esperar 1 hora: cada hora conta como 1 minuto
+ * e cada minuto como 1 segundo (60 vezes mais rápido). */
+const CARE_FAST_FACTOR = 60;
+const careHold = (holdMs, fast) => (fast ? holdMs / CARE_FAST_FACTOR : holdMs);
+const careElapsed = (realMs, fast) => (fast ? realMs * CARE_FAST_FACTOR : realMs);
+
 /* ---------- as mesmas decisões do cuidar.h ---------- */
 function careInWindow(hour, start, end) {
     if (start === end) return true;
@@ -85,21 +92,22 @@ function careCheck({ force = false } = {}) {
     if (care.enabled) {
         const hour = new Date().getHours();
         const awayMode = demoState.activeMode === "away";
-        if (careNoMotionDue({ ...care, start: force ? 0 : care.start, end: force ? 0 : care.end }, awayMode, hour, now - careLastMotionAt, careNoMotionWarned)) {
+        if (careNoMotionDue({ ...care, start: force ? 0 : care.start, end: force ? 0 : care.end }, awayMode, hour, careElapsed(now - careLastMotionAt, care.fast), careNoMotionWarned)) {
             careNoMotionWarned = true;
-            careNotice("Sem movimento em casa", `Não há movimento em casa há mais de ${care.hours} h. Pode ser bom ligar para confirmar se está tudo bem.`, "warning", "Modo Cuidar", `Sem movimento há ${care.hours} h`);
+            const unit = care.fast ? " min (modo apresentação)" : " h";
+            careNotice("Sem movimento em casa", `Não há movimento em casa há mais de ${care.hours}${unit}. Pode ser bom ligar para confirmar se está tudo bem.`, "warning", "Modo Cuidar", `Sem movimento há ${care.hours}${care.fast ? " min" : " h"}`);
         }
         const t = Number(demoState.temperatureC);
         if (Number.isFinite(t)) {
-            if (careAlarmStep(careAlarms.cold, t < care.minTemp, t >= care.minTemp + CARE_MARGIN, now, CARE_COMFORT_HOLD_MS)) {
+            if (careAlarmStep(careAlarms.cold, t < care.minTemp, t >= care.minTemp + CARE_MARGIN, now, careHold(CARE_COMFORT_HOLD_MS, care.fast))) {
                 careNotice("Casa fria", `Estão ${decimalText(t, 1)} °C dentro de casa há mais de 30 minutos. O frio faz mal sobretudo a idosos e bebés: é bom aquecer a casa.`, "warning", "saúde", "Casa fria");
             }
-            if (careAlarmStep(careAlarms.hot, t > care.maxTemp, t <= care.maxTemp - CARE_MARGIN, now, CARE_COMFORT_HOLD_MS)) {
+            if (careAlarmStep(careAlarms.hot, t > care.maxTemp, t <= care.maxTemp - CARE_MARGIN, now, careHold(CARE_COMFORT_HOLD_MS, care.fast))) {
                 careNotice("Casa quente", `Estão ${decimalText(t, 1)} °C dentro de casa há mais de 30 minutos. É importante beber água e fechar o estore nas horas de sol.`, "sunny", "saúde", "Casa quente");
             }
         }
         const h = Number(demoState.humidityPercent);
-        if (Number.isFinite(h) && careAlarmStep(careAlarms.humid, h > care.maxHumidity, h <= care.maxHumidity - 5, now, CARE_HUMIDITY_HOLD_MS)) {
+        if (Number.isFinite(h) && careAlarmStep(careAlarms.humid, h > care.maxHumidity, h <= care.maxHumidity - 5, now, careHold(CARE_HUMIDITY_HOLD_MS, care.fast))) {
             careNotice("Humidade alta", `A humidade está em ${decimalText(h, 0)} % há mais de 2 horas. Abrir a janela 10 minutos (sem chuva) ajuda a evitar bolor e problemas respiratórios.`, "droplet", "saúde", "Humidade alta");
         }
     }
@@ -137,6 +145,7 @@ function renderCare(state = demoState) {
         status.textContent = care.enabled
             ? `✓ Modo Cuidar ligado: avisa ao fim de ${care.hours} h sem movimento, entre as ${String(care.start).padStart(2, "0")}:00 e as ${String(care.end).padStart(2, "0")}:00. ${reminders ? `${reminders} lembrete(s) por dia.` : "Sem lembretes."}${telegramReady() || connectionMode === "esp32" ? "" : " Atenção: liga o Telegram para os avisos chegarem."}`
             : `Modo Cuidar desligado.${reminders ? ` ${reminders} lembrete(s) por dia ativos.` : ""}`;
+        if (care.fast) status.textContent += " Modo apresentação ligado: os avisos chegam 60 vezes mais depressa.";
         status.classList.toggle("ok", care.enabled);
     }
 }
@@ -150,6 +159,7 @@ function renderCareForm() {
     $("careMinTemp").value = care.minTemp;
     $("careMaxTemp").value = care.maxTemp;
     $("careMaxHumidity").value = care.maxHumidity;
+    $("careFast").checked = care.fast === true;
     for (let i = 1; i <= 4; i += 1) {
         const reminder = (care.reminders || [])[i - 1] || {};
         $(`careReminderTime${i}`).value = reminder.time || "";
@@ -174,6 +184,7 @@ function readCareForm() {
         minTemp: Number($("careMinTemp").value),
         maxTemp: Number($("careMaxTemp").value),
         maxHumidity: Number($("careMaxHumidity").value),
+        fast: $("careFast").checked,
         reminders
     };
 }
@@ -237,5 +248,7 @@ renderHouseSettings = function renderHouseSettingsWithCare() {
 };
 
 $("sosButton").addEventListener("click", () => sosRequest("aplicação"));
+// No simulador: o botão físico da casa (na maquete, o botão no GPIO 2)
+$("simHelpButton").addEventListener("click", () => sosRequest("botão da casa"));
 renderCareForm();
 window.setInterval(careCheck, 5000);

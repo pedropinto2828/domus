@@ -104,6 +104,7 @@ const DEFAULT_SETTINGS = {
     alarmSound: true,                                       // besouro: tocar com movimento no modo Ausente
     care: {                                                 // Modo Cuidar (cuidar.js): pessoas idosas que vivem sozinhas
         enabled: false, hours: 4, start: 8, end: 22,        // avisar sem movimento durante 4 h, entre as 8 e as 22
+        fast: false,                                        // modo apresentação: tempos 60 vezes mais curtos
         minTemp: 18, maxTemp: 28, maxHumidity: 70,          // avisos de saúde: frio, calor e humidade
         reminders: []                                       // até 4 lembretes diários { time: "09:00", text: "…" }
     }

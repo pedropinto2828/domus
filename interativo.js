@@ -569,7 +569,7 @@ function render3DEnvironment(state) {
 const PAGE_LABELS = {
     home: "Início", plant: "Mapa da casa", live3d: "Vista 3D ao Vivo", equipment: "Equipamentos",
     automations: "Automatizações", schedules: "Horários", energy: "Energia", statistics: "Estatísticas",
-    alerts: "Alertas", history: "Histórico", diagnostics: "Diagnóstico", settings: "Definições", about: "Sobre o projeto"
+    alerts: "Alertas", history: "Histórico", diagnostics: "Diagnóstico", settings: "Definições", plans: "Planos e preços", about: "Sobre o projeto"
 };
 let commandItems = [];
 let commandIndex = 0;

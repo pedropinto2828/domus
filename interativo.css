@@ -464,7 +464,7 @@ html[data-theme="dark"] .app-workspace {
     background: #f3f6fa;
 }
 
-html[data-theme="dark"] .app-workspace :is(.live3d-viewport, .home-hero, .about-hero, img, .lcd-preview, .scenario-chip.active, .sim-season input:checked + span, .sim-switch input:checked + span) {
+html[data-theme="dark"] .app-workspace :is(.live3d-viewport, .home-hero, .about-hero, .plans-hero, img, .lcd-preview, .scenario-chip.active, .sim-season input:checked + span, .sim-switch input:checked + span) {
     filter: invert(1) hue-rotate(180deg);
 }
 
@@ -671,4 +671,52 @@ html[data-theme="dark"] .command-help { border-color: #2a3d5c; }
 @media (prefers-reduced-motion: reduce) {
     .live3d-gate-leaf { transition: none; }
     .env-gas .live3d-gas { animation: none; }
+}
+
+/* ---------- Planos (planos.js) ---------- */
+.plans-hero { background: linear-gradient(135deg, #12223c, #2a5d93); color: #fff; border-radius: 24px; padding: 36px 40px; }
+.plans-hero .eyebrow { color: #9cc6ef; }
+.plans-hero h2 { margin: 4px 0 10px; font-family: Manrope, sans-serif; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.15; color: #fff; }
+.plans-hero > p { max-width: 760px; color: #d4e5f7; line-height: 1.5; }
+.plans-period { display: inline-flex; gap: 4px; margin-top: 20px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.14); }
+.plans-period-btn { border: 0; border-radius: 999px; padding: 8px 18px; background: transparent; color: #fff; font-weight: 700; cursor: pointer; font: inherit; font-weight: 700; }
+.plans-period-btn span { font-size: 12px; font-weight: 600; color: #ffd8a8; margin-left: 4px; }
+.plans-period-btn.active { background: #fff; color: #12223c; }
+.plans-period-btn.active span { color: #a84e15; }
+.plans-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 22px; align-items: stretch; }
+.plan-card { position: relative; display: flex; flex-direction: column; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 26px 24px; }
+.plan-card.featured { border: 2px solid #2a62a3; box-shadow: 0 18px 40px rgba(42, 98, 163, .16); }
+.plan-badge { position: absolute; top: -13px; left: 24px; background: #2a62a3; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; }
+.plan-name { font-family: Manrope, sans-serif; font-size: 24px; font-weight: 800; }
+.plan-for { color: var(--muted); }
+.plan-price strong { font-family: Manrope, sans-serif; font-size: 40px; font-weight: 800; }
+.plan-price span { color: var(--muted); margin-left: 4px; }
+.plan-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin: 6px 0 12px; flex: 1; }
+.plan-list li { position: relative; padding-left: 26px; line-height: 1.4; }
+.plan-list li::before { content: "✓"; position: absolute; left: 0; color: #2f7d4f; font-weight: 800; }
+.plan-button { border: 1px solid #2a62a3; color: #2a62a3; background: #fff; border-radius: 12px; padding: 12px; font: inherit; font-weight: 700; cursor: pointer; }
+.plan-card.featured .plan-button { background: #2a62a3; color: #fff; }
+.plans-kit { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 18px; padding: 24px 28px; border-radius: 22px; background: #fcefe3; border: 1px solid #f0c9a3; }
+.plans-kit h3 { font-family: Manrope, sans-serif; font-size: 22px; margin: 2px 0 6px; }
+.plans-kit p { line-height: 1.5; }
+.plans-kit-price { text-align: right; flex: none; }
+.plans-kit-price strong { display: block; font-family: Manrope, sans-serif; font-size: 36px; font-weight: 800; color: #a84e15; }
+.plans-kit-price span { color: var(--muted); }
+.plans-table-wrap { overflow-x: auto; margin-top: 14px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); }
+.plans-table { width: 100%; border-collapse: collapse; min-width: 560px; }
+.plans-table th, .plans-table td { padding: 11px 14px; border-bottom: 1px solid var(--border); text-align: center; }
+.plans-table th[scope="row"], .plans-table thead th:first-child { text-align: left; font-weight: 500; }
+.plans-table thead th { font-weight: 800; background: #f3f6fa; }
+.plans-table tr:last-child th, .plans-table tr:last-child td { border-bottom: 0; }
+.plans-table td.y { color: #2f7d4f; font-weight: 800; }
+.plans-table td.n { color: #b4b4b4; }
+.plans-faq details { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; margin-top: 10px; }
+.plans-faq summary { font-weight: 700; cursor: pointer; }
+.plans-faq details p { margin-top: 8px; color: var(--muted); line-height: 1.5; }
+.plans-note { margin-top: 22px; text-align: center; color: var(--muted); font-size: 13px; }
+@media (max-width: 900px) {
+    .plans-grid { grid-template-columns: 1fr; gap: 22px; }
+    .plans-kit { flex-direction: column; align-items: flex-start; }
+    .plans-kit-price { text-align: left; }
+    .plans-hero { padding: 26px 22px; }
 }

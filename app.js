@@ -3422,7 +3422,7 @@ const PAGE_GROUPS = [
     { nav: "automations", tabs: [["automations", "Automatizações"], ["schedules", "Horários"]] },
     { nav: "energy", tabs: [["energy", "Energia"], ["statistics", "Estatísticas"]] },
     { nav: "history", tabs: [["history", "Histórico"], ["alerts", "Alertas"]] },
-    { nav: "settings", tabs: [["settings", "Definições"], ["diagnostics", "Diagnóstico"], ["about", "Sobre o projeto"]] }
+    { nav: "settings", tabs: [["settings", "Definições"], ["diagnostics", "Diagnóstico"], ["plans", "Planos"], ["about", "Sobre o projeto"]] }
 ];
 // Páginas que passaram a ser uma secção de outra
 const PAGE_ALIASES = { plant: { page: "home", section: "floorPlanSection" } };

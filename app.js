@@ -33,7 +33,7 @@ let live3DRotation = { x: 8, y: -7, z: -4 };
 let live3DScale = 1;
 const API_REQUEST_TIMEOUT_MS = 8000;
 
-// 6 divisões com iluminação; janela (window1) e estore (window2)
+// 6 divisões com iluminação; janela (window1), estore (window2) e portão (gate)
 const LIGHT_IDS = ["light1", "light2", "light3", "light4", "light5", "light6"];
 const isLight = (device) => LIGHT_IDS.includes(device);
 const lightIndex = (device) => LIGHT_IDS.indexOf(device);
@@ -50,7 +50,7 @@ const LIVE3D_ROOMS = {
         sensors: ["window2"]
     },
     kitchen: { name: "Cozinha", devices: ["light2", "faucet"], sensors: [] },
-    outside: { name: "Exterior", devices: [], sensors: ["temperatureOutC", "rainDetected", "luminosityLux"] }
+    outside: { name: "Exterior e portão", devices: ["gate"], sensors: ["temperatureOutC", "rainDetected", "luminosityLux"] }
 };
 
 const LIVE3D_DEVICE_NAMES = {
@@ -64,6 +64,7 @@ const LIVE3D_DEVICE_NAMES = {
     light6: "Hall/Garagem",
     fan: "Ventoinha",
     faucet: "Torneira",
+    gate: "Portão",
     rainDetected: "Sensor de chuva",
     motionDetected: "Sensor de movimento"
 };
@@ -81,7 +82,8 @@ const DEFAULT_SETTINGS = {
         light5: "Casa de banho",
         light6: "Hall/Garagem",
         fan: "Ventoinha",
-        faucet: "Torneira"
+        faucet: "Torneira",
+        gate: "Portão"
     },
     fanOnTemp: 27,
     fanOffTemp: 25,
@@ -98,6 +100,8 @@ const DEFAULT_SETTINGS = {
     noticeLevel: "all",                                     // "all" = tudo; "important" = só o importante
     telegramCommands: true,                                 // aceitar ordens escritas ao bot (só da conversa ligada)
     energyPrice: 0.16,                                      // preço da eletricidade (€/kWh) para a página Energia
+    gateAutoCloseMin: 3,                                    // o portão fecha sozinho ao fim de 3 min (0 = nunca)
+    alarmSound: true,                                       // besouro: tocar com movimento no modo Ausente
     care: {                                                 // Modo Cuidar (cuidar.js): pessoas idosas que vivem sozinhas
         enabled: false, hours: 4, start: 8, end: 22,        // avisar sem movimento durante 4 h, entre as 8 e as 22
         minTemp: 18, maxTemp: 28, maxHumidity: 70,          // avisos de saúde: frio, calor e humidade
@@ -116,22 +120,22 @@ const MODE_ACTIONS = {
     auto: {
         window1: "keep", window2: "keep",
         light1: "keep", light2: "keep", light3: "keep", light4: "keep", light5: "keep", light6: "keep",
-        fan: "keep", faucet: "off"
+        fan: "keep", faucet: "off", gate: "keep"
     },
     eco: {
         window1: "keep", window2: "keep",
         light1: "keep", light2: "keep", light3: "keep", light4: "keep", light5: "keep", light6: "keep",
-        fan: "off", faucet: "off"
+        fan: "off", faucet: "off", gate: "keep"
     },
     night: {
         window1: "closed", window2: "closed",
         light1: "off", light2: "off", light3: "off", light4: "off", light5: "off", light6: "off",
-        fan: "off", faucet: "off"
+        fan: "off", faucet: "off", gate: "closed"
     },
     away: {
         window1: "closed", window2: "closed",
         light1: "off", light2: "off", light3: "off", light4: "off", light5: "off", light6: "off",
-        fan: "off", faucet: "off"
+        fan: "off", faucet: "off", gate: "closed"
     }
 };
 
@@ -145,7 +149,8 @@ const MODE_DEVICE_NAMES = {
     light5: "Casa de banho",
     light6: "Hall/Garagem",
     fan: "Ventoinha",
-    faucet: "Torneira / bomba"
+    faucet: "Torneira / bomba",
+    gate: "Portão"
 };
 
 const MODE_ACTION_OPTIONS = {
@@ -158,7 +163,8 @@ const MODE_ACTION_OPTIONS = {
     light5: [["keep", "Manter"], ["on", "Ligar"], ["off", "Desligar"]],
     light6: [["keep", "Manter"], ["on", "Ligar"], ["off", "Desligar"]],
     fan: [["keep", "Manter"], ["on", "Ligar"], ["off", "Desligar"]],
-    faucet: [["keep", "Manter"], ["on", "Ligar por 60 s"], ["off", "Desligar"]]
+    faucet: [["keep", "Manter"], ["on", "Ligar por 60 s"], ["off", "Desligar"]],
+    gate: [["keep", "Manter"], ["open", "Abrir"], ["closed", "Fechar"]]
 };
 
 const AUTOMATION_CONDITIONS = {
@@ -196,6 +202,13 @@ const DEMO_INITIAL_STATE = {
     rainDetected: false,
     motionDetected: false,
     windows: ["closed", "open"],
+    gate: "closed",
+    gasAlarm: false,
+    gasSensorReady: true,
+    waterLevelPercent: 72,
+    waterLow: false,
+    alarmSounding: false,
+    lcdAvailable: true,
     lights: [true, false, false, false, false, false],
     season: "summer",
     targetTemp: 25,
@@ -370,7 +383,7 @@ function renderState(state) {
         $("faucetTimer").textContent = "Tempo restante: --";
         $("motionSummary").textContent = "--";
         $("summaryDisclaimer").textContent = "Sem comunicação com a ESP32; leituras indisponíveis.";
-        ["window1Status", "window2Status", ...LIGHT_IDS.map((d) => `${d}Status`),
+        ["window1Status", "window2Status", "gateStatus", ...LIGHT_IDS.map((d) => `${d}Status`),
             "fanControlStatus", "faucetControlStatus"].forEach((id) => {
             $(id).textContent = "Sem comunicação";
         });
@@ -438,6 +451,7 @@ function renderState(state) {
     void openWindows; void closedWindows; void unknownWindows;
     $("window1Status").textContent = windowStateText(windows[0]);
     $("window2Status").textContent = windowStateText(windows[1]);
+    $("gateStatus").textContent = gateStateText(state.gate);
 
     const lights = Array.isArray(state.lights) ? state.lights : [];
     const lightsOn = lights.filter((value) => value === true).length;
@@ -501,7 +515,7 @@ function renderState(state) {
         : "RTC não detetado";
     $("summaryDisclaimer").textContent = connectionMode === "demo"
         ? "Modo de demonstração — leituras ilustrativas, não provenientes de sensores reais."
-        : "Leituras reais da ESP32: temperatura interior e exterior (DHT22) e luminosidade em lux (BH1750).";
+        : "Leituras reais da ESP32: temperatura interior (DHT22), luminosidade (BH1750), gás (MQ-2) e nível do depósito; a temperatura exterior vem da previsão.";
 
     const activeMode = state.activeMode || "auto";
     document.querySelectorAll(".mode-button").forEach((button) => {
@@ -521,6 +535,12 @@ function renderState(state) {
     renderDiagnostics();
     renderModePreview();
     renderLive3D();
+}
+
+function gateStateText(state) {
+    if (state === "open") return "Aberto";
+    if (state === "closed") return "Fechado";
+    return "Sem posição (sem ordem desde o arranque)";
 }
 
 function windowStateText(state) {
@@ -549,6 +569,10 @@ function live3DDeviceStatus(device, state = currentState) {
         if (position === "closed") return "Fechada · confirmada pelo sensor magnético";
         if (position === "unknown") return "Sem confirmação · o sensor magnético não indica fecho";
         return "Desconhecida · sem leitura do sensor";
+    }
+    if (device === "gate") {
+        const text = gateStateText(state.gate);
+        return connectionMode === "demo" ? `${text} · simulação` : `${text} · posição da última ordem (sem fim de curso)`;
     }
     if (device === "blind1" || device === "blind2") {
         return "Desconhecido · sem sensor nem integração na API";
@@ -584,7 +608,7 @@ function live3DSensorText(sensor, state = currentState) {
             : "Sem leitura";
     }
     if (sensor === "temperatureOutC") {
-        return `${numberText(state.temperatureOutC)} °C · DHT22 exterior`;
+        return `${numberText(state.temperatureOutC)} °C · previsão (Open-Meteo)`;
     }
     if (sensor === "rainDetected") {
         return state.rainDetected === true
@@ -656,6 +680,9 @@ function renderLive3D() {
             const position = state && Array.isArray(state.windows) ? state.windows[index] : null;
             item.classList.toggle("is-open", position === "open");
             item.classList.toggle("is-closed", position === "closed");
+        } else if (device === "gate") {
+            item.classList.toggle("is-open", Boolean(state && state.gate === "open"));
+            item.classList.toggle("is-closed", Boolean(state && state.gate === "closed"));
         } else if (isLight(device)) {
             const isOn = state && Array.isArray(state.lights) ? state.lights[lightIndex(device)] : null;
             item.classList.toggle("is-on", isOn === true);
@@ -748,7 +775,7 @@ function renderLive3D() {
             button.disabled = !commandEnabled;
             actions.append(button);
         };
-        if (device === "window1" || device === "window2") {
+        if (device === "window1" || device === "window2" || device === "gate") {
             addAction("Abrir", "set", true);
             addAction("Fechar", "set", false);
         } else if (isLight(device) || device === "fan") {
@@ -878,8 +905,8 @@ const FLOOR_ROOMS = {
         sensors: []
     },
     outside: {
-        name: () => "Exterior",
-        devices: [],
+        name: () => "Exterior e portão",
+        devices: ["gate"],
         sensors: ["temperatureOut", "rain", "luminosity"]
     }
 };
@@ -893,6 +920,7 @@ function deviceStateText(device) {
         const value = currentState.windows && currentState.windows[index];
         return value === "unknown" ? "Posição desconhecida (contacto)" : windowStateText(value);
     }
+    if (device === "gate") return gateStateText(currentState.gate);
     if (isLight(device)) {
         const value = currentState.lights && currentState.lights[lightIndex(device)];
         return typeof value === "boolean"
@@ -906,7 +934,7 @@ function deviceStateText(device) {
         if (typeof currentState.faucetOn !== "boolean") return "Estado desconhecido (API)";
         return currentState.faucetOn
             ? `Ligada · ${timerText(currentState.faucetRemainingSeconds)}`
-            : "Desligada (MOSFET)";
+            : "Desligada (relé)";
     }
     return "Estado não disponível";
 }
@@ -944,7 +972,7 @@ function sensorStateText(sensor) {
 }
 
 function roomActionButtons(device) {
-    if (device.startsWith("window")) {
+    if (device.startsWith("window") || device === "gate") {
         return [["open", "Abrir"], ["stop", "Parar"], ["close", "Fechar"]];
     }
     if (device === "faucet") return [["on", "Abrir"], ["off", "Fechar"]];
@@ -966,7 +994,7 @@ function renderFloorPlan() {
     $("floorRoomKitchenDevices").textContent = FLOOR_ROOMS.kitchen.devices
         .map((device) => houseSettings.devices[device])
         .join(" · ");
-    $("floorRoomOutsideDevices").textContent = "Temperatura exterior · chuva · luz";
+    $("floorRoomOutsideDevices").textContent = `${houseSettings.devices.gate || "Portão"} · chuva · luz · previsão`;
     $("floorPlanConnection").textContent = connectionMode === "demo"
         ? "Demonstração"
         : currentState && currentState.connected === true ? "Estado recebido da ESP32" : "Sem comunicação";
@@ -1182,9 +1210,9 @@ function renderDiagnostics() {
     $("temperatureCalibrationStatus").textContent =
         `Correção atual: ${numberText(houseSettings.temperatureOffsetC !== undefined && houseSettings.temperatureOffsetC !== null ? houseSettings.temperatureOffsetC : 0)} °C`;
     const sensorDescriptions = [
-        ["Temperatura exterior (DHT22)", currentState && Number.isFinite(currentState.temperatureOutC)
+        ["Temperatura exterior (previsão Open-Meteo)", currentState && Number.isFinite(currentState.temperatureOutC)
             ? `${numberText(currentState.temperatureOutC)} °C`
-            : currentState ? "Sem leitura do sensor" : connectionMode === "demo" ? "Dados simulados" : "Sem resposta da API"],
+            : currentState ? "Sem previsão (Wi-Fi ou Internet)" : connectionMode === "demo" ? "Dados simulados" : "Sem resposta da API"],
         ["Temperatura interior (DHT22)", currentState && Number.isFinite(currentState.temperatureC)
             ? `${numberText(currentState.temperatureC)} °C`
             : currentState ? "Sem leitura do sensor" : connectionMode === "demo" ? "Dados simulados" : "Sem resposta da API"],
@@ -1199,7 +1227,16 @@ function renderDiagnostics() {
             : currentState ? "Sem leitura do sensor" : connectionMode === "demo" ? "Dados simulados" : "Sem resposta da API"],
         ["Movimento (PIR)", currentState && typeof currentState.motionDetected === "boolean"
             ? currentState.motionDetected ? "Movimento detetado" : "Sem movimento"
-            : currentState ? "Sem leitura do sensor" : connectionMode === "demo" ? "Dados simulados" : "Sem resposta da API"]
+            : currentState ? "Sem leitura do sensor" : connectionMode === "demo" ? "Dados simulados" : "Sem resposta da API"],
+        ["Gás (MQ-2)", currentState && typeof currentState.gasAlarm === "boolean"
+            ? currentState.gasAlarm ? "Gás detetado" : currentState.gasSensorReady === false ? "A aquecer" : "Normal"
+            : currentState ? "Sem leitura do sensor" : connectionMode === "demo" ? "Dados simulados" : "Sem resposta da API"],
+        ["Nível do depósito", currentState && Number.isFinite(currentState.waterLevelPercent)
+            ? `${currentState.waterLevelPercent} %`
+            : currentState ? "Sem leitura (calibrar)" : connectionMode === "demo" ? "Dados simulados" : "Sem resposta da API"],
+        ["Ecrã LCD (I2C)", currentState && typeof currentState.lcdAvailable === "boolean"
+            ? currentState.lcdAvailable ? "Detetado" : "Não ligado (opcional)"
+            : currentState ? "Sem informação" : connectionMode === "demo" ? "Dados simulados" : "Sem resposta da API"]
     ];
     const renderRows = (target, rows) => {
         target.replaceChildren();
@@ -1271,6 +1308,9 @@ function renderHouseSettings() {
     $("settingTargetTemp").value = Number.isFinite(houseSettings.targetTemp) ? houseSettings.targetTemp : 25;
     $("settingFanName").value = houseSettings.devices.fan;
     $("settingFaucetName").value = houseSettings.devices.faucet;
+    $("settingGateName").value = houseSettings.devices.gate || "Portão";
+    $("settingGateAutoClose").value = String(Number.isInteger(houseSettings.gateAutoCloseMin) ? houseSettings.gateAutoCloseMin : 3);
+    $("settingAlarmSound").checked = houseSettings.alarmSound !== false;
     $("settingFanOnTemp").value = houseSettings.fanOnTemp;
     $("settingFanOffTemp").value = houseSettings.fanOffTemp;
     $("settingTemperatureOffset").value = houseSettings.temperatureOffsetC !== undefined && houseSettings.temperatureOffsetC !== null ? houseSettings.temperatureOffsetC : 0;
@@ -1287,6 +1327,7 @@ function renderHouseSettings() {
     });
     $("fanName").textContent = houseSettings.devices.fan;
     $("faucetName").textContent = houseSettings.devices.faucet;
+    $("gateName").textContent = houseSettings.devices.gate || "Portão";
     $("faucetDuration").value = houseSettings.faucetSeconds;
     $("settingTelegramCommands").checked = houseSettings.telegramCommands !== false;
     $("settingEnergyPrice").value = Number.isFinite(houseSettings.energyPrice) ? houseSettings.energyPrice : 0.16;
@@ -1316,7 +1357,8 @@ async function saveHouseSettings() {
             light5: $("settingLight5Name").value.trim(),
             light6: $("settingLight6Name").value.trim(),
             fan: $("settingFanName").value.trim(),
-            faucet: $("settingFaucetName").value.trim()
+            faucet: $("settingFaucetName").value.trim(),
+            gate: $("settingGateName").value.trim()
         },
         fanOnTemp: Number($("settingFanOnTemp").value),
         fanOffTemp: Number($("settingFanOffTemp").value),
@@ -1337,6 +1379,8 @@ async function saveHouseSettings() {
         noticeLevel: $("settingNoticeLevel").value === "important" ? "important" : "all",
         telegramCommands: $("settingTelegramCommands").checked,
         energyPrice: Number($("settingEnergyPrice").value),
+        gateAutoCloseMin: Number($("settingGateAutoClose").value),
+        alarmSound: $("settingAlarmSound").checked,
         care: typeof readCareForm === "function" ? readCareForm() : houseSettings.care
     };
     if (Object.values(textSettings.devices).some((value) => !value) ||
@@ -1852,7 +1896,7 @@ function updateScheduleActions(preferredAction) {
     const action = $("scheduleAction");
     const values = device === "mode"
         ? [["auto", "Automático"], ["eco", "ECO"], ["night", "Noite"], ["away", "Ausente"]]
-        : ["both_windows", "window1", "window2"].includes(device)
+        : ["both_windows", "window1", "window2", "gate"].includes(device)
             ? [["closed", "Fechar"], ["open", "Abrir"]]
             : [["off", "Desligar"], ["on", "Ligar"]];
     const selected = preferredAction || action.value;
@@ -1894,7 +1938,7 @@ function editSchedule(schedule) {
 }
 
 function automationTargetType(device) {
-    if (device === "both_windows" || device.startsWith("window")) return "windows";
+    if (device === "both_windows" || device.startsWith("window") || device === "gate") return "windows";
     if (device === "both_lights" || device.startsWith("light")) return "lights";
     return "switch";
 }
@@ -1914,7 +1958,7 @@ function isValidAutomation(rule) {
     const validId = (typeof rule.id === "string" &&
         rule.id.length > 0) ||
         (Number.isInteger(rule.id) && rule.id >= 0 && rule.id <= 0xffffffff);
-    const validDevice = ["window1", "window2", "both_windows", ...LIGHT_IDS,
+    const validDevice = ["window1", "window2", "both_windows", "gate", ...LIGHT_IDS,
         "both_lights", "fan", "faucet"].includes(rule.device);
     if (!validId ||
         typeof rule.name !== "string" || !rule.name.trim() || rule.name.length > 60 ||
@@ -2526,6 +2570,8 @@ function applyDemoProfile(mode) {
         if (profile[device] === "on") demoState.lights[index] = true;
         if (profile[device] === "off") demoState.lights[index] = false;
     });
+    if (profile.gate === "open") demoState.gate = "open";
+    if (profile.gate === "closed") demoState.gate = "closed";
     if (profile.fan === "on") demoState.fanOn = true;
     if (profile.fan === "off") demoState.fanOn = false;
     if (profile.faucet === "on") {
@@ -2574,7 +2620,7 @@ async function activateMode(mode) {
 }
 
 async function controlDevice(device, value) {
-    const isWindow = device.startsWith("window");
+    const isWindow = device.startsWith("window") || device === "gate";
     const body = isWindow ? { open: value } : { on: value };
     if (device === "faucet" && value) {
         const duration = Number($("faucetDuration").value);
@@ -2591,6 +2637,9 @@ async function controlDevice(device, value) {
                 body: JSON.stringify(body)
             });
             renderState(responseState);
+        } else if (device === "gate") {
+            demoState.gate = value ? "open" : "closed";
+            renderState(demoState);
         } else if (isWindow) {
             demoState.windows[Number(device.slice(-1)) - 1] = value ? "open" : "closed";
             renderState(demoState);
@@ -2611,9 +2660,11 @@ async function controlDevice(device, value) {
         const action = isWindow
             ? value ? "Abrir" : "Fechar"
             : value ? "Ligar" : "Desligar";
-        const observedWindowState = isWindow && responseState && Array.isArray(responseState.windows)
-            ? responseState.windows[Number(device.slice(-1)) - 1]
-            : null;
+        const observedWindowState = device === "gate"
+            ? null
+            : isWindow && responseState && Array.isArray(responseState.windows)
+                ? responseState.windows[Number(device.slice(-1)) - 1]
+                : null;
         const result = connectionMode === "demo"
             ? "simulação"
             : isWindow && observedWindowState === (value ? "open" : "closed")
@@ -3080,6 +3131,7 @@ function isValidSettings(settings) {
         typeof settings.roomName === "string" && settings.roomName.trim().length > 0 &&
         settings.roomName.length <= 40 &&
         settings.devices && deviceKeys.every((key) =>
+            (key === "gate" && settings.devices.gate === undefined) ||
             typeof settings.devices[key] === "string" &&
             settings.devices[key].trim().length > 0 && settings.devices[key].length <= 40) &&
         Number.isFinite(settings.fanOnTemp) && settings.fanOnTemp >= -40 && settings.fanOnTemp <= 85 &&
@@ -3104,15 +3156,16 @@ function isValidModeProfiles(profiles) {
     const devices = Object.keys(MODE_DEVICE_NAMES);
     return profiles && Object.keys(MODE_NAMES).every((mode) =>
         profiles[mode] && devices.every((device) =>
+            (device === "gate" && profiles[mode].gate === undefined) ||
             MODE_ACTION_OPTIONS[device].some(([value]) => profiles[mode][device] === value)));
 }
 
 function isValidSchedule(schedule) {
     if (!schedule || typeof schedule !== "object") return false;
     const validMode = ["auto", "eco", "night", "away"].includes(schedule.mode);
-    const validDevice = ["window1", "window2", "both_windows", ...LIGHT_IDS,
+    const validDevice = ["window1", "window2", "both_windows", "gate", ...LIGHT_IDS,
         "both_lights", "fan", "faucet"].includes(schedule && schedule.device ? schedule.device : undefined);
-    const isWindow = ["window1", "window2", "both_windows"].includes(schedule.device);
+    const isWindow = ["window1", "window2", "both_windows", "gate"].includes(schedule.device);
     const validAction = validMode || (validDevice &&
         (isWindow
             ? ["open", "closed"].includes(schedule.action)

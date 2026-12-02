@@ -82,6 +82,7 @@
                 <h1 id="dashboardHouseName">A minha casa</h1>
                 <p class="hero-decision" id="heroDecision">A preparar o estado da casa…</p>
                 <span class="connection-detail" id="dashboardConnectionDetail">A aguardar ligação</span>
+                <p class="hero-alert" id="heroAlert" role="alert" hidden><span id="heroAlertText"></span><button type="button" id="heroSilence">Silenciar</button></p>
                 <div class="hero-actions">
                     <button class="hero-button primary" type="button" data-go-page="live3d" data-scroll-to="simulatorSection">Abrir simulador</button>
                     <button class="hero-button" id="refreshState" type="button">Atualizar estado</button>
@@ -376,6 +377,14 @@
                                 <path class="live3d-faucet-drop" d="M0 13c-5 7-5 10 0 11 5-1 5-4 0-11z"/>
                                 <text class="live3d-device-label" x="0" y="39">TORNEIRA</text>
                             </g>
+                            <g class="live3d-device live3d-gate" data-live-item="gate" role="button" tabindex="0" aria-label="Portão, estado desconhecido" transform="translate(255 297) skewY(21)">
+                                <rect class="live3d-gate-rail" x="-4" y="27" width="108" height="4" rx="2"/>
+                                <g class="live3d-gate-leaf"><rect x="2" y="1" width="92" height="25" rx="2"/><path d="M13 2v23M25 2v23M37 2v23M49 2v23M61 2v23M73 2v23M85 2v23"/></g>
+                                <rect class="live3d-gate-post" x="-8" y="-6" width="8" height="37" rx="2"/>
+                                <rect class="live3d-gate-post" x="96" y="-6" width="8" height="37" rx="2"/>
+                                <text class="live3d-device-label" x="48" y="48">PORTÃO</text>
+                            </g>
+                            <g class="live3d-gas" transform="translate(470 262)" aria-hidden="true"><circle r="24"/><text x="0" y="5">GÁS</text></g>
                             <g class="live3d-rain" aria-hidden="true"><path d="M70 10l-7 18"/><path d="M120 -20l-7 18"/><path d="M170 30l-7 18"/><path d="M220 -5l-7 18"/><path d="M270 25l-7 18"/><path d="M320 -25l-7 18"/><path d="M370 15l-7 18"/><path d="M420 -10l-7 18"/><path d="M470 28l-7 18"/><path d="M520 -18l-7 18"/><path d="M570 12l-7 18"/><path d="M620 -8l-7 18"/><path d="M670 22l-7 18"/><path d="M720 -15l-7 18"/><path d="M760 18l-7 18"/><path d="M95 60l-7 18"/><path d="M195 80l-7 18"/><path d="M295 55l-7 18"/><path d="M395 75l-7 18"/><path d="M495 50l-7 18"/><path d="M595 70l-7 18"/><path d="M695 58l-7 18"/></g>
                             <g class="live3d-temp-tag live3d-temp-in" transform="translate(410 46)" aria-hidden="true"><rect x="-44" y="-17" width="88" height="30" rx="15"/><text id="live3dTempIn" x="0" y="4">-- °C</text></g>
                             <g class="live3d-temp-tag live3d-temp-out" transform="translate(70 168)" aria-hidden="true"><rect x="-50" y="-17" width="100" height="30" rx="15"/><text id="live3dTempOut" x="0" y="4">Ext. --</text></g>
@@ -417,6 +426,9 @@
                     <button type="button" class="scenario-chip" data-scenario="heatSoon">🌡️ Vem calor</button>
                     <button type="button" class="scenario-chip" data-scenario="careNoMotion">👵 Ninguém se mexe há horas</button>
                     <button type="button" class="scenario-chip" data-scenario="coldHouse">🥶 Casa fria</button>
+                    <button type="button" class="scenario-chip" data-scenario="gasLeak">🔥 Fuga de gás</button>
+                    <button type="button" class="scenario-chip" data-scenario="emptyTank">💧 Depósito vazio</button>
+                    <button type="button" class="scenario-chip" data-scenario="gateOpen">🚗 Portão esquecido aberto</button>
                 </div>
                 <div class="simulator-grid">
                     <div class="simulator-controls">
@@ -427,7 +439,9 @@
                         <div class="sim-switches">
                             <label class="sim-switch"><input type="checkbox" id="simRain"><span>Chuva</span></label>
                             <label class="sim-switch"><input type="checkbox" id="simMotion"><span>Movimento</span></label>
+                            <label class="sim-switch"><input type="checkbox" id="simGas"><span>Gás</span></label>
                         </div>
+                        <label class="sim-range">Água no depósito <output id="simWaterValue">72 %</output><input type="range" id="simWater" min="0" max="100" step="1" value="72"></label>
                         <div class="sim-season" role="radiogroup" aria-label="Estação">
                             <label><input type="radio" name="simSeason" value="summer" checked><span>Verão</span></label>
                             <label><input type="radio" name="simSeason" value="winter"><span>Inverno</span></label>
@@ -575,6 +589,13 @@
                     <button class="device-action secondary" data-device="window2" data-open="false" type="button">Fechar</button>
                 </article>
                 <article class="device-card">
+                    <div class="device-icon window-icon">P</div>
+                    <div class="device-info"><strong id="gateName">Portão</strong><span id="gateStatus">Estado desconhecido</span><small id="gateHint">Fecha sozinho ao fim de 3 min (Definições).</small></div>
+                    <button class="device-action" data-device="gate" data-open="true" type="button">Abrir</button>
+                    <button class="device-action secondary" data-stop-device="gate" type="button">Parar</button>
+                    <button class="device-action secondary" data-device="gate" data-open="false" type="button">Fechar</button>
+                </article>
+                <article class="device-card">
                     <div class="device-icon door-icon">L1</div>
                     <div class="device-info"><strong id="light1Name">Sala</strong><span id="light1Status">Desligada</span><small class="device-last-action" id="light1LastAction">Sem ações registadas</small></div>
                     <button class="device-toggle" data-toggle-device="light1" type="button" aria-label="Alternar luz da sala" aria-pressed="false"><span></span></button>
@@ -620,6 +641,35 @@
                 </article>
             </div>
         </section>
+        <section class="section-block" id="safetySection">
+            <div class="section-heading">
+                <div><p class="eyebrow">SEGURANÇA DA CASA</p><h2>Gás, depósito e alarme</h2></div>
+                <span class="section-note">SENSORES</span>
+            </div>
+            <p class="section-description">O sensor de gás (MQ-2) vigia a cozinha; o sensor de nível vigia o depósito da torneira; o besouro avisa quem está em casa.</p>
+            <div class="safety-grid">
+                <article class="safety-card" id="gasCard">
+                    <span class="safety-icon" aria-hidden="true">🔥</span>
+                    <div><strong>Gás</strong><span id="gasStatus">--</span><small id="gasDetail">Com gás, a janela abre (mesmo a chover) e o besouro toca. A ventoinha e as luzes não ligam: um relé a ligar pode fazer uma faísca.</small></div>
+                </article>
+                <article class="safety-card" id="waterCard">
+                    <span class="safety-icon" aria-hidden="true">💧</span>
+                    <div><strong>Depósito da torneira</strong><span id="waterStatus">--</span>
+                    <div class="water-meter" aria-hidden="true"><i id="waterBar"></i></div>
+                    <small id="waterDetail">Abaixo de 15 % a bomba não liga, para não trabalhar a seco.</small></div>
+                </article>
+                <article class="safety-card" id="alarmCard">
+                    <span class="safety-icon" aria-hidden="true">🔔</span>
+                    <div><strong>Besouro</strong><span id="alarmStatus">--</span><small id="alarmDetail">Toca com gás, com movimento no modo Ausente e 3 bipes quando alguém pede ajuda.</small>
+                    <button class="device-action" id="silenceButton" type="button">Silenciar</button></div>
+                </article>
+                <article class="safety-card" id="lcdCard">
+                    <span class="safety-icon" aria-hidden="true">📟</span>
+                    <div><strong>Ecrã à entrada</strong><span id="lcdStatus">--</span>
+                    <pre class="lcd-preview" id="lcdPreview" aria-label="O que o ecrã mostra">DOMUS+</pre></div>
+                </article>
+            </div>
+        </section>
         </div>
 
         <div class="page-view" id="automationsPage" data-page-view="automations" aria-hidden="true">
@@ -646,7 +696,7 @@
                 <div class="automation-parameters" id="automationParameters"></div>
                 <label>Equipamento
                     <select id="automationDevice">
-                        <option value="both_windows">Janela e estore</option><option value="window1">Janela</option><option value="window2">Estore</option>
+                        <option value="both_windows">Janela e estore</option><option value="window1">Janela</option><option value="window2">Estore</option><option value="gate">Portão</option>
                         <option value="both_lights">Todas as luzes</option><option value="light1">Sala</option><option value="light2">Cozinha</option><option value="light3">Quarto 1</option><option value="light4">Quarto 2</option><option value="light5">Casa de banho</option><option value="light6">Hall/Garagem</option>
                         <option value="fan">Ventoinha</option><option value="faucet">Torneira</option>
                     </select>
@@ -684,7 +734,7 @@
                 <label>Nome<input type="text" id="scheduleName" maxlength="60" placeholder="Ex.: Fechar janelas à noite" required></label>
                 <label>Equipamento
                     <select id="scheduleDevice">
-                        <option value="both_windows">Janela e estore</option><option value="window1">Janela</option><option value="window2">Estore</option>
+                        <option value="both_windows">Janela e estore</option><option value="window1">Janela</option><option value="window2">Estore</option><option value="gate">Portão</option>
                         <option value="both_lights">Todas as luzes</option><option value="light1">Sala</option><option value="light2">Cozinha</option><option value="light3">Quarto 1</option><option value="light4">Quarto 2</option><option value="light5">Casa de banho</option><option value="light6">Hall/Garagem</option>
                         <option value="fan">Ventoinha</option><option value="faucet">Torneira</option>
                         <option value="mode">Modo da casa</option>
@@ -767,7 +817,12 @@
                     <label class="connection-field">Luz da divisão 6<input id="settingLight6Name" type="text" maxlength="40"></label>
                     <label class="connection-field">Ventilação<input id="settingFanName" type="text" maxlength="40"></label>
                     <label class="connection-field">Torneira<input id="settingFaucetName" type="text" maxlength="40"></label>
+                    <label class="connection-field">Portão<input id="settingGateName" type="text" maxlength="40"></label>
                 </div>
+                <div class="settings-device-grid">
+                    <label class="connection-field">O portão fecha sozinho ao fim de<select id="settingGateAutoClose"><option value="0">Nunca</option><option value="1">1 min</option><option value="2">2 min</option><option value="3">3 min</option><option value="5">5 min</option><option value="10">10 min</option><option value="15">15 min</option><option value="30">30 min</option></select></label>
+                </div>
+                <label class="settings-check"><input id="settingAlarmSound" type="checkbox" checked> Tocar o besouro quando há movimento com a casa em modo Ausente (o alarme de gás toca sempre)</label>
             </section>
             <section class="settings-section">
                 <h3>Configuração dos sensores</h3>
@@ -913,17 +968,17 @@
         <section class="section-block">
             <div class="section-heading"><div><p class="eyebrow">COMO FUNCIONA</p><h2>Três passos, sem parar</h2></div></div>
             <ol class="about-steps">
-                <li><strong>Medir</strong><span>2 DHT22, BH1750, chuva (FC-37), movimento (PIR) e contactos de fecho.</span></li>
+                <li><strong>Medir</strong><span>DHT22, BH1750, chuva, movimento (PIR), gás (MQ-2), nível de água, contactos de fecho e a previsão do tempo.</span></li>
                 <li><strong>Decidir</strong><span>A ESP32 aplica a segurança, a gestão térmica, as automatizações e os horários.</span></li>
-                <li><strong>Agir</strong><span>Janela e estore (servos), 6 luzes, ventoinha e torneira (MOSFET).</span></li>
+                <li><strong>Agir</strong><span>Janela, estore e portão (3 servos), 6 luzes, ventoinha e torneira (8 relés), besouro e ecrã.</span></li>
             </ol>
         </section>
         <section class="section-block">
             <div class="section-heading"><div><p class="eyebrow">ARQUITETURA</p><h2>Do sensor ao ecrã</h2></div></div>
             <svg class="about-diagram" viewBox="0 0 900 190" role="img" aria-label="Sensores ligam à ESP32, que comanda os atuadores e comunica com o site por uma API REST com token">
-                <g class="ad-box"><rect x="10" y="40" width="190" height="110" rx="16"/><text x="105" y="88">Sensores</text><text class="ad-sub" x="105" y="114">DHT22 · BH1750 · PIR</text></g>
+                <g class="ad-box"><rect x="10" y="40" width="190" height="110" rx="16"/><text x="105" y="88">Sensores</text><text class="ad-sub" x="105" y="114">DHT22 · gás · PIR · água</text></g>
                 <g class="ad-box ad-main"><rect x="300" y="20" width="300" height="150" rx="18"/><text x="450" y="78">ESP32</text><text class="ad-sub" x="450" y="106">regras · horários · NVS</text><text class="ad-sub" x="450" y="130">API REST com token</text></g>
-                <g class="ad-box"><rect x="700" y="40" width="190" height="110" rx="16"/><text x="795" y="88">Atuadores</text><text class="ad-sub" x="795" y="114">servos · LEDs · MOSFET</text></g>
+                <g class="ad-box"><rect x="700" y="40" width="190" height="110" rx="16"/><text x="795" y="88">Atuadores</text><text class="ad-sub" x="795" y="114">3 servos · 8 relés</text></g>
                 <path class="ad-arrow" d="M204 95h86m-12-8 12 8-12 8M604 95h86m-12-8 12 8-12 8"/>
             </svg>
             <p class="section-description">O site comunica com a ESP32 na rede Wi-Fi local: consulta <code>GET /api/state</code> a cada 5 segundos e envia ordens como <code>POST /api/devices/light3</code>.</p>
@@ -957,11 +1012,12 @@
     </div>
     </main>
     <script src="app.js"></script>
-    <script src="interativo.js?v=19"></script>
-    <script src="previsao.js?v=19"></script>
-    <script src="energia.js?v=19"></script>
-    <script src="comandos.js?v=19"></script>
-    <script src="cuidar.js?v=19"></script>
-    <script src="aovivo.js?v=19"></script>
+    <script src="interativo.js?v=20"></script>
+    <script src="previsao.js?v=20"></script>
+    <script src="energia.js?v=20"></script>
+    <script src="comandos.js?v=20"></script>
+    <script src="cuidar.js?v=20"></script>
+    <script src="casa.js?v=20"></script>
+    <script src="aovivo.js?v=20"></script>
 </body>
 </html>

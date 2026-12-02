@@ -464,7 +464,7 @@ html[data-theme="dark"] .app-workspace {
     background: #f3f6fa;
 }
 
-html[data-theme="dark"] .app-workspace :is(.live3d-viewport, .home-hero, .about-hero, img, .scenario-chip.active, .sim-season input:checked + span, .sim-switch input:checked + span) {
+html[data-theme="dark"] .app-workspace :is(.live3d-viewport, .home-hero, .about-hero, img, .lcd-preview, .scenario-chip.active, .sim-season input:checked + span, .sim-switch input:checked + span) {
     filter: invert(1) hue-rotate(180deg);
 }
 
@@ -636,4 +636,39 @@ html[data-theme="dark"] .command-help { border-color: #2a3d5c; }
     #sosButton { animation: none; }
     .summary-card:hover, .energy-card:hover, .statistics-card:hover, .home-overview-card:hover,
     .secondary-button:active, .hero-button:active, .mode-button:active, .icon-button:active, .page-tab:active { transform: none; }
+}
+
+/* ---------- Casa completa: portão, gás e depósito (casa.js) ---------- */
+.live3d-gate-post { fill: #5d6673; }
+.live3d-gate-rail { fill: #9aa3ad; }
+.live3d-gate-leaf { transition: transform .9s ease; }
+.live3d-gate-leaf rect { fill: rgba(93, 102, 115, .18); stroke: #5d6673; stroke-width: 2.5; }
+.live3d-gate-leaf path { stroke: #5d6673; stroke-width: 2; }
+.live3d-gate.is-open .live3d-gate-leaf { transform: translateX(-78px); }
+.live3d-gas { opacity: 0; pointer-events: none; transition: opacity .3s; }
+.live3d-gas circle { fill: #d8402f; }
+.live3d-gas text { fill: #fff; font: 700 13px "Space Grotesk", Arial, sans-serif; text-anchor: middle; }
+.env-gas .live3d-gas { opacity: 1; animation: domusGasPulse 0.8s ease-in-out infinite alternate; }
+@keyframes domusGasPulse { from { transform: translate(470px, 262px) scale(1); } to { transform: translate(470px, 262px) scale(1.18); } }
+
+.safety-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 14px; }
+.safety-card { display: flex; gap: 12px; align-items: flex-start; padding: 16px; border-radius: 14px; background: var(--surface, #fff); border: 1px solid var(--border); }
+.safety-card > div { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.safety-card strong { font-size: 1rem; }
+.safety-card span:not(.safety-icon) { font-weight: 600; }
+.safety-card small { color: var(--muted, #6b7280); line-height: 1.4; }
+.safety-card .device-action { align-self: flex-start; margin-top: 6px; }
+.safety-icon { font-size: 1.6rem; line-height: 1; }
+.safety-card.alert { border-color: #d8402f; background: rgba(216, 64, 47, .08); }
+.safety-card.alert span:not(.safety-icon) { color: #b3261e; }
+.safety-card.ok span:not(.safety-icon) { color: #2f7d4f; }
+.water-meter { height: 10px; border-radius: 6px; background: rgba(120, 130, 140, .2); overflow: hidden; margin: 4px 0; }
+.water-meter i { display: block; height: 100%; width: 0; background: #3c8fd0; transition: width .4s ease; }
+.safety-card.alert .water-meter i { background: #d8402f; }
+.lcd-preview { margin: 6px 0 0; padding: 8px 10px; border-radius: 6px; background: #3e6b2f; color: #d9f7c4; font: 600 14px/1.35 "Courier New", monospace; white-space: pre; letter-spacing: 1px; overflow: hidden; }
+.hero-alert { margin: 8px 0 0; padding: 10px 14px; border-radius: 12px; background: #d8402f; color: #fff; font-weight: 700; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.hero-alert button { background: #fff; color: #b3261e; border: 0; border-radius: 999px; padding: 6px 14px; font-weight: 700; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) {
+    .live3d-gate-leaf { transition: none; }
+    .env-gas .live3d-gas { animation: none; }
 }

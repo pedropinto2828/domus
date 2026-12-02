@@ -598,6 +598,9 @@ function buildCommands() {
     list.push({ group: "Equipamento", label: "Desligar ventoinha", run: () => controlDevice("fan", false) });
     list.push({ group: "Equipamento", label: "Abrir torneira", run: () => controlDevice("faucet", true) });
     list.push({ group: "Equipamento", label: "Fechar torneira", run: () => controlDevice("faucet", false) });
+    list.push({ group: "Equipamento", label: "Abrir portão", run: () => controlDevice("gate", true) });
+    list.push({ group: "Equipamento", label: "Fechar portão", run: () => controlDevice("gate", false) });
+    list.push({ group: "Equipamento", label: "Silenciar alarme", run: () => (typeof silenceAlarm === "function" ? silenceAlarm("aplicação") : null) });
     list.push({ group: "Equipamento", label: "Parar movimentos", run: () => stopMovements() });
     if (connectionMode === "demo") {
         Object.entries(SCENARIOS).forEach(([key, scenario]) =>

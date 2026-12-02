@@ -42,6 +42,7 @@ const CMD_STATUS = ["estado", "como esta", "como esta a casa", "resumo", "temper
 const CMD_ENERGY = ["energia", "consumo", "gastei", "gasto", "gastou", "eletricidade"];
 const CMD_SOS = ["socorro", "preciso de ajuda", "ajudem me", "ajudem", "ajuda urgente", "emergencia",
     "pedir ajuda", "pede ajuda", "senti me mal", "sinto me mal", "cai", "chama a familia"];
+const CMD_SILENCE = ["silenciar", "silencia", "silencio", "cala", "calar", "alarme", "alarmes", "besouro", "sirene"];
 
 /* ---------- 3. juntar verbo e equipamento ---------- */
 // customNames: [[equipamento, nome normalizado]] dos nomes mudados nas Definições
@@ -49,6 +50,8 @@ function parseCommand(text, customNames = []) {
     const s = commandNormalize(text);
     // Pedido de ajuda: vem antes de tudo (e não se confunde com "ajuda", que mostra as frases)
     if (CMD_SOS.some((w) => commandHas(s, w))) return { kind: "sos" };
+    // Calar o besouro: "silenciar", "desliga o alarme", "cala a sirene"
+    if (commandHasAny(s, CMD_SILENCE)) return { kind: "silence" };
     if (commandHasAny(s, CMD_ENERGY)) return { kind: "energy" };
 
     if (["modo", "boa noite", "vou sair", "cheguei", "estou em casa"].some((w) => commandHas(s, w))) {
@@ -68,7 +71,8 @@ function parseCommand(text, customNames = []) {
     if (custom) device = custom[0];
     let lightWithoutRoom = false;
     if (!device) {
-        if (commandHas(s, "janelas") || (commandHas(s, "janela") && commandHas(s, "estore"))) device = "both_windows";
+        if (commandHas(s, "portao") || commandHas(s, "portoes")) device = "gate";
+        else if (commandHas(s, "janelas") || (commandHas(s, "janela") && commandHas(s, "estore"))) device = "both_windows";
         else if (["janela 2", "janela dois", "estore", "estores", "persiana", "persianas"].some((w) => commandHas(s, w))) device = "window2";
         else if (commandHas(s, "janela")) device = "window1";
         else if (["ventoinha", "ventilador", "ventilacao", "ar"].some((w) => commandHas(s, w))) device = "fan";
@@ -96,7 +100,7 @@ function parseCommand(text, customNames = []) {
     }
     if (lightWithoutRoom) return { kind: "needRoom" };
     if (!positive && !negative) return { kind: "needAction", device };
-    const isWindow = ["window1", "window2", "both_windows"].includes(device);
+    const isWindow = ["window1", "window2", "both_windows", "gate"].includes(device);
     return { kind: "device", device, action: isWindow ? (positive ? "open" : "closed") : (positive ? "on" : "off") };
 }
 
@@ -108,6 +112,8 @@ const COMMAND_HELP_TEXT = [
     "• liga as luzes todas / apaga tudo",
     "• liga a ventoinha / desliga a ventoinha",
     "• abre a torneira / fecha a torneira",
+    "• abrir portão / fechar portão",
+    "• silenciar alarme (cala o besouro)",
     "• modo noite / modo eco / modo ausente / modo automático",
     "• estado (resumo da casa) / energia (consumo de hoje)",
     "• preciso de ajuda (avisa a família)"
@@ -121,6 +127,7 @@ function deviceDoneText(device, action) {
     if (device === "both_windows") return `Janela e estore: ${positive ? "abertos" : "fechados"}`;
     if (device === "both_lights") return `Luzes todas: ${positive ? "ligadas" : "desligadas"}`;
     if (device === "window2") return `${simDeviceName(device)}: ${positive ? "em cima" : "em baixo"}`;
+    if (device === "gate") return `${simDeviceName(device)}: ${positive ? "aberto" : "fechado"}`;
     if (device === "window1" || device === "faucet") return `${simDeviceName(device)}: ${positive ? "aberta" : "fechada"}`;
     if (isLight(device)) return `Luz ${simDeviceName(device)}: ${positive ? "ligada" : "desligada"}`;
     return `${simDeviceName(device)}: ${positive ? "ligada" : "desligada"}`;
@@ -134,8 +141,11 @@ function houseStatusText(state = demoState) {
         `🏠 Dentro: ${temp(state.temperatureC)}, fora: ${temp(state.temperatureOutC)}`,
         `🪟 ${simDeviceName("window1")}: ${w[0] === "open" ? "aberta" : "fechada"}, ${simDeviceName("window2")}: ${w[1] === "open" ? "em cima" : "em baixo"}`,
         `💡 ${lightsOn.length ? `Luzes ligadas: ${lightsOn.join(", ")}` : "Luzes todas desligadas"}`,
+        `🚗 ${simDeviceName("gate")}: ${state.gate === "open" ? "aberto" : "fechado"}`,
         `🌀 ${simDeviceName("fan")}: ${state.fanOn ? "ligada" : "desligada"}, ${simDeviceName("faucet")}: ${state.faucetOn ? "aberta" : "fechada"}`,
-        `🌧️ ${state.rainDetected ? "Está a chover" : "Sem chuva"}, modo ${MODE_NAMES[state.activeMode] || "Automático"}.`
+        `🌧️ ${state.rainDetected ? "Está a chover" : "Sem chuva"}, modo ${MODE_NAMES[state.activeMode] || "Automático"}.`,
+        ...(state.gasAlarm ? ["⚠️ ALARME DE GÁS: janela aberta, não acendas luzes nem lume."] : []),
+        ...(state.waterLow ? ["💧 Depósito da torneira sem água."] : [])
     ].join("\n");
 }
 
@@ -177,6 +187,10 @@ async function runCommandText(text, source = "Telegram") {
                 commandSourceOverride = null;
             }
             return { ok: true, reply: `✅ Modo ${MODE_NAMES[command.action]} ativado.` };
+        }
+        case "silence": {
+            if (typeof silenceAlarm === "function") await silenceAlarm(source);
+            return { ok: true, reply: "🔕 Alarme silenciado." };
         }
         case "sos": {
             if (typeof sosRequest === "function") await sosRequest(source);

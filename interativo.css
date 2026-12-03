@@ -720,3 +720,46 @@ html[data-theme="dark"] .command-help { border-color: #2a3d5c; }
     .plans-kit-price { text-align: left; }
     .plans-hero { padding: 26px 22px; }
 }
+
+/* ---------- Revisão de 03/12/2026 (olhos de júri) ---------- */
+/* Um elemento com o atributo hidden fica mesmo escondido, mesmo que outra regra lhe dê display
+   (era o que mostrava a barra vermelha vazia no Início e o "0" no sino) */
+[hidden] { display: none !important; }
+
+/* Equipamentos no telemóvel: o nome fica numa linha e os botões passam para baixo */
+@media (max-width: 540px) {
+    .device-card .device-info { flex: 1 1 160px; min-width: 0; }
+    .device-card:has(> .device-action) .device-info { flex-basis: calc(100% - 70px); }
+}
+
+/* Horários no telemóvel: a agenda dos 7 dias passa a uma lista, sem nada escondido de lado */
+@media (max-width: 760px) {
+    .schedule-calendar-panel { overflow-x: visible; }
+    .schedule-calendar { width: auto; min-width: 0; grid-template-columns: 1fr; gap: 6px; }
+    .schedule-calendar-day { min-height: 0; display: grid; grid-template-columns: 92px 1fr; column-gap: 10px; align-items: start; }
+    .schedule-calendar-day h4 { grid-column: 1; }
+    .schedule-calendar-date { grid-column: 1; }
+    .schedule-calendar-day ul, .schedule-calendar-day .schedule-calendar-empty { grid-column: 2; grid-row: 1 / span 2; margin: 0; padding: 0; }
+    .schedule-calendar-day h4 { font-size: 14px; }
+    .schedule-calendar-date { font-size: 12px; }
+    .schedule-calendar-day li, .schedule-calendar-day li strong { font-size: 13px; }
+}
+
+/* Textos pequenos dos cartões: pelo menos 12 px, para se lerem no telemóvel */
+.device-info small, .device-info > span { font-size: 12px; }
+
+/* Etiqueta "Demonstração" em ecrãs muito estreitos: mostra o ícone em vez de uma bolinha vazia */
+@media (max-width: 400px) {
+    .header-actions .connection-pill svg { display: block; width: 16px; height: 16px; }
+}
+
+/* Botão "Voltar ao início" das Definições: cabe o texto numa linha */
+.close-settings { width: auto; height: auto; min-height: 37px; padding: 8px 14px; white-space: nowrap; }
+
+/* Energia no telemóvel: os 7 dias cabem sem empurrar o cartão para fora do ecrã */
+.energy-grid > * { min-width: 0; }
+.energy-day { min-width: 0; }
+@media (max-width: 420px) {
+    .energy-week { gap: 4px; }
+    .energy-day { font-size: 10px; }
+}

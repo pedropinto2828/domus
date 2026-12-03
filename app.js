@@ -1320,7 +1320,7 @@ function renderHouseSettings() {
     $("settingFaucetSeconds").value = houseSettings.faucetSeconds;
     $("dashboardHouseName").textContent = houseSettings.homeName;
     $("footerHouseName").textContent = houseSettings.homeName;
-    $("roomHeading").textContent = houseSettings.roomName;
+    $("roomHeading").textContent = "Todos os equipamentos";   // o nome da divisão aparece em cada luz
     $("window1Name").textContent = houseSettings.devices.window1;
     $("window2Name").textContent = houseSettings.devices.window2;
     LIGHT_IDS.forEach((device) => {

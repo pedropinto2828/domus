@@ -18,6 +18,32 @@ const ENERGY_REMOTE_MS = 60000;
 const decimalText = (value, decimals) => Number(value).toLocaleString("pt-PT", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 
 let energyLocalDays = loadEnergyDays();   // [{ date, devices: {...Wh}, waterL }], o último é hoje
+
+// Primeira visita em demonstração: em vez de tudo a zero, começa com 6 dias de exemplo
+// e o dia de hoje até agora, calculados com as mesmas potências (ENERGY_W).
+function energyExampleDays() {
+    const days = [];
+    const now = new Date();
+    const hoursToday = now.getHours() + now.getMinutes() / 60;
+    for (let back = 6; back >= 0; back -= 1) {
+        const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() - back);
+        const day = emptyEnergyDay(localDateKey(date));
+        const share = back === 0 ? hoursToday / 24 : 1;           // hoje: só as horas que já passaram
+        const vary = 0.85 + ((date.getDate() * 37) % 30) / 100;   // dias diferentes, sempre iguais
+        const lightHours = [5, 3, 2, 1.5, 1, 2];                  // sala, cozinha, quartos, casa de banho, hall
+        LIGHT_IDS.forEach((id, i) => { day.devices[id] = ENERGY_W.light * (lightHours[i] || 1) * vary * share; });
+        day.devices.fan = ENERGY_W.fan * 1.5 * vary * share;
+        day.devices.windows = ENERGY_WH_PER_MOVE * Math.round(6 * share);
+        day.devices.faucet = ENERGY_W.pump * (3 * 30 / 3600) * share;   // 3 vezes 30 s
+        day.waterL = ENERGY_WATER_L_PER_S * 90 * share;
+        day.devices.system = ENERGY_W.system * 24 * share;
+        days.push(day);
+    }
+    return days;
+}
+if (energyLocalDays.length === 0 && typeof connectionMode !== "undefined" && connectionMode === "demo") {
+    energyLocalDays = energyExampleDays();
+}
 let energyRemote = null;                  // dados recebidos da ESP32
 let energyLastTick = Date.now();
 let energyLastWindows = JSON.stringify(demoState.windows);

@@ -1,6 +1,6 @@
 /* DOMUS+ — service worker: abre o site mesmo sem ligação (rede primeiro, cópia local como alternativa).
    Os pedidos à API da ESP32 nunca são guardados em cache. */
-const CACHE = "domus-v22";
+const CACHE = "domus-v23";
 const SHELL = ["./", "index.html", "style.css", "interativo.css", "app.js", "interativo.js?v=22", "previsao.js?v=22", "energia.js?v=22", "comandos.js?v=22", "cuidar.js?v=22", "casa.js?v=22", "planos.js?v=22", "aovivo.js?v=22", "icon.svg", "manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {

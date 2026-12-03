@@ -19,8 +19,14 @@
  * Só funciona em modo de demonstração (valores simulados) e precisa de Internet.
  * As mensagens são públicas para quem souber o nome do tópico: não levam
  * nenhum dado pessoal nem o token da ESP32.
+ *
+ * Segurança (revisão do professor): o tópico é público, por isso
+ *  1. ANTES DA DEFESA, muda-se o LIVE_TOPIC abaixo para um nome novo e difícil de
+ *     adivinhar (por exemplo, com letras e números ao acaso) e publica-se o site;
+ *  2. cada mensagem recebida é verificada (liveMessageValid): se tiver um campo a
+ *     mais, um tipo errado ou um valor fora do normal, é ignorada.
  */
-const LIVE_TOPIC = "domus-pap-pedropinto-2027";
+const LIVE_TOPIC = "domus-aovivo-k7r2x9pq4m";
 const LIVE_SERVER = "https://ntfy.sh/";
 const LIVE_WAIT_MS = 80;           // junta as mudanças de um mesmo clique numa só mensagem
 
@@ -73,7 +79,7 @@ async function sendLiveNow() {
     }
     const message = JSON.stringify({
         v: 3, from: liveId, manual: liveManualOrder, page: currentPageName(), state,
-        notify: typeof telegramReady === "function" && telegramReady()   // este aparelho envia avisos
+        notify: Boolean(typeof telegramReady === "function" && telegramReady())   // este aparelho envia avisos
     });
     liveManualOrder = false;
     try {
@@ -86,10 +92,54 @@ async function sendLiveNow() {
 
 /* ---------- receber ---------- */
 
+// Só aceita mensagens com o formato exato que o DOMUS+ envia
+const LIVE_PAGES = ["home", "plant", "live3d", "equipment", "automations", "schedules", "energy",
+    "statistics", "alerts", "history", "diagnostics", "settings", "plans", "about"];
+const LIVE_RANGES = { temperatureC: [-30, 60], temperatureOutC: [-30, 60], humidityPercent: [0, 100],
+    luminosityLux: [0, 100000], targetTemp: [10, 35], faucetRemainingSeconds: [0, 3600] };
+const isLiveNumber = (value, [low, high]) => typeof value === "number" && Number.isFinite(value) && value >= low && value <= high;
+const isNullableNumber = (value, range) => value === null || value === undefined || isLiveNumber(value, range);
+
+function liveForecastValid(forecast) {
+    if (forecast === undefined || forecast === null) return true;
+    if (typeof forecast !== "object" || Array.isArray(forecast)) return false;
+    const allowed = ["city", "rainProbability", "tempMaxC", "at", "simulated"];
+    if (Object.keys(forecast).some((key) => !allowed.includes(key))) return false;
+    return (forecast.city === undefined || (typeof forecast.city === "string" && forecast.city.length <= 60)) &&
+        isNullableNumber(forecast.rainProbability, [0, 100]) &&
+        isNullableNumber(forecast.tempMaxC, [-30, 60]) &&
+        isNullableNumber(forecast.at, [0, 1e14]) &&
+        (forecast.simulated === undefined || typeof forecast.simulated === "boolean");
+}
+
+function liveMessageValid(data) {
+    if (!data || typeof data !== "object" || Array.isArray(data)) return false;
+    if (Object.keys(data).some((key) => !["v", "from", "manual", "page", "state", "notify"].includes(key))) return false;
+    if (data.v !== 3 || typeof data.from !== "string" || !/^[a-z0-9]{1,12}$/.test(data.from)) return false;
+    if (typeof data.manual !== "boolean" || typeof data.notify !== "boolean") return false;
+    if (!LIVE_PAGES.includes(data.page)) return false;
+    const state = data.state;
+    if (!state || typeof state !== "object" || Array.isArray(state)) return false;
+    if (Object.keys(state).some((key) => !LIVE_STATE_FIELDS.includes(key))) return false;
+    for (const [key, range] of Object.entries(LIVE_RANGES)) {
+        const ok = key === "temperatureOutC" ? isNullableNumber(state[key], range) : isLiveNumber(state[key], range);
+        if (!ok) return false;
+    }
+    if (!["rainDetected", "motionDetected", "fanOn", "faucetOn"].every((key) => typeof state[key] === "boolean")) return false;
+    if (!Array.isArray(state.windows) || state.windows.length !== DEMO_INITIAL_STATE.windows.length ||
+        !state.windows.every((w) => w === "open" || w === "closed")) return false;
+    if (!Array.isArray(state.lights) || state.lights.length !== DEMO_INITIAL_STATE.lights.length ||
+        !state.lights.every((l) => typeof l === "boolean")) return false;
+    if (!["summer", "winter", "off"].includes(state.season)) return false;
+    if (!Object.prototype.hasOwnProperty.call(MODE_ACTIONS, state.activeMode)) return false;
+    return liveForecastValid(state.forecast);
+}
+
 function applyLiveMessage(text) {
+    if (typeof text !== "string" || text.length > 4000) return;   // as do DOMUS+ têm menos de 1 KB
     let data;
     try { data = JSON.parse(text); } catch (error) { return; }
-    if (!data || data.v !== 3 || !data.state || data.from === liveId) return;   // ignora as suas
+    if (!liveMessageValid(data) || data.from === liveId) return;   // formato errado ou é sua
     if (connectionMode !== "demo") return;
     liveLastMessageAt = Date.now();
     liveApplying = true;

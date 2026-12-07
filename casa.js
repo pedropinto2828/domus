@@ -167,6 +167,8 @@ function renderCasa(state) {
     const gasAlarm = s.gasAlarm === true;
     const level = Number.isFinite(s.waterLevelPercent) ? s.waterLevelPercent : null;
     const sounding = s.alarmSounding === true;
+    // Os 3 bipes do pedido de ajuda também fazem tocar o besouro, mas não são um alarme
+    const helpBeeps = sounding && !gasAlarm && connectionMode === "demo" && buzzerPattern() === "beep";
 
     // Gás
     $("gasStatus").textContent = !known ? "Sem comunicação"
@@ -206,10 +208,11 @@ function renderCasa(state) {
     const hero = $("heroAlert");
     const heroText = gasAlarm ? "⚠️ Alarme de gás: a janela foi aberta. Não acendas luzes nem lume."
         : s.waterLow ? "💧 O depósito da torneira está sem água."
+        : helpBeeps ? "🔔 3 bipes: o pedido de ajuda foi ouvido em casa."
         : sounding ? "🔔 O alarme está a tocar (movimento com a casa em modo Ausente)." : "";
     hero.hidden = !heroText;
     $("heroAlertText").textContent = heroText;
-    $("heroSilence").hidden = !(sounding || gasAlarm);
+    $("heroSilence").hidden = helpBeeps || !(sounding || gasAlarm);
 
     // Com gás, a decisão da casa é a segurança (não a gestão térmica)
     if (gasAlarm) {

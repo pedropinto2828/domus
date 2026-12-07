@@ -795,9 +795,41 @@ function registerOfflineSupport() {
     }).catch(() => { /* sem suporte nesta origem */ });
 }
 
+// Estatísticas em demonstração: na primeira visita, em vez de gráficos vazios, 7 dias de
+// leituras de exemplo (uma por hora), com o dia e a noite. Ficam marcadas como "exemplo".
+function seedDemoSamples() {
+    if (connectionMode !== "demo") return;
+    const now = Date.now();
+    const week = 7 * 24 * 3600000;
+    if (sensorSamples.filter((sample) => sample.timestamp > now - week).length >= 12) return;
+    const examples = [];
+    for (let hoursBack = 168; hoursBack >= 1; hoursBack -= 1) {
+        const timestamp = now - hoursBack * 3600000;
+        const date = new Date(timestamp);
+        const hour = date.getHours() + date.getMinutes() / 60;
+        const sun = Math.max(0, Math.sin(((hour - 7) / 12) * Math.PI));          // 0 de noite, 1 ao meio-dia
+        const day = (date.getDate() * 7) % 5;                                        // dias um pouco diferentes
+        const outside = 12 + day + 9 * sun;
+        examples.push({
+            timestamp,
+            source: "exemplo",
+            temperatureC: Number((21 + day * 0.4 + 3.5 * sun).toFixed(1)),
+            luminosityLux: Math.round(sun > 0 ? 40 + (520 + day * 60) * sun : 3),
+            temperatureOutC: Number(outside.toFixed(1)),
+            humidityPercent: Math.round(62 - 12 * sun + day)
+        });
+    }
+    sensorSamples = [...examples, ...sensorSamples].sort((a, b) => a.timestamp - b.timestamp).slice(-4000);
+    try {
+        localStorage.setItem("domus-sensor-samples", JSON.stringify(sensorSamples));
+    } catch (error) { /* sem armazenamento: ficam só nesta visita */ }
+    renderStatistics();
+}
+
 applyTheme(initialTheme());
 bindInteractiveEvents();
 seedDemoAutomation();
+seedDemoSamples();
 registerOfflineSupport();
 renderState(currentState);
 window.setInterval(() => {

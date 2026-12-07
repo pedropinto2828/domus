@@ -76,7 +76,7 @@ async function sosRequest(source = "aplicação") {
     appendHistory({ device: "Pedido de ajuda", action: "Pedir ajuda", source: "Modo Cuidar", result: `pedido por ${source}; aviso enviado à família` });
     showToast(telegramReady()
         ? "🆘 Pedido de ajuda enviado à família no Telegram."
-        : "🆘 Pedido registado, mas os avisos do Telegram estão desligados (Definições).");
+        : "🆘 Pedido de ajuda: aviso no telemóvel simulado. Para o receber a sério, liga o Telegram nas Definições.");
 }
 
 // De 5 em 5 segundos, em demonstração. force = true nos cenários (ignora o horário).

@@ -763,3 +763,15 @@ html[data-theme="dark"] .command-help { border-color: #2a3d5c; }
     .energy-week { gap: 4px; }
     .energy-day { font-size: 10px; }
 }
+
+/* Telemóvel simulado (avisos sem o Telegram ligado) */
+.phone-mock-stack { position: fixed; top: 84px; right: 18px; z-index: 60; display: flex; flex-direction: column; gap: 10px; width: min(340px, calc(100vw - 36px)); pointer-events: none; }
+.phone-mock { background: rgba(250, 251, 252, 0.97); color: #12161d; border-radius: 18px; padding: 12px 14px; box-shadow: 0 14px 34px rgba(10, 20, 40, 0.28); border: 1px solid rgba(18, 22, 29, 0.08); animation: phoneMockIn .35s ease-out both; }
+.phone-mock.sos { background: #fff1ec; border-color: #f3b2a1; }
+.phone-mock.leaving { opacity: 0; transform: translateY(-8px); transition: opacity .35s, transform .35s; }
+.phone-mock-head { display: flex; justify-content: space-between; font-size: 12px; color: #5b6270; margin-bottom: 4px; }
+.phone-mock strong { display: block; font-size: 15px; }
+.phone-mock p { margin: 2px 0 4px; font-size: 13.5px; line-height: 1.35; }
+.phone-mock small { font-size: 12px; color: #5b6270; }
+@keyframes phoneMockIn { from { opacity: 0; transform: translateY(-12px) scale(.98); } }
+@media (max-width: 760px) { .phone-mock-stack { top: 70px; right: 10px; left: 10px; width: auto; } }

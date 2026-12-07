@@ -93,7 +93,10 @@ const NOTICE_ICONS = { cloud_with_rain: "🌧️", umbrella: "☔", sunny: "☀�
 function sendPhoneNotice(title, message, tag = "house", priority = 4) {
     if (connectionMode !== "demo") return;
     if (typeof liveApplying !== "undefined" && liveApplying && liveSenderNotifies) return;
-    if (!telegramReady()) return;
+    if (!telegramReady()) {           // sem Telegram: o aviso aparece num telemóvel simulado no ecrã
+        showPhoneMock(title, message, tag);
+        return;
+    }
     // Formulário simples (sem pedido OPTIONS): o Telegram aceita-o diretamente
     const body = new URLSearchParams({
         chat_id: String(houseSettings.telegramChatId),
@@ -103,6 +106,43 @@ function sendPhoneNotice(title, message, tag = "house", priority = 4) {
     fetch(`https://api.telegram.org/bot${houseSettings.telegramToken}/sendMessage`, { method: "POST", body })
         .catch(() => { /* sem Internet: o aviso perde-se, a casa continua */ });
     pushSimLog(`Aviso enviado para o telemóvel: ${title}`);
+}
+
+// Telemóvel simulado: sem o Telegram ligado, os avisos aparecem no canto do ecrã,
+// como no ecrã bloqueado de um telemóvel, para se ver o que a família receberia.
+function showPhoneMock(title, message, tag) {
+    let stack = document.getElementById("phoneMockStack");
+    if (!stack) {
+        stack = document.createElement("div");
+        stack.id = "phoneMockStack";
+        stack.className = "phone-mock-stack";
+        stack.setAttribute("role", "status");
+        stack.setAttribute("aria-live", "polite");
+        document.body.append(stack);
+    }
+    const card = document.createElement("div");
+    card.className = `phone-mock${tag === "sos" ? " sos" : ""}`;
+    const head = document.createElement("div");
+    head.className = "phone-mock-head";
+    const app = document.createElement("span");
+    app.textContent = "📱 Telemóvel da família · simulado";
+    const when = document.createElement("span");
+    when.textContent = "agora";
+    head.append(app, when);
+    const strong = document.createElement("strong");
+    strong.textContent = `${NOTICE_ICONS[tag] || "🏠"} ${title}`;
+    const text = document.createElement("p");
+    text.textContent = message;
+    const hint = document.createElement("small");
+    hint.textContent = "Liga o Telegram nas Definições para o receber a sério.";
+    card.append(head, strong, text, hint);
+    stack.prepend(card);
+    while (stack.children.length > 3) stack.lastElementChild.remove();
+    window.setTimeout(() => {
+        card.classList.add("leaving");
+        window.setTimeout(() => card.remove(), 400);
+    }, 7000);
+    pushSimLog(`Aviso no telemóvel simulado: ${title}`);
 }
 
 // "Ligar ao meu Telegram": confirma o código do bot e descobre a conversa

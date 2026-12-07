@@ -1119,7 +1119,7 @@ function renderLineChart(svg, points, color, unit) {
         const circle = document.createElementNS(ns, "circle");
         circle.setAttribute("cx", String(point.x));
         circle.setAttribute("cy", String(point.y));
-        circle.setAttribute("r", "4");
+        circle.setAttribute("r", points.length > 40 ? "2" : "4");
         circle.setAttribute("fill", color);
         const title = document.createElementNS(ns, "title");
         title.textContent = `${new Date(points[index].timestamp).toLocaleString("pt-PT")}: ${point.value}${unit}`;
@@ -1192,7 +1192,8 @@ function renderStatistics() {
     $("statFaucetClosures").textContent = String(automaticFaucetClosures);
     $("statScheduleRuns").textContent = String(scheduleRuns);
     $("statisticsDataSource").textContent = samples.length
-        ? [...new Set(samples.map((sample) => sample.source === "esp32" ? "ESP32" : "demonstração"))].join(" · ")
+        ? [...new Set(samples.map((sample) => sample.source === "esp32" ? "ESP32"
+            : sample.source === "exemplo" ? "exemplo" : "demonstração"))].join(" · ")
         : "Sem amostras";
     $("statisticsEmpty").hidden = samples.length > 0;
 }
@@ -2842,7 +2843,7 @@ async function setAutomaticDevice(device, enabled) {
         renderHouseSettings();
         showToast(connectionMode === "esp32"
             ? `${houseSettings.devices[device]} em modo automático na ESP32.`
-            : "Preferência guardada neste navegador; não controla o equipamento em demonstração.");
+            : `${houseSettings.devices[device]} ${enabled ? "passa a ser controlada" : "deixa de ser controlada"} automaticamente pelo simulador (demonstração).`);
     } catch (error) {
         houseSettings = previousSettings;
         renderHouseSettings();
@@ -2857,9 +2858,9 @@ async function stopMovements(device = "all") {
             device: label,
             action: "Parar movimentos",
             source: "simulação",
-            result: "nenhum comando enviado; modo demonstração"
+            result: "simulação: os motores já estavam parados"
         });
-        showToast("Modo demonstração: nenhum movimento físico foi parado.");
+        showToast("No simulador as janelas e o portão mexem-se de imediato, por isso já estão parados. Com a ESP32, este botão corta o sinal dos motores.");
         return;
     }
     try {
@@ -2921,10 +2922,49 @@ async function testConnection() {
     }
 }
 
+// Texto com as leituras de todos os sensores (ESP32 ou simulador)
+function sensorReadingsText(state) {
+    const temperature = typeof state.temperatureC === "number"
+        ? `${numberText(state.temperatureC)} °C`
+        : "temperatura sem leitura";
+    const humidity = typeof state.humidityPercent === "number"
+        ? `${numberText(state.humidityPercent, 0)}% humidade`
+        : "humidade sem leitura";
+    const parts = [
+        temperature,
+        `exterior ${Number.isFinite(state.temperatureOutC) ? numberText(state.temperatureOutC) + " °C" : "sem leitura"}`,
+        humidity,
+        `luminosidade ${Number.isFinite(state.luminosityLux) ? Math.round(state.luminosityLux) + " lx" : "sem leitura"}`,
+        `chuva ${state.rainDetected === true ? "detetada" : state.rainDetected === false ? "não detetada" : "sem leitura"}`,
+        `movimento ${state.motionDetected === true ? "detetado" : state.motionDetected === false ? "não detetado" : "sem leitura"}`
+    ];
+    if (typeof state.gasAlarm === "boolean") {
+        parts.push(`gás ${state.gasAlarm ? "DETETADO" : state.gasSensorReady === false ? "a aquecer" : "normal"}`);
+    }
+    if (Number.isFinite(state.waterLevelPercent)) parts.push(`depósito ${Math.round(state.waterLevelPercent)} %`);
+    return parts.join("; ") + ".";
+}
+
+// Quantos sensores têm leitura (para a verificação completa)
+function sensorsWithReading(state) {
+    const checks = [
+        Number.isFinite(state.temperatureC),
+        Number.isFinite(state.humidityPercent),
+        Number.isFinite(state.luminosityLux),
+        Number.isFinite(state.temperatureOutC),
+        typeof state.rainDetected === "boolean",
+        typeof state.motionDetected === "boolean"
+    ];
+    if ("gasAlarm" in state) checks.push(typeof state.gasAlarm === "boolean");
+    if ("waterLevelPercent" in state) checks.push(Number.isFinite(state.waterLevelPercent));
+    return { ok: checks.filter(Boolean).length, total: checks.length };
+}
+
 async function testSensors() {
     if (connectionMode !== "esp32") {
-        $("sensorTestResult").textContent = "Indisponível em demonstração; sem sensores reais.";
-        showToast("Liga à ESP32 para testar as leituras reais.");
+        // Demonstração: lê os sensores do simulador, como a ESP32 leria os reais
+        $("sensorTestResult").textContent = `Simulador: ${sensorReadingsText(demoState)}`;
+        showToast("Leituras do simulador. Com a ESP32 ligada, são as leituras dos sensores reais.");
         return;
     }
     try {
@@ -2936,16 +2976,7 @@ async function testSensors() {
         setConnectionStatus("Ligada", "connected");
         recordSensorSample(state, true);
         renderStatistics();
-        const temperature = typeof state.temperatureC === "number"
-            ? `${numberText(state.temperatureC)} °C`
-            : "temperatura sem leitura";
-        const humidity = typeof state.humidityPercent === "number"
-            ? `${numberText(state.humidityPercent, 0)}% humidade`
-            : "humidade sem leitura";
-        $("sensorTestResult").textContent =
-            `${temperature}; exterior ${numberText(state.temperatureOutC)} °C; ${humidity}; luminosidade ${Number.isFinite(state.luminosityLux) ? Math.round(state.luminosityLux) + " lx" : "sem leitura"}; ` +
-            `chuva ${state.rainDetected === true ? "detetada" : state.rainDetected === false ? "não detetada" : "sem leitura"}; ` +
-            `movimento ${state.motionDetected === true ? "detetado" : state.motionDetected === false ? "não detetado" : "sem leitura"}.`;
+        $("sensorTestResult").textContent = sensorReadingsText(state);
         showToast("Leituras atuais recebidas da ESP32; sensores físicos não foram acionados.");
     } catch (error) {
         $("sensorTestResult").textContent = `Falha: ${error.message}`;
@@ -2955,7 +2986,29 @@ async function testSensors() {
 
 async function calibrateTemperature(event) {
     event.preventDefault();
-    if (connectionMode !== "esp32" || !currentState || currentState.connected !== true ||
+    if (connectionMode !== "esp32") {
+        // Demonstração: calcula a correção com a temperatura do simulador e guarda-a neste navegador
+        const referenceText = $("temperatureReference").value.trim();
+        const reference = Number(referenceText);
+        if (!referenceText || !Number.isFinite(reference) || reference < -40 || reference > 85) {
+            showToast("Indica uma temperatura de referência entre -40 e 85 °C.");
+            return;
+        }
+        const offset = Number((reference - demoState.temperatureC).toFixed(1));
+        if (offset < -10 || offset > 10) {
+            showToast("A diferença excede a correção máxima de ±10 °C.");
+            return;
+        }
+        houseSettings = { ...houseSettings, temperatureOffsetC: offset };
+        saveDemoSettings();
+        renderHouseSettings();
+        $("temperatureCalibrationStatus").textContent =
+            `Demonstração: o simulador marca ${numberText(demoState.temperatureC)} °C e o termómetro ${numberText(reference)} °C, ` +
+            `por isso a correção seria de ${numberText(offset)} °C. Com a ESP32, fica guardada na placa.`;
+        showToast("Correção calculada e guardada neste navegador (demonstração).");
+        return;
+    }
+    if (!currentState || currentState.connected !== true ||
         !Number.isFinite(currentState.temperatureC)) {
         $("temperatureCalibrationStatus").textContent =
             "Liga à ESP32 e confirma uma leitura válida antes de calibrar.";
@@ -3016,9 +3069,19 @@ async function calibrateTemperature(event) {
 
 async function runFullDiagnostics() {
     if (connectionMode !== "esp32") {
+        // Demonstração: verifica a configuração guardada neste navegador e os sensores do simulador
+        const configurationValid = isValidSettings(houseSettings) &&
+            schedules.length <= 12 && schedules.every(isValidSchedule) &&
+            automations.length <= 16 && automations.every(isValidAutomation);
+        const sensors = sensorsWithReading(demoState);
         $("fullDiagnosticsResult").textContent =
-            "Verificação indisponível em demonstração; não há ligação nem sensores reais.";
-        showToast("Liga à ESP32 para executar a verificação completa.");
+            `Demonstração · Configuração: ${configurationValid ? "válida" : "inválida"} ` +
+            `(${schedules.length} horários, ${automations.length} automatizações) · ` +
+            `Sensores do simulador: ${sensors.ok}/${sensors.total} com leitura · Relógio: hora do computador. ` +
+            "Com a ESP32 ligada, verifica também a API e o relógio DS3231.";
+        showToast(configurationValid
+            ? "Verificação da demonstração concluída."
+            : "A configuração guardada neste navegador tem um erro.");
         return;
     }
     try {
@@ -3033,20 +3096,13 @@ async function runFullDiagnostics() {
             config.schedules.every(isValidSchedule) &&
             Array.isArray(config.automations) && config.automations.length <= 16 &&
             config.automations.every(isValidAutomation);
-        const sensors = [
-            Number.isFinite(state.temperatureC),
-            Number.isFinite(state.humidityPercent),
-            Number.isFinite(state.luminosityLux),
-            Number.isFinite(state.temperatureOutC),
-            typeof state.rainDetected === "boolean",
-            typeof state.motionDetected === "boolean"
-        ];
+        const sensors = sensorsWithReading(state);
         const rtcStatus = state.rtcAvailable
             ? state.schedulesEnabled ? "RTC com hora válida" : "RTC sem hora válida"
             : "RTC não detetado";
         $("fullDiagnosticsResult").textContent =
             `API: OK · Configuração: ${configurationValid ? "válida" : "inválida"} · ` +
-            `Sensores: ${sensors.filter(Boolean).length}/5 com leitura · ${rtcStatus}. ` +
+            `Sensores: ${sensors.ok}/${sensors.total} com leitura · ${rtcStatus}. ` +
             "As saídas não foram acionadas.";
         showToast(configurationValid
             ? "Verificação concluída sem acionar equipamentos."
@@ -3678,7 +3734,11 @@ function bindEvents() {
     $("refreshState").addEventListener("click", async () => {
         await withBusyButton($("refreshState"), "A atualizar…", async () => {
             if (connectionMode === "esp32") await refreshRemoteState(true);
-            else showToast("Modo demonstração: não há sensores reais para atualizar.");
+            else {
+                if (typeof runSimulation === "function") runSimulation();
+                renderState(demoState);
+                showToast("Estado atualizado com as leituras do simulador.");
+            }
         });
     });
     $("stopMovements").addEventListener("click", () =>

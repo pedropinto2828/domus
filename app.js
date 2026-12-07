@@ -217,8 +217,8 @@ const DEMO_INITIAL_STATE = {
     faucetOn: false,
     faucetRemainingSeconds: 0,
     activeMode: "auto",
-    rtcAvailable: false,
-    schedulesEnabled: false,
+    rtcAvailable: true,        // em demonstração, o relógio é o do computador
+    schedulesEnabled: true,
     localTime: null
 };
 
@@ -511,9 +511,11 @@ function renderState(state) {
     $("systemLastContact").textContent = connectionMode === "esp32" && lastContactTime
         ? lastContactTime.toLocaleTimeString("pt-PT")
         : "--";
-    $("systemRtcStatus").textContent = state.rtcAvailable
-        ? (state.schedulesEnabled ? "RTC com hora válida" : "RTC sem hora válida")
-        : "RTC não detetado";
+    $("systemRtcStatus").textContent = connectionMode === "demo"
+        ? "Relógio do computador (demonstração)"
+        : state.rtcAvailable
+            ? (state.schedulesEnabled ? "RTC com hora válida" : "RTC sem hora válida")
+            : "RTC não detetado";
     $("summaryDisclaimer").textContent = connectionMode === "demo"
         ? "Modo de demonstração — leituras ilustrativas, não provenientes de sensores reais."
         : "Leituras reais da ESP32: temperatura interior (DHT22), luminosidade (BH1750), gás (MQ-2) e nível do depósito; a temperatura exterior vem da previsão.";
@@ -525,9 +527,11 @@ function renderState(state) {
         button.setAttribute("aria-pressed", String(selected));
     });
 
-    $("scheduleClockStatus").textContent = state.schedulesEnabled
-        ? "RTC pronto · horários ativos"
-        : "RTC sem hora válida";
+    $("scheduleClockStatus").textContent = connectionMode === "demo"
+        ? "Horários ativos · relógio do computador"
+        : state.schedulesEnabled
+            ? "RTC pronto · horários ativos"
+            : "RTC sem hora válida";
     $("automationNotice").textContent = connectionMode === "demo"
         ? "Modo demonstração: nenhuma regra ou ordem é enviada à ESP32."
         : "Regras e horários são guardados na ESP32. A execução local continua sem Wi-Fi.";
@@ -1261,7 +1265,9 @@ function renderDiagnostics() {
                     : "Sem resposta da API";
             return [houseSettings.devices[device], status];
         });
-    deviceDescriptions.push(["RTC / horários", currentState
+    deviceDescriptions.push(["RTC / horários", connectionMode === "demo"
+        ? "Simulado: relógio do computador; os horários correm neste site"
+        : currentState
         ? currentState.rtcAvailable
             ? currentState.schedulesEnabled ? "RTC com hora válida" : "RTC sem hora válida"
             : "RTC não detetado"

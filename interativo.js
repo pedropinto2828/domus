@@ -826,6 +826,41 @@ function seedDemoSamples() {
     renderStatistics();
 }
 
+// Horários em demonstração: à hora marcada, este site executa a ordem, como a ESP32 faria
+// com o relógio DS3231 (aqui, com o relógio do computador). Os horários de uma vez desligam-se.
+const demoScheduleLastRun = {};
+async function runDemoSchedules() {
+    if (connectionMode !== "demo") return;
+    const now = new Date();
+    const weekday = (now.getDay() + 6) % 7;               // 0 = segunda, como no firmware
+    const minuteKey = `${now.toDateString()} ${now.getHours()}:${now.getMinutes()}`;
+    let oneShotDone = false;
+    for (const schedule of [...schedules]) {
+        if (!schedule.enabled || !(schedule.daysMask & (1 << weekday))) continue;
+        if (schedule.hour !== now.getHours() || schedule.minute !== now.getMinutes()) continue;
+        if (demoScheduleLastRun[schedule.id] === minuteKey) continue;
+        demoScheduleLastRun[schedule.id] = minuteKey;
+        const isMode = typeof schedule.mode === "string";
+        const ok = await executeConfiguredAction(isMode ? "mode" : schedule.device, isMode ? schedule.mode : schedule.action);
+        appendHistory({
+            device: schedule.name || "Horário",
+            action: "Executar horário",
+            source: "horário",
+            result: ok ? "executado à hora marcada (relógio do computador)" : "não executado (bloqueado pela segurança)"
+        });
+        pushSimLog(`Horário${schedule.name ? ` «${schedule.name}»` : ""} executado às ${String(schedule.hour).padStart(2, "0")}:${String(schedule.minute).padStart(2, "0")}`);
+        if (schedule.repeat === false) {
+            schedule.enabled = false;
+            oneShotDone = true;
+        }
+    }
+    if (oneShotDone) {
+        try { localStorage.setItem("domus-schedules", JSON.stringify(schedules)); } catch (error) { /* sem armazenamento */ }
+        renderScheduleList();
+    }
+}
+window.setInterval(() => { runDemoSchedules(); }, 5000);
+
 applyTheme(initialTheme());
 bindInteractiveEvents();
 seedDemoAutomation();

@@ -41,8 +41,8 @@ function houseScreenLines() {
     const state = connectionMode === "esp32" && currentState ? currentState : demoState;
     if (state.gasAlarm === true) return ["ALARME DE GAS!", "Janela aberta"];
     if (connectionMode === "esp32" && typeof state.lcdNote === "string" && state.lcdNote.trim()) {
-        const text = lcdFold(state.lcdNote.slice(0, 16)) ;
-        return [text, lcdFold(state.lcdNote.slice(17))];
+        const [line1 = "", line2 = ""] = state.lcdNote.split("\n");   // a ESP32 separa as linhas com "\n"
+        return [lcdFold(line1), lcdFold(line2)];
     }
     if (connectionMode !== "esp32" && Date.now() < houseScreen.until) return [houseScreen.line1, houseScreen.line2];
     if (Date.now() - houseScreen.lastPage >= 3000) {

@@ -128,7 +128,7 @@ function careCheck({ force = false } = {}) {
     // Resumo do dia às 20h (como daySummaryUpdate e daySummaryDue do cuidar.h)
     const minuteOfDay = clock.getHours() * 60 + clock.getMinutes();
     careDayUpdate(clock, minuteOfDay, demoState.motionDetected === true, Number(demoState.temperatureC));
-    if (care.summary !== false && !careDay.sent && minuteOfDay >= 20 * 60 && minuteOfDay < 21 * 60) {
+    if (care.enabled && care.summary !== false && !careDay.sent && minuteOfDay >= 20 * 60 && minuteOfDay < 21 * 60) {   // só com o Modo Cuidar ligado
         careDay.sent = true;
         sendDaySummary();
     }

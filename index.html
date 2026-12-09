@@ -456,6 +456,9 @@
                         <div class="sim-pause" id="simPause" hidden><span id="simPauseText">Gestão térmica em pausa.</span><button type="button" class="text-button" id="simResume">Retomar agora</button></div>
                         <h4>Últimas decisões</h4>
                         <ol class="sim-log" id="simLog"></ol>
+                        <h4>Ecrã da casa (LCD 16×2)</h4>
+                        <div class="house-lcd" role="img" aria-label="Ecrã LCD da casa"><span id="houseLcd1"></span><span id="houseLcd2"></span></div>
+                        <p class="house-lcd-help">O mesmo que o ecrã da maquete mostra. Quando a casa faz alguma coisa sozinha, aparece aqui durante 10 segundos.</p>
                     </div>
                 </div>
             </section>
@@ -476,6 +479,10 @@
                 <article class="energy-card"><span class="energy-label">Água hoje</span><strong id="energyTodayWater">--</strong><span class="energy-detail">pela torneira</span></article>
                 <article class="energy-card"><span class="energy-label">Últimos 7 dias</span><strong id="energyWeekKwh">--</strong><span class="energy-detail" id="energyWeekCost">--</span></article>
             </div>
+            <article class="energy-saving" id="energySaving" aria-live="polite">
+                <div><span class="energy-label">Poupança estimada · últimos 7 dias</span><strong id="energySavingWeek">--</strong><span class="energy-detail" id="energySavingKwh">--</span></div>
+                <div><span class="energy-label">Num mês, a este ritmo</span><strong id="energySavingMonth">--</strong><span class="energy-detail" id="energySavingPlan">--</span></div>
+            </article>
             <p class="energy-tip" id="energyTip">A calcular…</p>
             <div class="energy-grid">
                 <div class="energy-panel">
@@ -490,6 +497,7 @@
             <details class="energy-how">
                 <summary>Como é calculado</summary>
                 <p>Potências usadas: cada luz LED 8 W · ventoinha 45 W · motor da janela ou do estore 60 W durante 15 s por movimento · bomba da torneira 30 W · sistema DOMUS+ (ESP32 e sensores) 1 W sempre ligado. Água: 6 litros por minuto com a torneira aberta. O preço da eletricidade muda-se em Definições.</p>
+                <p><strong>Poupança estimada:</strong> a maquete não tem ar condicionado nem aquecedor, por isso a poupança é uma estimativa com estes pressupostos. No verão, enquanto a casa se arrefece sozinha (janela aberta com fora mais fresco, ou estore em baixo com sol forte), com a ventoinha desligada e a casa acima da temperatura-alvo menos 1 °C, conta-se metade do tempo de um ar condicionado de 1000 W que não foi preciso ligar (500 W). No inverno, enquanto o estore está aberto ao sol (mais de 400 lx) com a casa abaixo da temperatura-alvo, conta-se um quarto do tempo de um aquecedor de 1000 W (250 W). O mês é a média dos últimos 7 dias × 30. A comparação é com o plano Conforto (5,99 €/mês).</p>
             </details>
         </section>
         </div>
@@ -893,6 +901,8 @@
                     <label class="connection-field">Humidade alta acima de (%)<input id="careMaxHumidity" type="number" min="40" max="95" step="1"></label>
                 </div>
                 <label class="settings-check"><input id="careFast" type="checkbox"> <strong>Modo apresentação:</strong> avisos 60 vezes mais rápidos (1 hora sem movimento passa a 1 minuto, 30 minutos de frio passam a 30 segundos). Ligar só para mostrar a casa; desligar depois.</label>
+                <label class="settings-check"><input id="careSummary" type="checkbox"> <strong>Resumo do dia às 20h:</strong> a família recebe uma mensagem tranquila com a hora do primeiro movimento, as temperaturas do dia, os lembretes e os pedidos de ajuda.</label>
+                <button class="secondary-button" id="careSummaryNow" type="button">Ver o resumo de hoje agora</button>
                 <p class="settings-help">Frio ou calor: avisa se durar 30 minutos. Humidade: avisa se durar 2 horas. De noite e no modo Ausente, a falta de movimento não gera aviso. O botão <strong>🆘 Pedir ajuda</strong> do Início, e as frases "preciso de ajuda" ou "socorro" ao Telegram ou à Siri, avisam logo a família.</p>
                 <h3>Lembretes diários</h3>
                 <div class="care-reminders">
@@ -1089,13 +1099,14 @@
     </div>
     </main>
     <script src="app.js"></script>
-    <script src="interativo.js?v=26"></script>
-    <script src="previsao.js?v=26"></script>
-    <script src="energia.js?v=26"></script>
-    <script src="comandos.js?v=26"></script>
-    <script src="cuidar.js?v=26"></script>
-    <script src="casa.js?v=26"></script>
-    <script src="planos.js?v=26"></script>
-    <script src="aovivo.js?v=26"></script>
+    <script src="interativo.js?v=28"></script>
+    <script src="previsao.js?v=28"></script>
+    <script src="energia.js?v=28"></script>
+    <script src="comandos.js?v=28"></script>
+    <script src="cuidar.js?v=28"></script>
+    <script src="casa.js?v=28"></script>
+    <script src="ecra.js?v=28"></script>
+    <script src="planos.js?v=28"></script>
+    <script src="aovivo.js?v=28"></script>
 </body>
 </html>

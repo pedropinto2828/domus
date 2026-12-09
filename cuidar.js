@@ -74,6 +74,8 @@ async function sosRequest(source = "aplicação") {
         sendPhoneNotice("Pedido de ajuda", `Foi pedida ajuda em casa (${source}). Liga já para confirmar se está tudo bem.`, "sos", 5);
     }
     appendHistory({ device: "Pedido de ajuda", action: "Pedir ajuda", source: "Modo Cuidar", result: `pedido por ${source}; aviso enviado à família` });
+    careDay.helpRequests += 1;
+    if (typeof houseScreenNote === "function") houseScreenNote("Pedido de ajuda", "Familia avisada");
     showToast(telegramReady()
         ? "🆘 Pedido de ajuda enviado à família no Telegram."
         : "🆘 Pedido de ajuda: aviso no telemóvel simulado. Para o receber a sério, liga o Telegram nas Definições.");
@@ -119,9 +121,52 @@ function careCheck({ force = false } = {}) {
         if (reminder.time === hhmm && reminder.text && careReminderDone[index] !== minuteKey) {
             careReminderDone[index] = minuteKey;
             careNotice("Lembrete", reminder.text, "alarm_clock", "lembrete", reminder.text);
+            careDay.reminders += 1;
+            if (typeof houseScreenNote === "function") houseScreenNote("Lembrete:", reminder.text);
         }
     });
+    // Resumo do dia às 20h (como daySummaryUpdate e daySummaryDue do cuidar.h)
+    const minuteOfDay = clock.getHours() * 60 + clock.getMinutes();
+    careDayUpdate(clock, minuteOfDay, demoState.motionDetected === true, Number(demoState.temperatureC));
+    if (care.summary !== false && !careDay.sent && minuteOfDay >= 20 * 60 && minuteOfDay < 21 * 60) {
+        careDay.sent = true;
+        sendDaySummary();
+    }
     renderCare();
+}
+
+/* ---------- Resumo do dia para a família ---------- */
+const careDay = { day: "", firstMotionMin: -1, tMin: NaN, tMax: NaN, reminders: 0, helpRequests: 0, sent: false };
+
+function careDayUpdate(clock, minuteOfDay, motion, temperature) {
+    const day = clock.toDateString();
+    if (careDay.day !== day) Object.assign(careDay, { day, firstMotionMin: -1, tMin: NaN, tMax: NaN, reminders: 0, helpRequests: 0, sent: false });
+    if (motion && careDay.firstMotionMin < 0 && minuteOfDay >= 5 * 60) careDay.firstMotionMin = minuteOfDay;
+    if (Number.isFinite(temperature)) {
+        if (!Number.isFinite(careDay.tMin) || temperature < careDay.tMin) careDay.tMin = temperature;
+        if (!Number.isFinite(careDay.tMax) || temperature > careDay.tMax) careDay.tMax = temperature;
+    }
+}
+
+function daySummaryText() {
+    const pad = (n) => String(n).padStart(2, "0");
+    let text = "Hoje: ";
+    text += careDay.firstMotionMin >= 0
+        ? `primeiro movimento às ${pad(Math.floor(careDay.firstMotionMin / 60))}:${pad(careDay.firstMotionMin % 60)}`
+        : "sem movimento registado";
+    if (Number.isFinite(careDay.tMin)) text += `; dentro de casa entre ${decimalText(careDay.tMin, 1)} e ${decimalText(careDay.tMax, 1)} °C`;
+    text += `; ${careDay.reminders} ${careDay.reminders === 1 ? "lembrete" : "lembretes"}`;
+    text += careDay.helpRequests === 0
+        ? "; nenhum pedido de ajuda."
+        : `; ${careDay.helpRequests} ${careDay.helpRequests === 1 ? "pedido" : "pedidos"} de ajuda.`;
+    return text;
+}
+
+function sendDaySummary() {
+    const text = daySummaryText();
+    if (typeof sendPhoneNotice === "function") sendPhoneNotice("Resumo do dia", text, "house", 2);
+    appendHistory({ device: "Modo Cuidar", action: "Resumo do dia", source: "Modo Cuidar", result: "resumo enviado à família" });
+    return text;
 }
 
 /* ---------- Início e Definições ---------- */
@@ -160,6 +205,7 @@ function renderCareForm() {
     $("careMaxTemp").value = care.maxTemp;
     $("careMaxHumidity").value = care.maxHumidity;
     $("careFast").checked = care.fast === true;
+    $("careSummary").checked = care.summary !== false;
     for (let i = 1; i <= 4; i += 1) {
         const reminder = (care.reminders || [])[i - 1] || {};
         $(`careReminderTime${i}`).value = reminder.time || "";
@@ -185,6 +231,7 @@ function readCareForm() {
         maxTemp: Number($("careMaxTemp").value),
         maxHumidity: Number($("careMaxHumidity").value),
         fast: $("careFast").checked,
+        summary: $("careSummary").checked,
         reminders
     };
 }
@@ -252,3 +299,14 @@ $("sosButton").addEventListener("click", () => sosRequest("aplicação"));
 $("simHelpButton").addEventListener("click", () => sosRequest("botão da casa"));
 renderCareForm();
 window.setInterval(careCheck, 5000);
+
+// "Ver o resumo de hoje agora" (Definições › Modo Cuidar): para mostrar sem esperar pelas 20h
+document.getElementById("careSummaryNow")?.addEventListener("click", () => {
+    if (connectionMode === "esp32") {
+        showToast("Com a ESP32, o resumo é enviado pela placa às 20h, pelo Telegram.");
+        return;
+    }
+    const clock = new Date();
+    careDayUpdate(clock, clock.getHours() * 60 + clock.getMinutes(), demoState.motionDetected === true, Number(demoState.temperatureC));
+    showToast(`Resumo do dia: ${sendDaySummary()}`);
+});

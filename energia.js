@@ -17,6 +17,30 @@ const ENERGY_REMOTE_MS = 60000;
 // Número com vírgula, à portuguesa: 23.5 -> "23,5"
 const decimalText = (value, decimals) => Number(value).toLocaleString("pt-PT", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 
+// Poupança estimada (como energySavingW() no energia.h do firmware; pressupostos em "Como é calculado")
+const SAVING_SUMMER_W = 500;   // metade do tempo de um ar condicionado de 1000 W
+const SAVING_WINTER_W = 250;   // um quarto do tempo de um aquecedor de 1000 W
+const PLAN_CONFORTO_EUR = 5.99;
+
+function energySavingW(state, target) {
+    const tempIn = Number(state.temperatureC);
+    if (!Number.isFinite(tempIn)) return 0;
+    const windows = state.windows || [];
+    const lux = Number(state.luminosityLux);
+    const season = state.season || houseSettings.season;
+    if (season === "summer") {
+        const needsCooling = tempIn > target - 1;
+        const ventilating = windows[0] === "open" && Number.isFinite(state.temperatureOutC) && state.temperatureOutC < tempIn;
+        const shading = windows[1] === "closed" && Number.isFinite(lux) && lux > 600;
+        return !state.fanOn && needsCooling && (ventilating || shading) ? SAVING_SUMMER_W : 0;
+    }
+    if (season === "winter") {
+        const solarGain = windows[1] === "open" && Number.isFinite(lux) && lux > 400;
+        return solarGain && tempIn < target ? SAVING_WINTER_W : 0;
+    }
+    return 0;
+}
+
 let energyLocalDays = loadEnergyDays();   // [{ date, devices: {...Wh}, waterL }], o último é hoje
 
 // Primeira visita em demonstração: em vez de tudo a zero, começa com 6 dias de exemplo
@@ -37,6 +61,8 @@ function energyExampleDays() {
         day.devices.faucet = ENERGY_W.pump * (3 * 30 / 3600) * share;   // 3 vezes 30 s
         day.waterL = ENERGY_WATER_L_PER_S * 90 * share;
         day.devices.system = ENERGY_W.system * 24 * share;
+        // Poupança de exemplo: no inverno, 4 h de estore aberto ao sol (250 W); no verão, 5 h a arrefecer sozinha (500 W)
+        day.savedWh = (houseSettings.season === "summer" ? SAVING_SUMMER_W * 5 : SAVING_WINTER_W * 4) * vary * share;
         days.push(day);
     }
     return days;
@@ -54,7 +80,7 @@ function localDateKey(date = new Date()) {
 }
 
 function emptyEnergyDay(date) {
-    return { date, devices: Object.fromEntries(ENERGY_KEYS.map((key) => [key, 0])), waterL: 0 };
+    return { date, devices: Object.fromEntries(ENERGY_KEYS.map((key) => [key, 0])), waterL: 0, savedWh: 0 };
 }
 
 function loadEnergyDays() {
@@ -99,6 +125,7 @@ function energyTick() {
         day.waterL += ENERGY_WATER_L_PER_S * seconds;
     }
     day.devices.system += ENERGY_W.system * hours;
+    day.savedWh = (Number(day.savedWh) || 0) + energySavingW(demoState, Number(houseSettings.targetTemp) || 25) * hours;
     // Cada vez que a janela ou o estore mudam de posição, conta um movimento do motor
     const windowsNow = demoState.windows || [];
     const windowsBefore = JSON.parse(energyLastWindows);
@@ -178,6 +205,19 @@ function renderEnergy() {
         week.push({ date, key, wh: found ? dayTotalWh(found) : 0, today: back === 0 });
     }
     const weekWh = week.reduce((sum, day) => sum + day.wh, 0);
+    // Poupança estimada: últimos 7 dias e, a este ritmo, num mês; comparada com o plano Conforto
+    const savedWeekWh = week.reduce((sum, day) => {
+        const found = days.find((item) => item.date === day.key);
+        return sum + (found ? Number(found.savedWh) || 0 : 0);
+    }, 0);
+    const savedWeekEur = savedWeekWh / 1000 * price;
+    const savedMonthEur = savedWeekEur / 7 * 30;
+    $("energySavingWeek").textContent = formatEuro(savedWeekEur);
+    $("energySavingKwh").textContent = `${decimalText(savedWeekWh / 1000, 2)} kWh que a casa evitou gastar`;
+    $("energySavingMonth").textContent = `≈ ${formatEuro(savedMonthEur)}`;
+    $("energySavingPlan").textContent = savedMonthEur >= PLAN_CONFORTO_EUR
+        ? `paga o plano Conforto (${decimalText(PLAN_CONFORTO_EUR, 2)} €/mês)`
+        : `${Math.round(savedMonthEur / PLAN_CONFORTO_EUR * 100)} % do plano Conforto (${decimalText(PLAN_CONFORTO_EUR, 2)} €/mês)`;
     $("energyWeekKwh").textContent = `${decimalText(weekWh / 1000, 3)} kWh`;
     $("energyWeekCost").textContent = formatEuro(weekWh / 1000 * price);
 

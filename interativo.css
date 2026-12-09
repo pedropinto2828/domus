@@ -775,3 +775,25 @@ html[data-theme="dark"] .command-help { border-color: #2a3d5c; }
 .phone-mock small { font-size: 12px; color: #5b6270; }
 @keyframes phoneMockIn { from { opacity: 0; transform: translateY(-12px) scale(.98); } }
 @media (max-width: 760px) { .phone-mock-stack { top: 70px; right: 10px; left: 10px; width: auto; } }
+
+/* Ecrã da casa (LCD 16×2) no simulador */
+.house-lcd { display: inline-flex; flex-direction: column; gap: 2px; padding: 10px 14px; border-radius: 8px; background: #1f3b14; border: 6px solid #2b2f36; box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.45); font-family: "Courier New", monospace; font-size: 18px; line-height: 1.2; color: #c9f27a; letter-spacing: 0.04em; white-space: pre; max-width: 100%; overflow: hidden; }
+
+/* Poupança estimada (Energia) */
+.energy-saving { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0 4px; padding: 16px 18px; border-radius: 16px; background: #e5f4e4; border: 1px solid #bfe2bc; }
+.energy-saving > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.energy-saving strong { font-size: 24px; color: #1d5a2a; }
+.energy-saving .energy-detail { color: #3c5a40; }
+[data-theme="dark"] .energy-saving { background: #183223; border-color: #2c5a3a; }
+[data-theme="dark"] .energy-saving strong { color: #8fdc9c; }
+[data-theme="dark"] .energy-saving .energy-detail, [data-theme="dark"] .energy-saving .energy-label { color: #b8d9bd; }
+@media (max-width: 540px) { .energy-saving { grid-template-columns: 1fr; } }
+.house-lcd-help { font-size: 13px; line-height: 1.4; color: #5b6270; margin: 6px 0 0; }
+[data-theme="dark"] .house-lcd-help { color: #a9b4c3; }
+
+/* Diagnóstico: os textos compridos passam para a linha seguinte (não saem do ecrã) */
+.diagnostics-list span { flex: 1 1 0; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+    .diagnostics-list li { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; }
+    .diagnostics-list strong, .diagnostics-list span { flex: none; width: 100%; text-align: left; }
+}

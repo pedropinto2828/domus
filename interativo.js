@@ -139,7 +139,7 @@ function thermalDecision(state) {
         reasons.push({ ok: false, text: `Modo ${MODE_NAMES[mode] || mode}: a gestão térmica só funciona nos modos Automático e ECO.` });
         return { active: false, reasons, actions, verdict: `Modo ${MODE_NAMES[mode] || mode}: a casa mantém o perfil do modo.` };
     }
-    reasons.push({ ok: true, text: `Modo ${MODE_NAMES[mode]}: gestão térmica ativa${mode === "eco" ? " (sem ventoinha)" : ""}.` });
+    reasons.push({ ok: true, text: `Modo ${MODE_NAMES[mode]}: a gestão térmica pode atuar${mode === "eco" ? " (sem ventoinha)" : ""}.` });
     if (paused) {
         reasons.push({ ok: false, text: "Houve uma ordem manual há menos de 10 minutos: a casa respeita a tua decisão." });
         return { active: false, reasons, actions, verdict: "Gestão térmica em pausa depois de uma ordem manual." };

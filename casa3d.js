@@ -274,6 +274,8 @@ function n3Fit() {
     const viewport = document.querySelector(".n3-viewport");
     const world = n3("n3World");
     if (!viewport || !world) return;
+    // Com o Início escondido (outra página aberta) o palco mede 0: não mexer, senão a casa fica minúscula ao voltar.
+    if (!viewport.clientWidth || !viewport.clientHeight) return;
     const fit = Math.min(viewport.clientWidth / 980, viewport.clientHeight / 720, 1.15);
     world.style.setProperty("--fit", Math.max(0.32, fit).toFixed(3));
 }
@@ -620,3 +622,14 @@ function n3Init() {
 }
 
 n3Init();
+
+// Volta a ajustar o tamanho da casa sempre que o palco muda de tamanho (por exemplo, ao voltar ao Início).
+if (typeof ResizeObserver === "function") {
+    const n3Watch = () => {
+        const viewport = document.querySelector(".n3-viewport");
+        if (!viewport) return false;
+        new ResizeObserver(() => n3Fit()).observe(viewport);
+        return true;
+    };
+    if (!n3Watch()) document.addEventListener("DOMContentLoaded", n3Watch);
+}

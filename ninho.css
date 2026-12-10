@@ -1,0 +1,130 @@
+/* =====================================================================
+   Ninho · visual claro e translúcido (carregado por último)
+   Muda as cores, as letras e os cartões de todas as páginas,
+   sem mexer na organização do site.
+   ===================================================================== */
+
+:root {
+    --brand: #2f5bea;
+    --brand-dark: #1e3fb4;
+    --brand-gradient: linear-gradient(135deg, #3d7bff 0%, #2448c8 100%);
+    --ink: #111a2e;
+    --muted: #64708a;
+    --bg: #eef2f8;
+    --surface: #ffffff;
+    --text: #111a2e;
+    --border: #e1e7f0;
+    --green: #2f5bea;          /* o verde antigo passa a ser o azul do Ninho */
+    --green-dark: #1e3fb4;
+    --glass: rgba(255, 255, 255, .66);
+    --glass-strong: rgba(255, 255, 255, .86);
+    --glass-border: rgba(255, 255, 255, .75);
+    --glass-shadow: 0 18px 50px rgba(30, 50, 100, .10), 0 2px 6px rgba(30, 50, 100, .04);
+    --font-body: "Plus Jakarta Sans", "DM Sans", system-ui, sans-serif;
+    --font-display: "Plus Jakarta Sans", "Manrope", system-ui, sans-serif;
+    --radius: 22px;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--ink);
+    background:
+        radial-gradient(900px 600px at 8% -10%, rgba(120, 160, 255, .28), transparent 60%),
+        radial-gradient(800px 600px at 100% 0%, rgba(255, 190, 150, .22), transparent 60%),
+        radial-gradient(900px 700px at 60% 110%, rgba(140, 220, 200, .20), transparent 60%),
+        var(--bg);
+    background-attachment: fixed;
+}
+
+h1, h2, h3, .section-heading h2, .dashboard-heading h1 { font-family: var(--font-display); letter-spacing: -.02em; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline-color: #8fb0ff; }
+
+/* Menu lateral claro, como um painel de vidro */
+.sidebar {
+    margin: 14px 0 14px 14px;
+    inset: 0 auto 0 0;
+    height: calc(100vh - 28px);
+    border-radius: 28px;
+    background: var(--glass-strong);
+    color: var(--ink);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(22px) saturate(1.5);
+    -webkit-backdrop-filter: blur(22px) saturate(1.5);
+}
+.sidebar-brand-mark {
+    background: var(--brand-gradient);
+    box-shadow: 0 8px 20px rgba(36, 72, 200, .35);
+    border-radius: 14px;
+}
+.sidebar-brand-mark svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sidebar-brand strong { font-family: var(--font-display); color: var(--ink); letter-spacing: -.03em; }
+.sidebar-brand strong span { color: var(--brand); }
+.sidebar-brand small { color: var(--muted); }
+.sidebar-label { color: #94a0b6; }
+.portal-nav .nav-item { color: #4a5670; border-radius: 14px; font-weight: 600; }
+.portal-nav .nav-item:hover { background: rgba(47, 91, 234, .07); color: var(--ink); }
+.portal-nav .nav-item.active { background: var(--brand-gradient); color: #fff; box-shadow: 0 8px 18px rgba(36, 72, 200, .3); }
+.sidebar-footer { border-top-color: rgba(17, 26, 46, .08); color: var(--muted); }
+.sidebar-status-dot { background: #2fbf7f; box-shadow: 0 0 0 4px rgba(47, 191, 127, .15); }
+
+@media (min-width: 901px) {
+    .app-workspace { width: calc(100% - 280px); margin-left: 280px; }
+}
+
+/* Cabeçalho */
+.dark-brand .domus-name { font-family: var(--font-display); color: var(--ink); letter-spacing: -.03em; }
+.dark-brand .domus-subtitle { color: var(--muted); }
+.command-trigger, .icon-button, .connection-pill {
+    background: var(--glass-strong) !important;
+    border: 1px solid var(--glass-border) !important;
+    box-shadow: 0 6px 18px rgba(30, 50, 100, .07);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+/* Cartões em vidro em todas as páginas */
+.summary-card, .device-card, .statistics-card, .schedule-item, .history-item, .automation-item,
+.settings-section, .energy-card, .energy-saving, .plan-card, .about-card, .diagnostics-list li,
+.floor-room, .live3d-panel, .mode-button, .care-card, .home-preview-list li, .sim-card,
+.section-block > .card, .notice-card {
+    background: var(--glass) !important;
+    border: 1px solid var(--glass-border) !important;
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(16px) saturate(1.3);
+    -webkit-backdrop-filter: blur(16px) saturate(1.3);
+    border-radius: 20px !important;
+}
+.summary-card { transition: transform .2s, box-shadow .2s; }
+.summary-card:hover { transform: translateY(-3px); box-shadow: 0 24px 50px rgba(30, 50, 100, .14); }
+.summary-card svg { color: var(--brand); }
+
+/* Botões */
+.hero-button {
+    border-radius: 14px !important;
+    border: 1px solid var(--border) !important;
+    background: #fff !important;
+    color: var(--ink) !important;
+    font-weight: 700 !important;
+    transition: transform .15s, box-shadow .2s;
+}
+.hero-button:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(30, 50, 100, .1); }
+.hero-button.primary { background: var(--brand-gradient) !important; color: #fff !important; border-color: transparent !important; }
+.hero-button.sos { background: linear-gradient(135deg, #ff5f6d, #d8344a) !important; color: #fff !important; border-color: transparent !important; box-shadow: 0 10px 24px rgba(216, 52, 74, .3); }
+.save-settings, .primary-button { background: var(--brand-gradient) !important; border-color: transparent !important; }
+
+/* Tema escuro: o site usa o filtro de interativo.css (inverte as cores); a casa 3D volta às cores reais. */
+html[data-theme="dark"] body { background: #0d1626; }
+html[data-theme="dark"] .sidebar { background: rgba(22, 32, 54, .92); border-color: rgba(255, 255, 255, .06); color: #e8eefb; }
+html[data-theme="dark"] .sidebar-brand strong { color: #f1f5ff; }
+html[data-theme="dark"] .sidebar-brand small, html[data-theme="dark"] .sidebar-label, html[data-theme="dark"] .sidebar-footer { color: #8e9bb5; }
+html[data-theme="dark"] .portal-nav .nav-item { color: #b9c4da; }
+html[data-theme="dark"] .portal-nav .nav-item:hover { background: rgba(255, 255, 255, .06); color: #fff; }
+html[data-theme="dark"] .portal-nav .nav-item.active { color: #fff; }
+
+@media (max-width: 900px) {
+    .sidebar { margin: 0; height: 100vh; border-radius: 0 28px 28px 0; }
+}
+
+/* Página Planos e Sobre: faixa no azul do Ninho */
+.plans-hero, .about-hero { background: linear-gradient(135deg, #2f5bea 0%, #1d3aa8 60%, #172d7c 100%) !important; }

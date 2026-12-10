@@ -1,4 +1,4 @@
-/* DOMUS+ — "Falar com a casa" no site (modo de demonstração).
+/* Ninho — "Falar com a casa" no site (modo de demonstração).
  *
  * Escreve-se ao bot do Telegram, por exemplo "abrir janela 1" ou "liga a luz da sala",
  * e a casa obedece e responde. Em demonstração é este site (aberto no computador) que

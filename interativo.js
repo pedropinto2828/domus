@@ -1,5 +1,5 @@
 /*
- * DOMUS+ — funcionalidades interativas do site
+ * Ninho — funcionalidades interativas do site
  * - Simulador de ambiente (modo demonstração) com as mesmas regras do firmware
  * - Explicação da decisão da casa ("o que a casa decidiu e porquê")
  * - Página Início com resumo do clima e medidor de conforto
@@ -567,7 +567,7 @@ function render3DEnvironment(state) {
 /* ---------- pesquisa rápida (Ctrl+K) ---------- */
 
 const PAGE_LABELS = {
-    home: "Início", plant: "Mapa da casa", live3d: "Vista 3D ao Vivo", equipment: "Equipamentos",
+    home: "Início", plant: "Mapa da casa", live3d: "Simulador", equipment: "Equipamentos",
     automations: "Automatizações", schedules: "Horários", energy: "Energia", statistics: "Estatísticas",
     alerts: "Alertas", history: "Histórico", diagnostics: "Diagnóstico", settings: "Definições", plans: "Planos e preços", about: "Sobre o projeto"
 };

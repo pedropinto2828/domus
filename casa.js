@@ -1,4 +1,4 @@
-/* DOMUS+ — casa completa no site: portão, alarme de gás, depósito da torneira, besouro e ecrã.
+/* Ninho — casa completa no site: portão, alarme de gás, depósito da torneira, besouro e ecrã.
  *
  * As regras são as MESMAS do firmware (casa.h):
  *  - gás (MQ-2): só conta depois de o sensor aquecer; 3 s seguidos = alarme; normal durante 30 s = fim.

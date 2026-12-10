@@ -1,4 +1,4 @@
-/* DOMUS+ — estilos das funcionalidades interativas (interativo.js) */
+/* Ninho — estilos das funcionalidades interativas (interativo.js) */
 
 :root {
     --accent: #2f80c9;
@@ -464,7 +464,7 @@ html[data-theme="dark"] .app-workspace {
     background: #f3f6fa;
 }
 
-html[data-theme="dark"] .app-workspace :is(.live3d-viewport, .home-hero, .about-hero, .plans-hero, img, .lcd-preview, .scenario-chip.active, .sim-season input:checked + span, .sim-switch input:checked + span) {
+html[data-theme="dark"] .app-workspace :is(.live3d-viewport, .n3-stage, .n3-room-bulb, .n3-quick-icon, .hero-button.sos, .hero-button.primary, .home-hero, .about-hero, .plans-hero, img, .lcd-preview, .scenario-chip.active, .sim-season input:checked + span, .sim-switch input:checked + span) {
     filter: invert(1) hue-rotate(180deg);
 }
 

@@ -1,11 +1,11 @@
 {
-  "name": "DOMUS+ Casa Inteligente",
-  "short_name": "DOMUS+",
-  "description": "Controlo da casa inteligente DOMUS+ com ESP32, gestão térmica sazonal e Vista 3D.",
+  "name": "Ninho · A casa que cuida",
+  "short_name": "Ninho",
+  "description": "Ninho: casa inteligente com ESP32, casa em 3D, gestão térmica sazonal e Modo Cuidar.",
   "lang": "pt-PT",
   "start_url": "index.html",
   "display": "standalone",
-  "background_color": "#f3f6fa",
-  "theme_color": "#10233f",
+  "background_color": "#eef2f8",
+  "theme_color": "#2f5bea",
   "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
 }

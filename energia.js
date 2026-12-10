@@ -1,4 +1,4 @@
-/* DOMUS+ — Energia estimada (página Energia).
+/* Ninho — Energia estimada (página Energia).
  *
  * A maquete não tem sensor de corrente: a energia é ESTIMADA com potência × tempo.
  * Ex.: a ventoinha (45 W) ligada 2 horas gasta 45 × 2 = 90 Wh = 0,09 kWh.
@@ -162,7 +162,7 @@ const formatEuro = (eur) => (eur > 0 && eur < 0.01 ? "menos de 0,01 €" : `${de
 
 function energyDeviceName(key) {
     if (key === "windows") return "Motores (janela e estore)";
-    if (key === "system") return "Sistema DOMUS+";
+    if (key === "system") return "Sistema Ninho";
     return isLight(key) ? `Luz ${simDeviceName(key)}` : simDeviceName(key);
 }
 
@@ -265,7 +265,7 @@ function renderEnergy() {
     const top = energyTop(today);
     const devicesWh = todayWh - (Number(today.devices.system) || 0);
     let tip;
-    if (!top) tip = "Hoje ainda nenhum equipamento gastou energia (só o sistema DOMUS+, sempre ligado).";
+    if (!top) tip = "Hoje ainda nenhum equipamento gastou energia (só o sistema Ninho, sempre ligado).";
     else {
         const share = Math.round(top.wh / Math.max(devicesWh, 0.0001) * 100);
         tip = `Hoje, o que mais gastou foi ${energyDeviceName(top.key)} (${share} % dos equipamentos).`;

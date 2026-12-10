@@ -3,29 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#10233f">
-    <meta name="description" content="DOMUS+ — casa inteligente com ESP32: controlo, gestão térmica sazonal, simulador e Vista 3D. PAP de Pedro Pinto, Profitecla 2026/2027.">
-    <title>DOMUS+ | Casa Inteligente</title>
+    <meta name="theme-color" content="#2f5bea">
+    <meta name="description" content="Ninho — a casa que cuida de quem lá vive: casa inteligente com ESP32, casa em 3D, gestão térmica sazonal e Modo Cuidar. PAP de Pedro Pinto, Profitecla 2026/2027.">
+    <title>Ninho | A casa que cuida</title>
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" href="icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="icon.svg">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="interativo.css">
+    <link rel="stylesheet" href="casa3d.css?v=31">
+    <link rel="stylesheet" href="ninho.css?v=31">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
     <main class="dashboard visible" id="dashboard">
         <aside class="sidebar" id="sidebar" aria-label="Navegação principal">
-            <a class="sidebar-brand" href="#home" data-page-link="home" aria-label="DOMUS+, início">
-                <span class="sidebar-brand-mark" aria-hidden="true">D+</span>
-                <span><strong>DOMUS<span>+</span></strong><small>CASA INTELIGENTE</small></span>
+            <a class="sidebar-brand" href="#home" data-page-link="home" aria-label="Ninho, início">
+                <span class="sidebar-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M8.5 16.5c1.8 1.6 5.2 1.6 7 0"/><circle cx="12" cy="12.6" r="1.4"/></svg></span>
+                <span><strong>Ninho</strong><small>A CASA QUE CUIDA</small></span>
             </a>
             <p class="sidebar-label">MENU PRINCIPAL</p>
             <nav class="portal-nav" aria-label="Páginas da aplicação">
                 <button class="nav-item active" data-page="home" type="button" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Início</span></button>
-                <button class="nav-item" data-page="live3d" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-4 9 4v10l-9 4-9-4z"/><path d="m3 7 9 4 9-4m-9 4v10"/></svg><span>Vista 3D ao Vivo</span></button>
+                <button class="nav-item" data-page="live3d" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-4 9 4v10l-9 4-9-4z"/><path d="m3 7 9 4 9-4m-9 4v10"/></svg><span>Simulador</span></button>
                 <button class="nav-item" data-page="equipment" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4m0 16h16M8 16l3-4 3 2 4-6"/></svg><span>Equipamentos</span></button>
                 <button class="nav-item" data-page="automations" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M4.2 7.2l2.1 2.1m11.4 5.4 2.1 2.1M3 12h3m12 0h3M4.2 16.8l2.1-2.1m11.4-5.4 2.1-2.1"/><circle cx="12" cy="12" r="4"/></svg><span>Automático</span></button>
                 <button class="nav-item" data-page="energy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Energia</span></button>
@@ -40,9 +42,9 @@
             <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
-            <a class="brand dark-brand" href="#home" data-page-link="home" aria-label="DOMUS+, início">
-                <span class="domus-name">DOMUS+</span>
-                <span class="domus-subtitle">CASA INTELIGENTE</span>
+            <a class="brand dark-brand" href="#home" data-page-link="home" aria-label="Ninho, início">
+                <span class="domus-name">Ninho</span>
+                <span class="domus-subtitle">A CASA QUE CUIDA</span>
             </a>
             <div class="header-actions">
                 <button class="command-trigger" id="openCommandPalette" type="button" aria-label="Pesquisa rápida (Ctrl+K)" aria-haspopup="dialog">
@@ -76,21 +78,62 @@
         </header>
 
         <div class="page-view active" id="homePage" data-page-view="home" aria-hidden="false">
-        <section class="home-hero" aria-labelledby="dashboardHouseName">
-            <div class="hero-main">
-                <p class="eyebrow hero-greeting" id="heroGreeting">BEM-VINDO</p>
-                <h1 id="dashboardHouseName">A minha casa</h1>
-                <p class="hero-decision" id="heroDecision">A preparar o estado da casa…</p>
-                <span class="connection-detail" id="dashboardConnectionDetail">A aguardar ligação</span>
+        <section class="n3-home" aria-labelledby="dashboardHouseName">
+            <div class="n3-head">
+                <div>
+                    <p class="eyebrow hero-greeting" id="heroGreeting">BEM-VINDO</p>
+                    <h1 id="dashboardHouseName">A minha casa</h1>
+                </div>
+                <div class="n3-head-text">
+                    <p class="hero-decision" id="heroDecision">A preparar o estado da casa…</p>
+                    <span class="connection-detail" id="dashboardConnectionDetail">A aguardar ligação</span>
+                </div>
                 <p class="hero-alert" id="heroAlert" role="alert" hidden><span id="heroAlertText"></span><button type="button" id="heroSilence">Silenciar</button></p>
-                <div class="hero-actions">
-                    <button class="hero-button primary" type="button" data-go-page="live3d" data-scroll-to="simulatorSection">Abrir simulador</button>
-                    <button class="hero-button" id="refreshState" type="button">Atualizar estado</button>
-                    <button class="hero-button" id="stopMovements" type="button">Parar movimentos</button>
-                    <button class="hero-button sos" id="sosButton" type="button" aria-label="Pedir ajuda: avisa a família no telemóvel">🆘 Pedir ajuda</button>
+            </div>
+            <div class="n3-panel n3-left">
+                <p class="n3-panel-label">DIVISÕES</p>
+                <div class="n3-room-list" id="n3RoomList" aria-label="Divisões da casa"></div>
+                <p class="n3-panel-label">ATALHOS</p>
+                <div class="n3-quick">
+                    <button type="button" data-n3-go="equipment"><span class="n3-quick-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M4 12h16"/></svg></span><span><strong>Equipamentos</strong><small>Todos num só sítio</small></span></button>
+                    <button type="button" data-n3-go="energy"><span class="n3-quick-icon green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span><strong>Energia</strong><small>Gasto e poupança</small></span></button>
+                    <button type="button" data-n3-go="alerts"><span class="n3-quick-icon red" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span><span><strong>Alertas</strong><small>Avisos da casa</small></span></button>
+                    <button type="button" data-n3-go="live3d"><span class="n3-quick-icon amber" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg></span><span><strong>Simulador</strong><small>Chuva, sol, gás…</small></span></button>
                 </div>
             </div>
-            <div class="hero-climate" aria-label="Clima da casa">
+
+            <div class="n3-stage" id="n3Stage" data-view="exterior">
+                <div class="n3-toolbar" role="group" aria-label="Vista da casa">
+                    <button type="button" data-n3-view="exterior" class="active" aria-pressed="true">Exterior</button>
+                    <button type="button" data-n3-view="interior" aria-pressed="false">Interior</button>
+                    <button type="button" data-n3-view="planta" aria-pressed="false">Planta</button>
+                </div>
+                <div class="n3-viewport" aria-label="Casa em 3D: carregue num equipamento ou numa divisão para a controlar; arraste para rodar">
+                    <div class="n3-sky" aria-hidden="true"><span class="n3-sun"></span></div>
+                    <div class="n3-world" id="n3World"></div>
+                    <div class="n3-rain" id="n3Rain" aria-hidden="true"></div>
+                </div>
+                <div class="n3-controls" role="group" aria-label="Rodar e aproximar">
+                    <button type="button" id="n3RotateLeft" aria-label="Rodar para a esquerda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v5h5"/></svg></button>
+                    <button type="button" id="n3Reset">Repor</button>
+                    <button type="button" id="n3RotateRight" aria-label="Rodar para a direita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></button>
+                    <span class="n3-controls-sep" aria-hidden="true"></span>
+                    <button type="button" id="n3ZoomOut" aria-label="Afastar">−</button>
+                    <button type="button" id="n3ZoomIn" aria-label="Aproximar">+</button>
+                </div>
+                <p class="n3-status" id="n3Status" role="status">A preparar a casa…</p>
+                <aside class="n3-card" id="n3Card" hidden aria-live="polite">
+                    <div class="n3-card-head">
+                        <div><p class="n3-card-kicker" id="n3CardKicker"></p><h2 id="n3CardTitle"></h2></div>
+                        <button type="button" id="n3CardClose" aria-label="Fechar">×</button>
+                    </div>
+                    <span class="n3-chip" id="n3CardStatus"></span>
+                    <div id="n3CardBody"></div>
+                </aside>
+            </div>
+
+            <div class="n3-panel n3-right hero-climate" aria-label="Clima e energia da casa">
+                <p class="n3-panel-label">CLIMA</p>
                 <div class="hero-temps">
                     <div><span class="hero-temp-label">Interior</span><strong class="hero-temp" id="heroTempIn">--</strong></div>
                     <div><span class="hero-temp-label">Exterior</span><strong class="hero-temp outside" id="heroTempOut">--</strong></div>
@@ -102,6 +145,17 @@
                 <p class="hero-season" id="heroSeason">Estação: --</p>
                 <p class="hero-forecast" id="heroForecast" hidden></p>
                 <p class="hero-care" id="heroCare" hidden></p>
+                <p class="n3-panel-label">ENERGIA HOJE</p>
+                <div class="n3-energy" role="button" tabindex="0" data-go-page="energy">
+                    <div><strong id="n3EnergyToday">--</strong><span id="n3EnergyCost">estimativa</span></div>
+                    <div class="n3-energy-save"><strong id="n3Saving">--</strong><span>poupados em 7 dias</span></div>
+                </div>
+                <div class="hero-actions n3-actions-panel">
+                    <button class="hero-button sos" id="sosButton" type="button" aria-label="Pedir ajuda: avisa a família no telemóvel">🆘 Pedir ajuda</button>
+                    <button class="hero-button" id="refreshState" type="button">Atualizar estado</button>
+                    <button class="hero-button" id="stopMovements" type="button">Parar movimentos</button>
+                    <button class="hero-button primary" type="button" data-go-page="live3d" data-scroll-to="simulatorSection">Abrir simulador</button>
+                </div>
             </div>
         </section>
 
@@ -222,7 +276,7 @@
         <div class="page-view" id="live3dPage" data-page-view="live3d" aria-hidden="true">
         <section class="section-block live3d-section">
             <div class="section-heading">
-                <div><p class="eyebrow">MODELO INTERATIVO</p><h2>Vista 3D ao Vivo</h2></div>
+                <div><p class="eyebrow">MAQUETE ISOMÉTRICA E SIMULADOR</p><h2>Simulador</h2></div>
                 <span class="section-note live3d-connection" id="live3dConnection">A aguardar estado</span>
             </div>
             <p class="section-description">Seleciona uma divisão ou equipamento para consultar os estados recebidos e os controlos disponíveis. Arrasta para rodar e usa a roda ou os botões para ampliar.</p>
@@ -496,7 +550,7 @@
             </div>
             <details class="energy-how">
                 <summary>Como é calculado</summary>
-                <p>Potências usadas: cada luz LED 8 W · ventoinha 45 W · motor da janela ou do estore 60 W durante 15 s por movimento · bomba da torneira 30 W · sistema DOMUS+ (ESP32 e sensores) 1 W sempre ligado. Água: 6 litros por minuto com a torneira aberta. O preço da eletricidade muda-se em Definições.</p>
+                <p>Potências usadas: cada luz LED 8 W · ventoinha 45 W · motor da janela ou do estore 60 W durante 15 s por movimento · bomba da torneira 30 W · sistema Ninho (ESP32 e sensores) 1 W sempre ligado. Água: 6 litros por minuto com a torneira aberta. O preço da eletricidade muda-se em Definições.</p>
                 <p><strong>Poupança estimada:</strong> a maquete não tem ar condicionado nem aquecedor, por isso a poupança é uma estimativa com estes pressupostos. No verão, enquanto a casa se arrefece sozinha (janela aberta com fora mais fresco, ou estore em baixo com sol forte), com a ventoinha desligada e a casa acima da temperatura-alvo menos 1 °C, conta-se metade do tempo de um ar condicionado de 1000 W que não foi preciso ligar (500 W). No inverno, enquanto o estore está aberto ao sol (mais de 400 lx) com a casa abaixo da temperatura-alvo, conta-se um quarto do tempo de um aquecedor de 1000 W (250 W). O mês é a média dos últimos 7 dias × 30. A comparação é com o plano Conforto (5,99 €/mês).</p>
             </details>
         </section>
@@ -675,7 +729,7 @@
                 <article class="safety-card" id="lcdCard">
                     <span class="safety-icon" aria-hidden="true">📟</span>
                     <div><strong>Ecrã à entrada</strong><span id="lcdStatus">--</span>
-                    <pre class="lcd-preview" id="lcdPreview" aria-label="O que o ecrã mostra">DOMUS+</pre></div>
+                    <pre class="lcd-preview" id="lcdPreview" aria-label="O que o ecrã mostra">Ninho</pre></div>
                 </article>
             </div>
         </section>
@@ -922,7 +976,7 @@
             </section>
             <section class="settings-section">
                 <h3>Ligação e estado do sistema</h3>
-                <label class="connection-field">Endereço API da ESP32<input type="url" id="esp32Url" placeholder="http://domus.local" autocomplete="url"></label>
+                <label class="connection-field">Endereço API da ESP32<input type="url" id="esp32Url" placeholder="http://ninho.local" autocomplete="url"></label>
                 <label class="connection-field">Token API<input type="password" id="esp32Token" autocomplete="off"></label>
                 <div class="connection-actions">
                     <button class="save-settings" id="connectEsp32" type="button">Guardar e ligar</button>
@@ -967,9 +1021,9 @@
 
     <section class="page-view plans-page" id="plansPage" data-page-view="plans" aria-hidden="true">
         <section class="plans-hero">
-            <p class="eyebrow">DOMUS+ PARA A SUA CASA</p>
+            <p class="eyebrow">NINHO PARA A SUA CASA</p>
             <h2>Escolha o plano que serve a sua casa</h2>
-            <p>Compra-se o kit DOMUS+ uma vez e paga-se um plano por mês. A segurança está em todos os planos: avisar de uma fuga de gás não deve depender do que se paga.</p>
+            <p>Compra-se o kit Ninho uma vez e paga-se um plano por mês. A segurança está em todos os planos: avisar de uma fuga de gás não deve depender do que se paga.</p>
             <div class="plans-period" role="radiogroup" aria-label="Forma de pagamento">
                 <button type="button" class="plans-period-btn active" data-period="month" role="radio" aria-checked="true">Por mês</button>
                 <button type="button" class="plans-period-btn" data-period="year" role="radio" aria-checked="false">Por ano <span>2 meses grátis</span></button>
@@ -1000,7 +1054,7 @@
                     <li>Gestão térmica de verão e de inverno</li>
                     <li>Previsão do tempo e automatizações</li>
                     <li>Falar com a casa pelo Telegram e pela Siri</li>
-                    <li>Energia gasta e poupança estimada, estatísticas e Vista 3D</li>
+                    <li>Energia gasta e poupança estimada, estatísticas e simulador</li>
                 </ul>
                 <button type="button" class="plan-button" data-choose-plan="Conforto">Escolher Conforto</button>
             </article>
@@ -1020,7 +1074,7 @@
             </article>
         </div>
         <section class="plans-kit">
-            <div><p class="eyebrow">COMPRA ÚNICA</p><h3>Kit DOMUS+</h3><p>Central com a ESP32, sensores de temperatura, movimento, chuva, gás e água, besouro, botão de ajuda e ecrã, instalada em casa por um técnico. Motores para janelas, estores e portões à parte, conforme a casa.</p></div>
+            <div><p class="eyebrow">COMPRA ÚNICA</p><h3>Kit Ninho</h3><p>Central com a ESP32, sensores de temperatura, movimento, chuva, gás e água, besouro, botão de ajuda e ecrã, instalada em casa por um técnico. Motores para janelas, estores e portões à parte, conforme a casa.</p></div>
             <p class="plans-kit-price"><strong>149 €</strong><span>+ instalação 49 €</span></p>
         </section>
         <section class="section-block">
@@ -1028,7 +1082,7 @@
             <div class="plans-table-wrap">
                 <table class="plans-table">
                     <thead><tr><th scope="col">Função</th><th scope="col">Essencial</th><th scope="col">Conforto</th><th scope="col">Total</th></tr></thead>
-                    <tbody><tr><th scope="row">Site no computador e no telemóvel</th><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Comandar luzes, janela, estore, portão, ventoinha e torneira</th><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Modos Automático, ECO, Noite e Ausente</th><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Segurança: chuva, gás, depósito sem água e portão que fecha sozinho</th><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Pedir ajuda: botão na casa e 🆘 no site</th><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Ecrã à entrada que explica o que a casa fez</th><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Avisos de segurança no telemóvel</th><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Horários e histórico</th><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Automatizações (regras "se… então…")</th><td class="n" aria-label="não incluído">—</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Gestão térmica de verão e de inverno</th><td class="n" aria-label="não incluído">—</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Previsão do tempo (fecha a janela antes de chover)</th><td class="n" aria-label="não incluído">—</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Falar com a casa: Telegram e Siri</th><td class="n" aria-label="não incluído">—</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Energia gasta e estatísticas</th><td class="n" aria-label="não incluído">—</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Poupança estimada da gestão térmica</th><td class="n" aria-label="não incluído">—</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Vista 3D ao Vivo</th><td class="n" aria-label="não incluído">—</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Modo Cuidar: sem movimento, frio, calor e humidade</th><td class="n" aria-label="não incluído">—</td><td class="n" aria-label="não incluído">—</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Lembretes diários (por exemplo, medicamentos)</th><td class="n" aria-label="não incluído">—</td><td class="n" aria-label="não incluído">—</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Resumo do dia às 20h para a família</th><td class="n" aria-label="não incluído">—</td><td class="n" aria-label="não incluído">—</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Pessoas que recebem os avisos</th><td>1</td><td>2</td><td>até 5</td></tr><tr><th scope="row">Apoio</th><td>Email</td><td>Email</td><td>Telefone, com prioridade</td></tr></tbody>
+                    <tbody><tr><th scope="row">Site no computador e no telemóvel</th><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Comandar luzes, janela, estore, portão, ventoinha e torneira</th><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Modos Automático, ECO, Noite e Ausente</th><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Segurança: chuva, gás, depósito sem água e portão que fecha sozinho</th><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Pedir ajuda: botão na casa e 🆘 no site</th><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Ecrã à entrada que explica o que a casa fez</th><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Avisos de segurança no telemóvel</th><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Horários e histórico</th><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Automatizações (regras "se… então…")</th><td class="n" aria-label="não incluído">—</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Gestão térmica de verão e de inverno</th><td class="n" aria-label="não incluído">—</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Previsão do tempo (fecha a janela antes de chover)</th><td class="n" aria-label="não incluído">—</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Falar com a casa: Telegram e Siri</th><td class="n" aria-label="não incluído">—</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Energia gasta e estatísticas</th><td class="n" aria-label="não incluído">—</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Poupança estimada da gestão térmica</th><td class="n" aria-label="não incluído">—</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Casa em 3D e simulador</th><td class="n" aria-label="não incluído">—</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Modo Cuidar: sem movimento, frio, calor e humidade</th><td class="n" aria-label="não incluído">—</td><td class="n" aria-label="não incluído">—</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Lembretes diários (por exemplo, medicamentos)</th><td class="n" aria-label="não incluído">—</td><td class="n" aria-label="não incluído">—</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Resumo do dia às 20h para a família</th><td class="n" aria-label="não incluído">—</td><td class="n" aria-label="não incluído">—</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Pessoas que recebem os avisos</th><td>1</td><td>2</td><td>até 5</td></tr><tr><th scope="row">Apoio</th><td>Email</td><td>Email</td><td>Telefone, com prioridade</td></tr></tbody>
                 </table>
             </div>
         </section>
@@ -1045,7 +1099,8 @@
     <section class="page-view about-page" id="aboutPage" data-page-view="about" aria-hidden="true">
         <section class="about-hero">
             <p class="eyebrow">PROVA DE APTIDÃO PROFISSIONAL · 2026/2027</p>
-            <h2>DOMUS+ — Casa Inteligente Automatizada com Gestão Térmica Sazonal e Visualização 3D</h2>
+            <h2>Ninho — Casa Inteligente Automatizada com Gestão Térmica Sazonal e Visualização 3D</h2>
+            <p class="about-rename">O projeto começou com o nome DOMUS+ (anteprojeto de 12/11/2026) e passou a chamar-se Ninho a 10/12/2026: um ninho é o sítio onde se cuida de quem se gosta.</p>
             <p>Uma maquete de casa controlada por uma ESP32 e por este site. A casa lê sensores, decide sozinha e continua a funcionar sem Wi-Fi.</p>
             <dl class="about-credits">
                 <div><dt>Autor</dt><dd>Pedro Miguel Borges Pinto</dd></div>
@@ -1085,7 +1140,7 @@
             </ul>
         </section>
     </section>
-        <footer class="app-footer"><strong>DOMUS+</strong><span id="footerHouseName">A minha casa</span></footer>
+        <footer class="app-footer"><strong>Ninho</strong><span id="footerHouseName">A minha casa</span></footer>
         </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <div class="command-palette" id="commandPalette" role="dialog" aria-modal="true" aria-labelledby="commandPaletteLabel" hidden>
@@ -1101,14 +1156,15 @@
     </div>
     </main>
     <script src="app.js"></script>
-    <script src="interativo.js?v=30"></script>
-    <script src="previsao.js?v=30"></script>
-    <script src="energia.js?v=30"></script>
-    <script src="comandos.js?v=30"></script>
-    <script src="cuidar.js?v=30"></script>
-    <script src="casa.js?v=30"></script>
-    <script src="ecra.js?v=30"></script>
-    <script src="planos.js?v=30"></script>
-    <script src="aovivo.js?v=30"></script>
+    <script src="interativo.js?v=31"></script>
+    <script src="previsao.js?v=31"></script>
+    <script src="energia.js?v=31"></script>
+    <script src="comandos.js?v=31"></script>
+    <script src="cuidar.js?v=31"></script>
+    <script src="casa.js?v=31"></script>
+    <script src="ecra.js?v=31"></script>
+    <script src="planos.js?v=31"></script>
+    <script src="aovivo.js?v=31"></script>
+    <script src="casa3d.js?v=31"></script>
 </body>
 </html>

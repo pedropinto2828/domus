@@ -1,4 +1,4 @@
-/* DOMUS+ — página Planos: os três planos mensais (Essencial, Conforto e Total) e o kit.
+/* Ninho — página Planos: os três planos mensais (Essencial, Conforto e Total) e o kit.
  * É só uma página para mostrar a ideia de produto: nenhum pagamento é feito. */
 function setPlansPeriod(period) {
     document.querySelectorAll(".plans-period-btn").forEach((button) => {

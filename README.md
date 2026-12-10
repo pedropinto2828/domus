@@ -1,4 +1,4 @@
-# DOMUS+ — Casa Inteligente
+# Ninho — Casa Inteligente
 
 Site da PAP de Pedro Miguel Borges Pinto (Programador de Informática, Profitecla, 2026/2027).
 

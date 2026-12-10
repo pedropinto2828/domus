@@ -1,4 +1,4 @@
-/* DOMUS+ — Ecrã da casa (LCD 16×2), igual ao da maquete.
+/* Ninho — Ecrã da casa (LCD 16×2), igual ao da maquete.
  *
  * Na maquete, o ecrã LCD mostra de 3 em 3 segundos a temperatura, a janela e o estore,
  * o portão e o modo. Quando a casa faz alguma coisa sozinha (fecha a janela por causa da

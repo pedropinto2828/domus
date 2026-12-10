@@ -1,4 +1,4 @@
-/* DOMUS+ — Modo Cuidar e avisos de saúde (site).
+/* Ninho — Modo Cuidar e avisos de saúde (site).
  *
  * Pensado para pessoas idosas que vivem sozinhas. A casa avisa a família no Telegram:
  *  - se durante o dia não houver movimento durante algumas horas;

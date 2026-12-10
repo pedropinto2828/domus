@@ -1,4 +1,4 @@
-/* DOMUS+ — Previsão do tempo e avisos no telemóvel
+/* Ninho — Previsão do tempo e avisos no telemóvel
  *
  * Previsão: serviço gratuito Open-Meteo (sem chave), para a cidade escolhida nas
  * Definições (por defeito Vizela). Com a ESP32 ligada, é a placa que pede a
@@ -100,7 +100,7 @@ function sendPhoneNotice(title, message, tag = "house", priority = 4) {
     // Formulário simples (sem pedido OPTIONS): o Telegram aceita-o diretamente
     const body = new URLSearchParams({
         chat_id: String(houseSettings.telegramChatId),
-        text: `${NOTICE_ICONS[tag] || "🏠"} DOMUS+ · ${title}\n${message}`,
+        text: `${NOTICE_ICONS[tag] || "🏠"} Ninho · ${title}\n${message}`,
         disable_notification: String(priority < 3)
     });
     fetch(`https://api.telegram.org/bot${houseSettings.telegramToken}/sendMessage`, { method: "POST", body })
@@ -222,7 +222,7 @@ async function sendTestNotice() {
         showToast("Primeiro cola o código do bot e carrega em Ligar ao meu Telegram.");
         return;
     }
-    sendPhoneNotice("Teste", "Os avisos do DOMUS+ estão a funcionar.", "white_check_mark", 4);
+    sendPhoneNotice("Teste", "Os avisos do Ninho estão a funcionar.", "white_check_mark", 4);
     showToast("Aviso de teste enviado. Deve chegar ao Telegram em segundos.");
 }
 

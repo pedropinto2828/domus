@@ -1,4 +1,4 @@
-/* DOMUS+ — Modo ao vivo: o mesmo site aberto em vários aparelhos fica sincronizado.
+/* Ninho — Modo ao vivo: o mesmo site aberto em vários aparelhos fica sincronizado.
  *
  * No site publicado (pedropinto2828.github.io) o modo ao vivo liga-se sozinho:
  * o que se faz num aparelho (ligar a ventoinha, abrir a janela, escolher um
@@ -92,7 +92,7 @@ async function sendLiveNow() {
 
 /* ---------- receber ---------- */
 
-// Só aceita mensagens com o formato exato que o DOMUS+ envia
+// Só aceita mensagens com o formato exato que o Ninho envia
 const LIVE_PAGES = ["home", "plant", "live3d", "equipment", "automations", "schedules", "energy",
     "statistics", "alerts", "history", "diagnostics", "settings", "plans", "about"];
 const LIVE_RANGES = { temperatureC: [-30, 60], temperatureOutC: [-30, 60], humidityPercent: [0, 100],
@@ -136,7 +136,7 @@ function liveMessageValid(data) {
 }
 
 function applyLiveMessage(text) {
-    if (typeof text !== "string" || text.length > 4000) return;   // as do DOMUS+ têm menos de 1 KB
+    if (typeof text !== "string" || text.length > 4000) return;   // as do Ninho têm menos de 1 KB
     let data;
     try { data = JSON.parse(text); } catch (error) { return; }
     if (!liveMessageValid(data) || data.from === liveId) return;   // formato errado ou é sua
@@ -184,7 +184,7 @@ function startLiveListening() {
             if (envelope.event !== "message" || liveSeenIds.has(envelope.id)) return;
             liveSeenIds.add(envelope.id);
             applyLiveMessage(envelope.message);
-        } catch (error) { /* mensagem que não é do DOMUS+ */ }
+        } catch (error) { /* mensagem que não é do Ninho */ }
     };
     // O navegador volta a ligar sozinho; só se avisa se não chega nada há algum tempo
     source.onerror = () => {

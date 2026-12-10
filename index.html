@@ -11,8 +11,8 @@
     <link rel="apple-touch-icon" href="icon.svg">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="interativo.css">
-    <link rel="stylesheet" href="casa3d.css?v=33">
-    <link rel="stylesheet" href="ninho.css?v=33">
+    <link rel="stylesheet" href="casa3d.css?v=34">
+    <link rel="stylesheet" href="ninho.css?v=34">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -436,89 +436,106 @@
         </div>
 
         <div class="page-view" id="equipmentPage" data-page-view="equipment" aria-hidden="true">
-        <section class="section-block" id="deviceControls">
+        <section class="section-block eq-page" id="deviceControls">
             <div class="section-heading">
                 <div><p class="eyebrow">EQUIPAMENTOS</p><h2 id="roomHeading">Todos os equipamentos</h2></div>
-                <span class="section-note">CONTROLO INDIVIDUAL</span>
             </div>
-            <p class="section-description">Consulta o estado e controla cada equipamento separadamente.</p>
-            <label class="faucet-duration">Duração da torneira ao ligar
-                <input type="number" id="faucetDuration" min="1" max="60" value="60"> segundos (máximo 60)
-            </label>
-            <div class="device-list">
-                <article class="device-card">
-                    <div class="device-icon window-icon">J</div>
-                    <div class="device-info"><strong id="window1Name">Janela</strong><span id="window1Status">Estado desconhecido</span></div>
-                    <button class="device-action" data-device="window1" data-open="true" type="button">Abrir</button>
-                    <button class="device-action secondary" data-stop-device="window1" type="button">Parar</button>
-                    <button class="device-action secondary" data-device="window1" data-open="false" type="button">Fechar</button>
-                </article>
-                <article class="device-card">
-                    <div class="device-icon window-icon">E</div>
-                    <div class="device-info"><strong id="window2Name">Estore</strong><span id="window2Status">Estado desconhecido</span></div>
-                    <button class="device-action" data-device="window2" data-open="true" type="button">Abrir</button>
-                    <button class="device-action secondary" data-stop-device="window2" type="button">Parar</button>
-                    <button class="device-action secondary" data-device="window2" data-open="false" type="button">Fechar</button>
-                </article>
-                <article class="device-card">
-                    <div class="device-icon window-icon">P</div>
-                    <div class="device-info"><strong id="gateName">Portão</strong><span id="gateStatus">Estado desconhecido</span><small id="gateHint">Fecha sozinho ao fim de 3 min (Definições).</small></div>
-                    <button class="device-action" data-device="gate" data-open="true" type="button">Abrir</button>
-                    <button class="device-action secondary" data-stop-device="gate" type="button">Parar</button>
-                    <button class="device-action secondary" data-device="gate" data-open="false" type="button">Fechar</button>
-                </article>
-                <article class="device-card">
-                    <div class="device-icon door-icon">L1</div>
-                    <div class="device-info"><strong id="light1Name">Sala</strong><span id="light1Status">Desligada</span><small class="device-last-action" id="light1LastAction">Sem ações registadas</small></div>
-                    <button class="device-toggle" data-toggle-device="light1" type="button" aria-label="Alternar luz da sala" aria-pressed="false"><span></span></button>
-                    <button class="device-action secondary" data-auto-device="light1" type="button" aria-pressed="false">Automático</button>
-                </article>
-                <article class="device-card">
-                    <div class="device-icon door-icon">L2</div>
-                    <div class="device-info"><strong id="light2Name">Cozinha</strong><span id="light2Status">Desligada</span></div>
-                    <button class="device-toggle" data-toggle-device="light2" type="button" aria-label="Alternar luz: Cozinha" aria-pressed="false"><span></span></button>
-                </article>
-                <article class="device-card">
-                    <div class="device-icon door-icon">L3</div>
-                    <div class="device-info"><strong id="light3Name">Quarto 1</strong><span id="light3Status">Desligada</span></div>
-                    <button class="device-toggle" data-toggle-device="light3" type="button" aria-label="Alternar luz: Quarto 1" aria-pressed="false"><span></span></button>
-                </article>
-                <article class="device-card">
-                    <div class="device-icon door-icon">L4</div>
-                    <div class="device-info"><strong id="light4Name">Quarto 2</strong><span id="light4Status">Desligada</span></div>
-                    <button class="device-toggle" data-toggle-device="light4" type="button" aria-label="Alternar luz: Quarto 2" aria-pressed="false"><span></span></button>
-                </article>
-                <article class="device-card">
-                    <div class="device-icon door-icon">L5</div>
-                    <div class="device-info"><strong id="light5Name">Casa de banho</strong><span id="light5Status">Desligada</span></div>
-                    <button class="device-toggle" data-toggle-device="light5" type="button" aria-label="Alternar luz: Casa de banho" aria-pressed="false"><span></span></button>
-                </article>
-                <article class="device-card">
-                    <div class="device-icon door-icon">L6</div>
-                    <div class="device-info"><strong id="light6Name">Hall/Garagem</strong><span id="light6Status">Desligada</span></div>
-                    <button class="device-toggle" data-toggle-device="light6" type="button" aria-label="Alternar luz: Hall/Garagem" aria-pressed="false"><span></span></button>
-                </article>
-                <article class="device-card">
-                    <div class="device-icon window-icon">↻</div>
-                    <div class="device-info"><strong id="fanName">Ventoinha</strong><span id="fanControlStatus">Desligada</span><small class="device-last-action" id="fanLastAction">Sem ações registadas</small></div>
-                    <button class="device-toggle" data-toggle-device="fan" type="button" aria-label="Alternar ventoinha" aria-pressed="false"><span></span></button>
-                    <button class="device-action secondary" data-auto-device="fan" type="button" aria-pressed="false">Automático</button>
-                    <button class="device-action secondary" type="button" data-open-settings="fan">Limites</button>
-                </article>
-                <article class="device-card">
-                    <div class="device-icon water-icon">↓</div>
-                    <div class="device-info"><strong id="faucetName">Torneira</strong><span id="faucetControlStatus">Desligada</span><small id="faucetCountdown">A torneira está fechada.</small></div>
-                    <button class="device-action" data-device="faucet" data-open="true" type="button">Abrir</button>
-                    <button class="device-action secondary" data-device="faucet" data-open="false" type="button">Fechar</button>
-                </article>
+            <p class="section-description">Aqui mandas em cada coisa da casa, uma a uma. Toca num botão: o estado por baixo do nome muda quando a casa cumprir a ordem.</p>
+
+            <div class="eq-group">
+                <h3 class="eq-group-title">Abrir e fechar</h3>
+                <div class="device-list eq-list">
+                    <article class="device-card">
+                        <div class="device-icon eq-icon" aria-hidden="true">🪟</div>
+                        <div class="device-info"><strong id="window1Name">Janela</strong><span id="window1Status">Estado desconhecido</span></div>
+                        <button class="device-action" data-device="window1" data-open="true" type="button">Abrir</button>
+                        <button class="device-action secondary" data-stop-device="window1" type="button">Parar</button>
+                        <button class="device-action secondary" data-device="window1" data-open="false" type="button">Fechar</button>
+                    </article>
+                    <article class="device-card">
+                        <div class="device-icon eq-icon" aria-hidden="true">🌗</div>
+                        <div class="device-info"><strong id="window2Name">Estore</strong><span id="window2Status">Estado desconhecido</span></div>
+                        <button class="device-action" data-device="window2" data-open="true" type="button">Abrir</button>
+                        <button class="device-action secondary" data-stop-device="window2" type="button">Parar</button>
+                        <button class="device-action secondary" data-device="window2" data-open="false" type="button">Fechar</button>
+                    </article>
+                    <article class="device-card">
+                        <div class="device-icon eq-icon" aria-hidden="true">🚗</div>
+                        <div class="device-info"><strong id="gateName">Portão</strong><span id="gateStatus">Estado desconhecido</span><small id="gateHint">Fecha sozinho ao fim de 3 min (Definições).</small></div>
+                        <button class="device-action" data-device="gate" data-open="true" type="button">Abrir</button>
+                        <button class="device-action secondary" data-stop-device="gate" type="button">Parar</button>
+                        <button class="device-action secondary" data-device="gate" data-open="false" type="button">Fechar</button>
+                    </article>
+                </div>
+            </div>
+
+            <div class="eq-group">
+                <div class="eq-group-head">
+                    <h3 class="eq-group-title">Luzes</h3>
+                    <div class="eq-quick" role="group" aria-label="Todas as luzes">
+                        <button class="device-action secondary" type="button" data-lights-all="on">Acender todas</button>
+                        <button class="device-action secondary" type="button" data-lights-all="off">Apagar todas</button>
+                    </div>
+                </div>
+                <div class="device-list eq-lights">
+                    <article class="device-card eq-light">
+                        <div class="device-icon eq-icon" aria-hidden="true">💡</div>
+                        <div class="device-info"><strong id="light1Name">Sala</strong><span id="light1Status">Desligada</span><small class="device-last-action" id="light1LastAction">Sem ações registadas</small><button class="eq-auto" data-auto-device="light1" type="button" aria-pressed="false">Automático</button></div>
+                        <button class="device-toggle" data-toggle-device="light1" type="button" aria-label="Ligar ou desligar a luz: Sala" aria-pressed="false"><span></span></button>
+                    </article>
+                    <article class="device-card eq-light">
+                        <div class="device-icon eq-icon" aria-hidden="true">💡</div>
+                        <div class="device-info"><strong id="light2Name">Cozinha</strong><span id="light2Status">Desligada</span></div>
+                        <button class="device-toggle" data-toggle-device="light2" type="button" aria-label="Ligar ou desligar a luz: Cozinha" aria-pressed="false"><span></span></button>
+                    </article>
+                    <article class="device-card eq-light">
+                        <div class="device-icon eq-icon" aria-hidden="true">💡</div>
+                        <div class="device-info"><strong id="light3Name">Quarto 1</strong><span id="light3Status">Desligada</span></div>
+                        <button class="device-toggle" data-toggle-device="light3" type="button" aria-label="Ligar ou desligar a luz: Quarto 1" aria-pressed="false"><span></span></button>
+                    </article>
+                    <article class="device-card eq-light">
+                        <div class="device-icon eq-icon" aria-hidden="true">💡</div>
+                        <div class="device-info"><strong id="light4Name">Quarto 2</strong><span id="light4Status">Desligada</span></div>
+                        <button class="device-toggle" data-toggle-device="light4" type="button" aria-label="Ligar ou desligar a luz: Quarto 2" aria-pressed="false"><span></span></button>
+                    </article>
+                    <article class="device-card eq-light">
+                        <div class="device-icon eq-icon" aria-hidden="true">💡</div>
+                        <div class="device-info"><strong id="light5Name">Casa de banho</strong><span id="light5Status">Desligada</span></div>
+                        <button class="device-toggle" data-toggle-device="light5" type="button" aria-label="Ligar ou desligar a luz: Casa de banho" aria-pressed="false"><span></span></button>
+                    </article>
+                    <article class="device-card eq-light">
+                        <div class="device-icon eq-icon" aria-hidden="true">💡</div>
+                        <div class="device-info"><strong id="light6Name">Hall/Garagem</strong><span id="light6Status">Desligada</span></div>
+                        <button class="device-toggle" data-toggle-device="light6" type="button" aria-label="Ligar ou desligar a luz: Hall/Garagem" aria-pressed="false"><span></span></button>
+                    </article>
+                </div>
+            </div>
+
+            <div class="eq-group">
+                <h3 class="eq-group-title">Ventoinha e torneira</h3>
+                <div class="device-list eq-list">
+                    <article class="device-card">
+                        <div class="device-icon eq-icon" aria-hidden="true">🌀</div>
+                        <div class="device-info"><strong id="fanName">Ventoinha</strong><span id="fanControlStatus">Desligada</span><small class="device-last-action" id="fanLastAction">Sem ações registadas</small></div>
+                        <button class="device-toggle" data-toggle-device="fan" type="button" aria-label="Ligar ou desligar a ventoinha" aria-pressed="false"><span></span></button>
+                        <button class="device-action secondary" data-auto-device="fan" type="button" aria-pressed="false">Automático</button>
+                        <button class="device-action secondary" type="button" data-open-settings="fan">Limites</button>
+                    </article>
+                    <article class="device-card">
+                        <div class="device-icon eq-icon" aria-hidden="true">🚰</div>
+                        <div class="device-info"><strong id="faucetName">Torneira</strong><span id="faucetControlStatus">Desligada</span><small id="faucetCountdown">A torneira está fechada.</small>
+                            <label class="eq-duration">Fecha sozinha ao fim de <input type="number" id="faucetDuration" min="1" max="60" value="60" aria-label="Segundos até a torneira fechar (máximo 60)"> s</label></div>
+                        <button class="device-action" data-device="faucet" data-open="true" type="button">Abrir</button>
+                        <button class="device-action secondary" data-device="faucet" data-open="false" type="button">Fechar</button>
+                    </article>
+                </div>
             </div>
         </section>
         <section class="section-block" id="safetySection">
             <div class="section-heading">
                 <div><p class="eyebrow">SEGURANÇA DA CASA</p><h2>Gás, depósito e alarme</h2></div>
-                <span class="section-note">SENSORES</span>
             </div>
-            <p class="section-description">O sensor de gás (MQ-2) vigia a cozinha; o sensor de nível vigia o depósito da torneira; o besouro avisa quem está em casa.</p>
+            <p class="section-description">Estes cartões só mostram: a casa trata deles sozinha. Aqui só há um botão, para calar o besouro.</p>
             <div class="safety-grid">
                 <article class="safety-card" id="gasCard">
                     <span class="safety-icon" aria-hidden="true">🔥</span>
@@ -888,14 +905,14 @@
     </div>
     </main>
     <script src="app.js"></script>
-    <script src="interativo.js?v=33"></script>
-    <script src="previsao.js?v=33"></script>
-    <script src="energia.js?v=33"></script>
-    <script src="comandos.js?v=33"></script>
-    <script src="cuidar.js?v=33"></script>
-    <script src="casa.js?v=33"></script>
-    <script src="ecra.js?v=33"></script>
-    <script src="aovivo.js?v=33"></script>
-    <script src="casa3d.js?v=33"></script>
+    <script src="interativo.js?v=34"></script>
+    <script src="previsao.js?v=34"></script>
+    <script src="energia.js?v=34"></script>
+    <script src="comandos.js?v=34"></script>
+    <script src="cuidar.js?v=34"></script>
+    <script src="casa.js?v=34"></script>
+    <script src="ecra.js?v=34"></script>
+    <script src="aovivo.js?v=34"></script>
+    <script src="casa3d.js?v=34"></script>
 </body>
 </html>

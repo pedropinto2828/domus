@@ -147,3 +147,29 @@ html[data-theme="dark"] .portal-nav .nav-item.active { color: #fff; }
 .simulator-home .scenario-chip.active { background: var(--brand); border-color: var(--brand); color: #fff; }
 .simulator-home .simulator-controls, .simulator-home .simulator-decision { border-radius: 20px; background: rgba(255, 255, 255, .55); padding: 16px; }
 .simulator-home .live3d-disclaimer { margin-top: 14px; font-size: .78rem; color: var(--muted); }
+
+/* Equipamentos: três grupos (abrir e fechar, luzes, ventoinha e torneira) — 10/12/2026 */
+.eq-page .eq-group { margin-top: 22px; }
+.eq-page .eq-group:first-of-type { margin-top: 8px; }
+.eq-group-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.eq-group-title { margin: 0 0 10px; font-size: 1rem; font-weight: 700; color: var(--ink, #0e1b2b); }
+.eq-group-head .eq-group-title { margin: 0; }
+.eq-quick { display: flex; gap: 8px; flex-wrap: wrap; }
+.eq-page .eq-icon { font-size: 1.35rem; background: rgba(47, 91, 234, .08); }
+.eq-page .eq-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px; }
+.eq-page .eq-lights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.eq-page .eq-light { transition: background .2s, border-color .2s; }
+.eq-page .device-list .device-card.eq-light:has(.device-toggle[aria-pressed="true"]) { background: #fff6d6 !important; border-color: #f1c84b !important; }
+.eq-page .eq-light:has(.device-toggle[aria-pressed="true"]) .eq-icon { background: rgba(255, 200, 40, .35); }
+.eq-page .eq-auto { display: inline-block; align-self: flex-start; margin-top: 6px; padding: 3px 10px; border-radius: 999px; border: 1px solid #cfd8e6 !important; background: #fff !important; font: inherit; font-size: .75rem; font-weight: 600; color: var(--muted, #5b6b80); cursor: pointer; }
+.eq-page .eq-auto[aria-pressed="true"] { background: var(--brand, #2f5bea) !important; border-color: var(--brand, #2f5bea) !important; color: #fff; }
+.eq-duration { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: .78rem; color: var(--muted, #5b6b80); }
+.eq-duration input { width: 58px; padding: 3px 6px; border-radius: 8px; border: 1px solid var(--glass-border, #d6deea); font: inherit; font-size: .8rem; }
+@media (max-width: 1100px) { .eq-page .eq-lights { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+    .eq-page .eq-list { grid-template-columns: 1fr; }
+    .eq-page .eq-lights { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .eq-page .eq-light { padding: 12px; gap: 8px; }
+    .eq-page .eq-light .eq-icon { display: none; }
+    .eq-group-head { align-items: flex-start; }
+}

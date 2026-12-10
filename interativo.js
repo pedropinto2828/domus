@@ -871,3 +871,20 @@ renderState(currentState);
 window.setInterval(() => {
     if (connectionMode === "demo") runSimulation();
 }, SIM_TICK_MS);
+
+// Equipamentos › Luzes: acender ou apagar as 6 luzes com um toque (uma ordem de cada vez, como se fossem 6 toques).
+document.addEventListener("click", async (event) => {
+    const button = event.target.closest("[data-lights-all]");
+    if (!button) return;
+    const on = button.dataset.lightsAll === "on";
+    button.disabled = true;
+    try {
+        for (const light of LIGHT_IDS) {
+            const state = connectionMode === "esp32" ? currentState : demoState;
+            const isOn = state && Array.isArray(state.lights) ? state.lights[lightIndex(light)] === true : null;
+            if (isOn !== on) await controlDevice(light, on);
+        }
+    } finally {
+        button.disabled = false;
+    }
+});

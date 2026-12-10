@@ -572,7 +572,9 @@ function n3Init() {
     });
     document.querySelectorAll("[data-n3-go]").forEach((button) => button.addEventListener("click", () => {
         const page = button.dataset.n3Go;
-        if (page === "alerts") openNotifications(); else navigateToPage(page);
+        if (page === "alerts") openNotifications();
+        else if (page === "simulate") document.getElementById("simulatorHome").scrollIntoView({ behavior: "smooth", block: "start" });
+        else navigateToPage(page);
     }));
 
     // Arrastar para rodar (rato ou dedo)

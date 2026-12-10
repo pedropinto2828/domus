@@ -11,8 +11,8 @@
     <link rel="apple-touch-icon" href="icon.svg">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="interativo.css">
-    <link rel="stylesheet" href="casa3d.css?v=31">
-    <link rel="stylesheet" href="ninho.css?v=31">
+    <link rel="stylesheet" href="casa3d.css?v=32">
+    <link rel="stylesheet" href="ninho.css?v=32">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -27,7 +27,6 @@
             <p class="sidebar-label">MENU PRINCIPAL</p>
             <nav class="portal-nav" aria-label="Páginas da aplicação">
                 <button class="nav-item active" data-page="home" type="button" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Início</span></button>
-                <button class="nav-item" data-page="live3d" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-4 9 4v10l-9 4-9-4z"/><path d="m3 7 9 4 9-4m-9 4v10"/></svg><span>Simulador</span></button>
                 <button class="nav-item" data-page="equipment" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4m0 16h16M8 16l3-4 3 2 4-6"/></svg><span>Equipamentos</span></button>
                 <button class="nav-item" data-page="automations" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M4.2 7.2l2.1 2.1m11.4 5.4 2.1 2.1M3 12h3m12 0h3M4.2 16.8l2.1-2.1m11.4-5.4 2.1-2.1"/><circle cx="12" cy="12" r="4"/></svg><span>Automático</span></button>
                 <button class="nav-item" data-page="energy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Energia</span></button>
@@ -98,7 +97,7 @@
                     <button type="button" data-n3-go="equipment"><span class="n3-quick-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M4 12h16"/></svg></span><span><strong>Equipamentos</strong><small>Todos num só sítio</small></span></button>
                     <button type="button" data-n3-go="energy"><span class="n3-quick-icon green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span><strong>Energia</strong><small>Gasto e poupança</small></span></button>
                     <button type="button" data-n3-go="alerts"><span class="n3-quick-icon red" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span><span><strong>Alertas</strong><small>Avisos da casa</small></span></button>
-                    <button type="button" data-n3-go="live3d"><span class="n3-quick-icon amber" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg></span><span><strong>Simulador</strong><small>Chuva, sol, gás…</small></span></button>
+                    <button type="button" data-n3-go="simulate"><span class="n3-quick-icon amber" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg></span><span><strong>Simular</strong><small>Chuva, sol, gás…</small></span></button>
                 </div>
             </div>
 
@@ -154,9 +153,66 @@
                     <button class="hero-button sos" id="sosButton" type="button" aria-label="Pedir ajuda: avisa a família no telemóvel">🆘 Pedir ajuda</button>
                     <button class="hero-button" id="refreshState" type="button">Atualizar estado</button>
                     <button class="hero-button" id="stopMovements" type="button">Parar movimentos</button>
-                    <button class="hero-button primary" type="button" data-go-page="live3d" data-scroll-to="simulatorSection">Abrir simulador</button>
+                    <button class="hero-button primary" type="button" data-scroll-to="simulatorHome">Simular tempo e alarmes</button>
                 </div>
             </div>
+        </section>
+
+        <section class="section-block simulator-home" id="simulatorHome" aria-labelledby="simulatorTitle">
+            <section class="simulator" id="simulatorSection" aria-labelledby="simulatorTitle">
+                <div class="simulator-head">
+                    <div><p class="eyebrow">MODO DEMONSTRAÇÃO</p><h2 id="simulatorTitle">Simular o tempo e os alarmes</h2>
+                    <p class="section-description">Escolhe um cenário ou mexe nos controlos e vê a casa em 3D, lá em cima, decidir sozinha, com as mesmas regras do programa da ESP32.</p></div>
+                    <span class="simulator-badge" id="simulatorBadge">Ativo</span>
+                </div>
+                <div class="scenario-chips" role="group" aria-label="Cenários prontos">
+                    <button type="button" class="scenario-chip" data-scenario="summerCool">☀️ Tarde quente, fora fresco</button>
+                    <button type="button" class="scenario-chip" data-scenario="summerHot">🔥 Calor lá fora</button>
+                    <button type="button" class="scenario-chip" data-scenario="winterSun">🌤️ Manhã de inverno com sol</button>
+                    <button type="button" class="scenario-chip" data-scenario="winterNight">🌙 Noite de inverno</button>
+                    <button type="button" class="scenario-chip" data-scenario="rain">🌧️ Começou a chover</button>
+                    <button type="button" class="scenario-chip" data-scenario="arrival">🚶 Chegada à noite</button>
+                    <button type="button" class="scenario-chip" data-scenario="rainSoon">☔ Vai chover</button>
+                    <button type="button" class="scenario-chip" data-scenario="heatSoon">🌡️ Vem calor</button>
+                    <button type="button" class="scenario-chip" data-scenario="careNoMotion">👵 Ninguém se mexe há horas</button>
+                    <button type="button" class="scenario-chip" data-scenario="coldHouse">🥶 Casa fria</button>
+                    <button type="button" class="scenario-chip" id="simHelpButton">🔴 Botão de ajuda da casa</button>
+                    <button type="button" class="scenario-chip" data-scenario="gasLeak">🔥 Fuga de gás</button>
+                    <button type="button" class="scenario-chip" data-scenario="emptyTank">💧 Depósito vazio</button>
+                    <button type="button" class="scenario-chip" data-scenario="gateOpen">🚗 Portão esquecido aberto</button>
+                </div>
+                <div class="simulator-grid">
+                    <div class="simulator-controls">
+                        <label class="sim-range">Temperatura interior <output id="simTempInValue">24 °C</output><input type="range" id="simTempIn" min="10" max="40" step="0.5" value="24"></label>
+                        <label class="sim-range">Temperatura exterior <output id="simTempOutValue">19 °C</output><input type="range" id="simTempOut" min="-5" max="45" step="0.5" value="19"></label>
+                        <label class="sim-range">Luminosidade <output id="simLuxValue">320 lx</output><input type="range" id="simLux" min="0" max="1500" step="10" value="320"></label>
+                        <label class="sim-range">Temperatura-alvo <output id="simTargetValue">25 °C</output><input type="range" id="simTarget" min="15" max="35" step="0.5" value="25"></label>
+                        <div class="sim-switches">
+                            <label class="sim-switch"><input type="checkbox" id="simRain"><span>Chuva</span></label>
+                            <label class="sim-switch"><input type="checkbox" id="simMotion"><span>Movimento</span></label>
+                            <label class="sim-switch"><input type="checkbox" id="simGas"><span>Gás</span></label>
+                        </div>
+                        <label class="sim-range">Água no depósito <output id="simWaterValue">72 %</output><input type="range" id="simWater" min="0" max="100" step="1" value="72"></label>
+                        <div class="sim-season" role="radiogroup" aria-label="Estação">
+                            <label><input type="radio" name="simSeason" value="summer" checked><span>Verão</span></label>
+                            <label><input type="radio" name="simSeason" value="winter"><span>Inverno</span></label>
+                            <label><input type="radio" name="simSeason" value="off"><span>Desligada</span></label>
+                        </div>
+                    </div>
+                    <div class="simulator-decision" aria-live="polite">
+                        <h4>O que a casa decidiu — e porquê</h4>
+                        <p class="sim-verdict" id="simVerdict">À espera de dados…</p>
+                        <ul class="sim-reasons" id="simReasons"></ul>
+                        <div class="sim-pause" id="simPause" hidden><span id="simPauseText">Gestão térmica em pausa.</span><button type="button" class="text-button" id="simResume">Retomar agora</button></div>
+                        <h4>Últimas decisões</h4>
+                        <ol class="sim-log" id="simLog"></ol>
+                        <h4>Ecrã da casa (LCD 16×2)</h4>
+                        <div class="house-lcd" role="img" aria-label="Ecrã LCD da casa"><span id="houseLcd1"></span><span id="houseLcd2"></span></div>
+                        <p class="house-lcd-help">O mesmo que o ecrã da maquete mostra. Quando a casa faz alguma coisa sozinha, aparece aqui durante 10 segundos.</p>
+                    </div>
+                </div>
+            </section>
+            <p class="live3d-disclaimer">Em ligação real, a janela e o estore confirmam a posição fechada pelo contacto magnético (reed); a posição aberta é a última ordem enviada. Luzes, ventoinha e torneira mostram a saída comandada pela ESP32, não uma confirmação da carga.</p>
         </section>
 
         <section class="home-summary" aria-label="Estado da casa">
@@ -273,253 +329,6 @@
         </section>
         </div>
 
-        <div class="page-view" id="live3dPage" data-page-view="live3d" aria-hidden="true">
-        <section class="section-block live3d-section">
-            <div class="section-heading">
-                <div><p class="eyebrow">MAQUETE ISOMÉTRICA E SIMULADOR</p><h2>Simulador</h2></div>
-                <span class="section-note live3d-connection" id="live3dConnection">A aguardar estado</span>
-            </div>
-            <p class="section-description">Seleciona uma divisão ou equipamento para consultar os estados recebidos e os controlos disponíveis. Arrasta para rodar e usa a roda ou os botões para ampliar.</p>
-            <div class="live3d-alert" id="live3dAlert" role="status" hidden></div>
-            <div class="live3d-meta">
-                <span>Última atualização: <strong id="live3dLastUpdate">Ainda sem atualização</strong></span>
-                <span id="live3dDataSource">A aguardar dados</span>
-            </div>
-            <div class="live3d-layout">
-                <div class="live3d-viewport" id="live3dViewport" aria-label="Modelo isométrico interativo da casa">
-                    <div class="live3d-stage" id="live3dStage">
-                        <svg class="live3d-model" viewBox="45 0 730 430" role="group" aria-label="Maquete isométrica interativa da casa">
-                            <defs>
-                                <radialGradient id="live3dLightGlow">
-                                    <stop offset="0" stop-color="#ffd873" stop-opacity=".92"/>
-                                    <stop offset=".48" stop-color="#ffe8a0" stop-opacity=".5"/>
-                                    <stop offset="1" stop-color="#ffe8a0" stop-opacity="0"/>
-                                </radialGradient>
-                                <linearGradient id="live3dFloorGradient" x1="0" y1="0" x2="0.8" y2="1">
-                                    <stop offset="0" stop-color="#f6f0e5"/>
-                                    <stop offset="1" stop-color="#e7ddca"/>
-                                </linearGradient>
-                                <linearGradient id="live3dWallGradient" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0" stop-color="#fffdf8"/>
-                                    <stop offset="1" stop-color="#e9e5d9"/>
-                                </linearGradient>
-                                <filter id="live3dShadow" x="-30%" y="-30%" width="160%" height="170%">
-                                    <feGaussianBlur stdDeviation="10"/>
-                                </filter>
-                            </defs>
-                            <g class="live3d-sky" aria-hidden="true">
-                                <g class="live3d-stars"><circle cx="90" cy="40" r="1.6"/><circle cx="160" cy="22" r="1.2"/><circle cx="230" cy="58" r="1.4"/><circle cx="560" cy="30" r="1.3"/><circle cx="640" cy="62" r="1.6"/><circle cx="720" cy="26" r="1.2"/><circle cx="690" cy="96" r="1"/><circle cx="130" cy="96" r="1"/></g>
-                                <g class="live3d-sun" transform="translate(132 62)"><circle r="22"/><path d="M0-34v-8M0 34v8M-34 0h-8M34 0h8M-24-24l-6-6M24 24l6 6M-24 24l-6 6M24-24l6-6"/></g>
-                                <path class="live3d-moon" d="M140 44a22 22 0 1 0 22 30 17 17 0 0 1-22-30Z"/>
-                                <g class="live3d-cloud" transform="translate(600 58)"><path d="M-40 10a16 16 0 0 1 8-30 22 22 0 0 1 40-6 18 18 0 0 1 30 14 14 14 0 0 1 0 28h-70a12 12 0 0 1-8-6Z"/></g>
-                            </g>
-                            <ellipse class="live3d-ground-shadow" cx="414" cy="370" rx="325" ry="54" filter="url(#live3dShadow)"/>
-                            <ellipse class="live3d-plant" cx="88" cy="231" rx="19" ry="8"/>
-                            <ellipse class="live3d-plant" cx="740" cy="211" rx="22" ry="9"/>
-                            <polygon class="live3d-back-wall live3d-back-wall-left" points="104,196 410,78 410,23 104,141"/>
-                            <polygon class="live3d-back-wall live3d-back-wall-right" points="410,78 718,196 718,141 410,23"/>
-                            <polygon class="live3d-floor" points="104,196 410,78 718,196 410,314"/>
-                            <polygon class="live3d-front-wall live3d-front-wall-left" points="104,196 410,314 410,350 104,232"/>
-                            <polygon class="live3d-front-wall live3d-front-wall-right" points="410,314 718,196 718,232 410,350"/>
-                            <path class="live3d-wall-trim" d="M104 196 410 314 718 196"/>
-                            <g class="live3d-room" data-live-room="living" role="button" tabindex="0" aria-label="Selecionar sala e hall">
-                                <polygon class="live3d-room-floor live3d-room-living-floor" points="132,196 300,131 468,195 300,261"/>
-                                <text x="180" y="173">SALA</text>
-                            </g>
-                            <g class="live3d-room" data-live-room="bedroom" role="button" tabindex="0" aria-label="Selecionar quartos e casa de banho">
-                                <polygon class="live3d-room-floor live3d-room-bedroom-floor" points="300,131 394,95 562,159 468,195"/>
-                                <text x="556" y="200">QUARTOS</text>
-                            </g>
-                            <g class="live3d-room" data-live-room="kitchen" role="button" tabindex="0" aria-label="Selecionar cozinha">
-                                <polygon class="live3d-room-floor live3d-room-kitchen-floor" points="300,261 468,195 636,259 468,325"/>
-                                <text x="522" y="318">COZINHA</text>
-                            </g>
-                            <g class="live3d-room" data-live-room="outside" role="button" tabindex="0" aria-label="Selecionar exterior">
-                                <polygon class="live3d-room-floor live3d-room-outside-floor" points="104,196 132,185 300,250 273,261"/>
-                                <text x="188" y="230">TERRAÇO</text>
-                            </g>
-                            <path class="live3d-partition live3d-partition-side" d="M300 131v130l13-5V126ZM468 195v130l13-5V190Z"/>
-                            <path class="live3d-partition live3d-partition-cross" d="M300 131l168 64 12-5-168-64Z"/>
-                            <g class="live3d-furniture" aria-hidden="true">
-                                <path class="live3d-rug" d="m190 204 91-36 96 37-91 37z"/>
-                                <path class="live3d-sofa-side" d="m205 177 54 21v26l-54-21z"/>
-                                <path class="live3d-sofa-front" d="m259 198 61-24v26l-61 24z"/>
-                                <path class="live3d-sofa-top" d="m205 177 61-24 54 21-61 24z"/>
-                                <path class="live3d-sofa-cushion" d="m215 177 20-8 18 7-20 8zm25 10 21-8 18 7-21 8z"/>
-                                <path class="live3d-table-side" d="m268 219 41-16v15l-41 16z"/>
-                                <path class="live3d-table-top" d="m251 212 42-16 17 7-42 16z"/>
-                                <path class="live3d-bed-side" d="m420 140 51 20v17l-51-20z"/>
-                                <path class="live3d-bed-front" d="m471 160 55-22v17l-55 22z"/>
-                                <path class="live3d-bed-top" d="m420 140 55-22 51 20-55 22z"/>
-                                <path class="live3d-pillow" d="m430 138 19-8 15 6-19 8zm25-10 18-7 15 6-18 7z"/>
-                                <path class="live3d-cabinet-side" d="m513 235 49 19v27l-49-19z"/>
-                                <path class="live3d-cabinet-front" d="m562 254 52-21v27l-52 21z"/>
-                                <path class="live3d-counter-top" d="m513 235 52-21 49 19-52 21z"/>
-                                <path class="live3d-counter-detail" d="m545 223 18-7 17 7-18 7z"/>
-                                <path class="live3d-plant-pot" d="m116 220 16 6-4 13-16-6z"/>
-                                <path class="live3d-plant-leaves" d="M120 221c-13-13-3-18 2-8 0-13 9-12 5 0 11-8 15-1 3 6Z"/>
-                            </g>
-                            <g class="live3d-device live3d-window" data-live-item="window1" role="button" tabindex="0" aria-label="Janela, estado desconhecido" transform="translate(116 215) skewY(21)">
-                                <rect class="live3d-window-frame" x="0" y="0" width="66" height="47" rx="4"/>
-                                <rect class="live3d-window-sill" x="-4" y="43" width="74" height="7" rx="2"/>
-                                <polygon class="live3d-window-panel" points="6,6 31,6 31,40 6,40"/>
-                                <polygon class="live3d-window-panel" points="35,6 60,6 60,40 35,40"/>
-                                <path class="live3d-window-crossbar" d="M33 5v36M5 23h57"/>
-                                <text class="live3d-device-label" x="33" y="66">JANELA</text>
-                            </g>
-                            <g class="live3d-device live3d-window" data-live-item="window2" role="button" tabindex="0" aria-label="Estore, estado desconhecido" transform="translate(634 214) skewY(-21)">
-                                <rect class="live3d-window-frame" x="0" y="0" width="65" height="46" rx="4"/>
-                                <rect class="live3d-window-sill" x="-4" y="42" width="73" height="7" rx="2"/>
-                                <polygon class="live3d-window-panel" points="6,6 30,6 30,39 6,39"/>
-                                <polygon class="live3d-window-panel" points="35,6 59,6 59,39 35,39"/>
-                                <path class="live3d-window-crossbar" d="M33 5v36M5 22h58"/>
-                                <g class="live3d-blind-slats"><rect x="4" y="4" width="57" height="36" rx="2"/><path d="M5 10h55M5 16h55M5 22h55M5 28h55M5 34h55"/></g>
-                                <text class="live3d-device-label" x="32" y="65">ESTORE</text>
-                            </g>
-                            <g class="live3d-device live3d-light" data-live-item="light1" role="button" tabindex="0" aria-label="Sala, estado desconhecido" transform="translate(296 160)">
-                                <circle class="live3d-glow" r="75" fill="url(#live3dLightGlow)"/>
-                                <path class="live3d-pendant" d="M0-12v13"/>
-                                <path class="live3d-lamp" d="M-13 3a14 14 0 1 1 26 0l-4 5h-18z"/>
-                                <path class="live3d-lamp-base" d="M-8 10h16m-13 4h10"/>
-                                <text class="live3d-device-label" x="0" y="32">L1</text>
-                            </g>
-                            <g class="live3d-device live3d-light" data-live-item="light2" role="button" tabindex="0" aria-label="Cozinha, estado desconhecido" transform="translate(522 228)">
-                                <circle class="live3d-glow" r="55" fill="url(#live3dLightGlow)"/>
-                                <path class="live3d-pendant" d="M0-10v11"/>
-                                <path class="live3d-lamp" d="M-11 2a12 12 0 1 1 22 0l-3 5h-16z"/>
-                                <path class="live3d-lamp-base" d="M-7 9h14m-11 4h8"/>
-                                <text class="live3d-device-label" x="0" y="29">L2</text>
-                            </g>
-                            <g class="live3d-device live3d-light" data-live-item="light3" role="button" tabindex="0" aria-label="Quarto 1, estado desconhecido" transform="translate(430 128)">
-                                <circle class="live3d-glow" r="55" fill="url(#live3dLightGlow)"/>
-                                <path class="live3d-pendant" d="M0-10v11"/>
-                                <path class="live3d-lamp" d="M-11 2a12 12 0 1 1 22 0l-3 5h-16z"/>
-                                <path class="live3d-lamp-base" d="M-7 9h14m-11 4h8"/>
-                                <text class="live3d-device-label" x="0" y="29">L3</text>
-                            </g>
-                            <g class="live3d-device live3d-light" data-live-item="light4" role="button" tabindex="0" aria-label="Quarto 2, estado desconhecido" transform="translate(500 140)">
-                                <circle class="live3d-glow" r="55" fill="url(#live3dLightGlow)"/>
-                                <path class="live3d-pendant" d="M0-10v11"/>
-                                <path class="live3d-lamp" d="M-11 2a12 12 0 1 1 22 0l-3 5h-16z"/>
-                                <path class="live3d-lamp-base" d="M-7 9h14m-11 4h8"/>
-                                <text class="live3d-device-label" x="0" y="29">L4</text>
-                            </g>
-                            <g class="live3d-device live3d-light" data-live-item="light5" role="button" tabindex="0" aria-label="Casa de banho, estado desconhecido" transform="translate(372 120)">
-                                <circle class="live3d-glow" r="55" fill="url(#live3dLightGlow)"/>
-                                <path class="live3d-pendant" d="M0-10v11"/>
-                                <path class="live3d-lamp" d="M-11 2a12 12 0 1 1 22 0l-3 5h-16z"/>
-                                <path class="live3d-lamp-base" d="M-7 9h14m-11 4h8"/>
-                                <text class="live3d-device-label" x="0" y="29">L5</text>
-                            </g>
-                            <g class="live3d-device live3d-light" data-live-item="light6" role="button" tabindex="0" aria-label="Hall/Garagem, estado desconhecido" transform="translate(258 212)">
-                                <circle class="live3d-glow" r="55" fill="url(#live3dLightGlow)"/>
-                                <path class="live3d-pendant" d="M0-10v11"/>
-                                <path class="live3d-lamp" d="M-11 2a12 12 0 1 1 22 0l-3 5h-16z"/>
-                                <path class="live3d-lamp-base" d="M-7 9h14m-11 4h8"/>
-                                <text class="live3d-device-label" x="0" y="29">L6</text>
-                            </g>
-                            <g class="live3d-device live3d-fan" data-live-item="fan" role="button" tabindex="0" aria-label="Ventoinha, estado desconhecido" transform="translate(350 226)">
-                                <circle class="live3d-fan-ceiling" r="43"/>
-                                <circle class="live3d-fan-hub" r="8"/>
-                                <g class="live3d-fan-rotor">
-                                    <path d="M0-7c-20-35-7-42 2-40 13 3 8 28 5 40ZM7 0c35-20 42-7 40 2-3 13-28 8-40 5ZM0 7c20 35 7 42-2 40-13-3-8-28-5-40ZM-7 0c-35 20-42 7-40-2 3-13 28-8 40-5Z"/>
-                                </g>
-                                <text class="live3d-device-label" x="0" y="59">VENTOINHA</text>
-                            </g>
-                            <g class="live3d-device live3d-faucet" data-live-item="faucet" role="button" tabindex="0" aria-label="Torneira, estado desconhecido" transform="translate(568 255)">
-                                <path d="M-18 0h36v8h-36zM-11-15h8V0h-8zM-3-15h21v7H-3z"/>
-                                <path class="live3d-faucet-drop" d="M0 13c-5 7-5 10 0 11 5-1 5-4 0-11z"/>
-                                <text class="live3d-device-label" x="0" y="39">TORNEIRA</text>
-                            </g>
-                            <g class="live3d-device live3d-gate" data-live-item="gate" role="button" tabindex="0" aria-label="Portão, estado desconhecido" transform="translate(255 297) skewY(21)">
-                                <rect class="live3d-gate-rail" x="-4" y="27" width="108" height="4" rx="2"/>
-                                <g class="live3d-gate-leaf"><rect x="2" y="1" width="92" height="25" rx="2"/><path d="M13 2v23M25 2v23M37 2v23M49 2v23M61 2v23M73 2v23M85 2v23"/></g>
-                                <rect class="live3d-gate-post" x="-8" y="-6" width="8" height="37" rx="2"/>
-                                <rect class="live3d-gate-post" x="96" y="-6" width="8" height="37" rx="2"/>
-                                <text class="live3d-device-label" x="48" y="48">PORTÃO</text>
-                            </g>
-                            <g class="live3d-gas" transform="translate(470 262)" aria-hidden="true"><circle r="24"/><text x="0" y="5">GÁS</text></g>
-                            <g class="live3d-rain" aria-hidden="true"><path d="M70 10l-7 18"/><path d="M120 -20l-7 18"/><path d="M170 30l-7 18"/><path d="M220 -5l-7 18"/><path d="M270 25l-7 18"/><path d="M320 -25l-7 18"/><path d="M370 15l-7 18"/><path d="M420 -10l-7 18"/><path d="M470 28l-7 18"/><path d="M520 -18l-7 18"/><path d="M570 12l-7 18"/><path d="M620 -8l-7 18"/><path d="M670 22l-7 18"/><path d="M720 -15l-7 18"/><path d="M760 18l-7 18"/><path d="M95 60l-7 18"/><path d="M195 80l-7 18"/><path d="M295 55l-7 18"/><path d="M395 75l-7 18"/><path d="M495 50l-7 18"/><path d="M595 70l-7 18"/><path d="M695 58l-7 18"/></g>
-                            <g class="live3d-temp-tag live3d-temp-in" transform="translate(410 46)" aria-hidden="true"><rect x="-44" y="-17" width="88" height="30" rx="15"/><text id="live3dTempIn" x="0" y="4">-- °C</text></g>
-                            <g class="live3d-temp-tag live3d-temp-out" transform="translate(70 168)" aria-hidden="true"><rect x="-50" y="-17" width="100" height="30" rx="15"/><text id="live3dTempOut" x="0" y="4">Ext. --</text></g>
-                        </svg>
-                    </div>
-                    <div class="live3d-zoom" aria-label="Controlos de ampliação">
-                        <button id="live3dZoomIn" type="button" aria-label="Ampliar">+</button>
-                        <button id="live3dZoomOut" type="button" aria-label="Reduzir">−</button>
-                        <button id="live3dResetView" type="button" aria-label="Repor vista">↺</button>
-                    </div>
-                    <span class="live3d-hint">Arrasta para rodar · roda para zoom</span>
-                </div>
-                <aside class="live3d-panel" aria-live="polite" aria-labelledby="live3dDetailTitle">
-                    <p class="eyebrow">SELEÇÃO</p>
-                    <h3 id="live3dDetailTitle">Sala</h3>
-                    <p class="live3d-item-status" id="live3dItemStatus">À espera de dados</p>
-                    <p class="live3d-command" id="live3dLastCommand">Último comando: nenhum nesta sessão</p>
-                    <div class="live3d-panel-divider"></div>
-                    <h4>Sensores relevantes</h4>
-                    <ul id="live3dSensors" class="live3d-sensors"></ul>
-                    <h4>Equipamentos</h4>
-                    <div id="live3dControls" class="live3d-controls"></div>
-                </aside>
-            </div>
-            <section class="simulator" id="simulatorSection" aria-labelledby="simulatorTitle">
-                <div class="simulator-head">
-                    <div><p class="eyebrow">MODO DEMONSTRAÇÃO</p><h3 id="simulatorTitle">Simulador de ambiente</h3>
-                    <p class="section-description">Muda o tempo e a temperatura e vê a casa decidir sozinha, com as mesmas regras do firmware da ESP32.</p></div>
-                    <span class="simulator-badge" id="simulatorBadge">Ativo</span>
-                </div>
-                <div class="scenario-chips" role="group" aria-label="Cenários prontos">
-                    <button type="button" class="scenario-chip" data-scenario="summerCool">☀️ Tarde quente, fora fresco</button>
-                    <button type="button" class="scenario-chip" data-scenario="summerHot">🔥 Calor lá fora</button>
-                    <button type="button" class="scenario-chip" data-scenario="winterSun">🌤️ Manhã de inverno com sol</button>
-                    <button type="button" class="scenario-chip" data-scenario="winterNight">🌙 Noite de inverno</button>
-                    <button type="button" class="scenario-chip" data-scenario="rain">🌧️ Começou a chover</button>
-                    <button type="button" class="scenario-chip" data-scenario="arrival">🚶 Chegada à noite</button>
-                    <button type="button" class="scenario-chip" data-scenario="rainSoon">☔ Vai chover</button>
-                    <button type="button" class="scenario-chip" data-scenario="heatSoon">🌡️ Vem calor</button>
-                    <button type="button" class="scenario-chip" data-scenario="careNoMotion">👵 Ninguém se mexe há horas</button>
-                    <button type="button" class="scenario-chip" data-scenario="coldHouse">🥶 Casa fria</button>
-                    <button type="button" class="scenario-chip" id="simHelpButton">🔴 Botão de ajuda da casa</button>
-                    <button type="button" class="scenario-chip" data-scenario="gasLeak">🔥 Fuga de gás</button>
-                    <button type="button" class="scenario-chip" data-scenario="emptyTank">💧 Depósito vazio</button>
-                    <button type="button" class="scenario-chip" data-scenario="gateOpen">🚗 Portão esquecido aberto</button>
-                </div>
-                <div class="simulator-grid">
-                    <div class="simulator-controls">
-                        <label class="sim-range">Temperatura interior <output id="simTempInValue">24 °C</output><input type="range" id="simTempIn" min="10" max="40" step="0.5" value="24"></label>
-                        <label class="sim-range">Temperatura exterior <output id="simTempOutValue">19 °C</output><input type="range" id="simTempOut" min="-5" max="45" step="0.5" value="19"></label>
-                        <label class="sim-range">Luminosidade <output id="simLuxValue">320 lx</output><input type="range" id="simLux" min="0" max="1500" step="10" value="320"></label>
-                        <label class="sim-range">Temperatura-alvo <output id="simTargetValue">25 °C</output><input type="range" id="simTarget" min="15" max="35" step="0.5" value="25"></label>
-                        <div class="sim-switches">
-                            <label class="sim-switch"><input type="checkbox" id="simRain"><span>Chuva</span></label>
-                            <label class="sim-switch"><input type="checkbox" id="simMotion"><span>Movimento</span></label>
-                            <label class="sim-switch"><input type="checkbox" id="simGas"><span>Gás</span></label>
-                        </div>
-                        <label class="sim-range">Água no depósito <output id="simWaterValue">72 %</output><input type="range" id="simWater" min="0" max="100" step="1" value="72"></label>
-                        <div class="sim-season" role="radiogroup" aria-label="Estação">
-                            <label><input type="radio" name="simSeason" value="summer" checked><span>Verão</span></label>
-                            <label><input type="radio" name="simSeason" value="winter"><span>Inverno</span></label>
-                            <label><input type="radio" name="simSeason" value="off"><span>Desligada</span></label>
-                        </div>
-                    </div>
-                    <div class="simulator-decision" aria-live="polite">
-                        <h4>O que a casa decidiu — e porquê</h4>
-                        <p class="sim-verdict" id="simVerdict">À espera de dados…</p>
-                        <ul class="sim-reasons" id="simReasons"></ul>
-                        <div class="sim-pause" id="simPause" hidden><span id="simPauseText">Gestão térmica em pausa.</span><button type="button" class="text-button" id="simResume">Retomar agora</button></div>
-                        <h4>Últimas decisões</h4>
-                        <ol class="sim-log" id="simLog"></ol>
-                        <h4>Ecrã da casa (LCD 16×2)</h4>
-                        <div class="house-lcd" role="img" aria-label="Ecrã LCD da casa"><span id="houseLcd1"></span><span id="houseLcd2"></span></div>
-                        <p class="house-lcd-help">O mesmo que o ecrã da maquete mostra. Quando a casa faz alguma coisa sozinha, aparece aqui durante 10 segundos.</p>
-                    </div>
-                </div>
-            </section>
-            <p class="live3d-disclaimer">Em ligação real, a janela e o estore confirmam a posição fechada pelo contacto magnético (reed); a posição aberta é a última ordem enviada. Luzes, ventoinha e torneira mostram a saída comandada pela ESP32, não uma confirmação da carga.</p>
-        </section>
-        </div>
-
         <div class="page-view" id="energyPage" data-page-view="energy" aria-hidden="true">
         <section class="section-block" id="energySection">
             <div class="section-heading">
@@ -535,7 +344,7 @@
             </div>
             <article class="energy-saving" id="energySaving" aria-live="polite">
                 <div><span class="energy-label">Poupança estimada · últimos 7 dias</span><strong id="energySavingWeek">--</strong><span class="energy-detail" id="energySavingKwh">--</span></div>
-                <div><span class="energy-label">Num mês, a este ritmo</span><strong id="energySavingMonth">--</strong><span class="energy-detail" id="energySavingPlan">--</span></div>
+                <div><span class="energy-label">Num mês, a este ritmo</span><strong id="energySavingMonth">--</strong><span class="energy-detail" id="energySavingYear">--</span></div>
             </article>
             <p class="energy-tip" id="energyTip">A calcular…</p>
             <div class="energy-grid">
@@ -551,7 +360,7 @@
             <details class="energy-how">
                 <summary>Como é calculado</summary>
                 <p>Potências usadas: cada luz LED 8 W · ventoinha 45 W · motor da janela ou do estore 60 W durante 15 s por movimento · bomba da torneira 30 W · sistema Ninho (ESP32 e sensores) 1 W sempre ligado. Água: 6 litros por minuto com a torneira aberta. O preço da eletricidade muda-se em Definições.</p>
-                <p><strong>Poupança estimada:</strong> a maquete não tem ar condicionado nem aquecedor, por isso a poupança é uma estimativa com estes pressupostos. No verão, enquanto a casa se arrefece sozinha (janela aberta com fora mais fresco, ou estore em baixo com sol forte), com a ventoinha desligada e a casa acima da temperatura-alvo menos 1 °C, conta-se metade do tempo de um ar condicionado de 1000 W que não foi preciso ligar (500 W). No inverno, enquanto o estore está aberto ao sol (mais de 400 lx) com a casa abaixo da temperatura-alvo, conta-se um quarto do tempo de um aquecedor de 1000 W (250 W). O mês é a média dos últimos 7 dias × 30. A comparação é com o plano Conforto (5,99 €/mês).</p>
+                <p><strong>Poupança estimada:</strong> a maquete não tem ar condicionado nem aquecedor, por isso a poupança é uma estimativa com estes pressupostos. No verão, enquanto a casa se arrefece sozinha (janela aberta com fora mais fresco, ou estore em baixo com sol forte), com a ventoinha desligada e a casa acima da temperatura-alvo menos 1 °C, conta-se metade do tempo de um ar condicionado de 1000 W que não foi preciso ligar (500 W). No inverno, enquanto o estore está aberto ao sol (mais de 400 lx) com a casa abaixo da temperatura-alvo, conta-se um quarto do tempo de um aquecedor de 1000 W (250 W). O mês é a média dos últimos 7 dias × 30 e o ano é o mês × 12.</p>
             </details>
         </section>
         </div>
@@ -1019,83 +828,6 @@
         </section>
     </section>
 
-    <section class="page-view plans-page" id="plansPage" data-page-view="plans" aria-hidden="true">
-        <section class="plans-hero">
-            <p class="eyebrow">NINHO PARA A SUA CASA</p>
-            <h2>Escolha o plano que serve a sua casa</h2>
-            <p>Compra-se o kit Ninho uma vez e paga-se um plano por mês. A segurança está em todos os planos: avisar de uma fuga de gás não deve depender do que se paga.</p>
-            <div class="plans-period" role="radiogroup" aria-label="Forma de pagamento">
-                <button type="button" class="plans-period-btn active" data-period="month" role="radio" aria-checked="true">Por mês</button>
-                <button type="button" class="plans-period-btn" data-period="year" role="radio" aria-checked="false">Por ano <span>2 meses grátis</span></button>
-            </div>
-        </section>
-        <div class="plans-grid">
-            <article class="plan-card" data-plan="essencial">
-                <p class="plan-name">Essencial</p>
-                <p class="plan-for">Controlar e proteger a casa</p>
-                <p class="plan-price"><strong data-month="2,99 €" data-year="29,90 €">2,99 €</strong><span data-month="/mês" data-year="/ano">/mês</span></p>
-                <ul class="plan-list">
-                    <li>Site no computador e no telemóvel</li>
-                    <li>Luzes, janela, estore, portão, ventoinha e torneira</li>
-                    <li>Modos da casa e horários</li>
-                    <li><b>Segurança completa:</b> chuva, gás e depósito</li>
-                    <li>Pedir ajuda: botão na casa e 🆘 no site</li>
-                    <li>Ecrã à entrada que explica o que a casa fez</li>
-                </ul>
-                <button type="button" class="plan-button" data-choose-plan="Essencial">Escolher Essencial</button>
-            </article>
-            <article class="plan-card featured" data-plan="conforto">
-                <p class="plan-badge">Recomendado</p>
-                <p class="plan-name">Conforto</p>
-                <p class="plan-for">A casa decide sozinha</p>
-                <p class="plan-price"><strong data-month="5,99 €" data-year="59,90 €">5,99 €</strong><span data-month="/mês" data-year="/ano">/mês</span></p>
-                <ul class="plan-list">
-                    <li><b>Tudo do Essencial</b></li>
-                    <li>Gestão térmica de verão e de inverno</li>
-                    <li>Previsão do tempo e automatizações</li>
-                    <li>Falar com a casa pelo Telegram e pela Siri</li>
-                    <li>Energia gasta e poupança estimada, estatísticas e simulador</li>
-                </ul>
-                <button type="button" class="plan-button" data-choose-plan="Conforto">Escolher Conforto</button>
-            </article>
-            <article class="plan-card" data-plan="total">
-                <p class="plan-name">Total</p>
-                <p class="plan-for">Tudo, e cuidar de quem vive sozinho</p>
-                <p class="plan-price"><strong data-month="9,99 €" data-year="99,90 €">9,99 €</strong><span data-month="/mês" data-year="/ano">/mês</span></p>
-                <ul class="plan-list">
-                    <li><b>Tudo do Conforto</b></li>
-                    <li>Modo Cuidar: avisa se ninguém se mexer</li>
-                    <li>Avisos de frio, calor e humidade</li>
-                    <li>Lembretes diários (medicamentos, água…)</li>
-                    <li>Resumo do dia às 20h para a família</li>
-                    <li>Avisos para até 5 familiares e apoio por telefone</li>
-                </ul>
-                <button type="button" class="plan-button" data-choose-plan="Total">Escolher Total</button>
-            </article>
-        </div>
-        <section class="plans-kit">
-            <div><p class="eyebrow">COMPRA ÚNICA</p><h3>Kit Ninho</h3><p>Central com a ESP32, sensores de temperatura, movimento, chuva, gás e água, besouro, botão de ajuda e ecrã, instalada em casa por um técnico. Motores para janelas, estores e portões à parte, conforme a casa.</p></div>
-            <p class="plans-kit-price"><strong>149 €</strong><span>+ instalação 49 €</span></p>
-        </section>
-        <section class="section-block">
-            <div class="section-heading"><div><p class="eyebrow">COMPARAR</p><h2>O que tem cada plano</h2></div></div>
-            <div class="plans-table-wrap">
-                <table class="plans-table">
-                    <thead><tr><th scope="col">Função</th><th scope="col">Essencial</th><th scope="col">Conforto</th><th scope="col">Total</th></tr></thead>
-                    <tbody><tr><th scope="row">Site no computador e no telemóvel</th><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Comandar luzes, janela, estore, portão, ventoinha e torneira</th><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Modos Automático, ECO, Noite e Ausente</th><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Segurança: chuva, gás, depósito sem água e portão que fecha sozinho</th><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Pedir ajuda: botão na casa e 🆘 no site</th><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Ecrã à entrada que explica o que a casa fez</th><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Avisos de segurança no telemóvel</th><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Horários e histórico</th><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Automatizações (regras "se… então…")</th><td class="n" aria-label="não incluído">—</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Gestão térmica de verão e de inverno</th><td class="n" aria-label="não incluído">—</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Previsão do tempo (fecha a janela antes de chover)</th><td class="n" aria-label="não incluído">—</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Falar com a casa: Telegram e Siri</th><td class="n" aria-label="não incluído">—</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Energia gasta e estatísticas</th><td class="n" aria-label="não incluído">—</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Poupança estimada da gestão térmica</th><td class="n" aria-label="não incluído">—</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Casa em 3D e simulador</th><td class="n" aria-label="não incluído">—</td><td class="y" aria-label="incluído">✓</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Modo Cuidar: sem movimento, frio, calor e humidade</th><td class="n" aria-label="não incluído">—</td><td class="n" aria-label="não incluído">—</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Lembretes diários (por exemplo, medicamentos)</th><td class="n" aria-label="não incluído">—</td><td class="n" aria-label="não incluído">—</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Resumo do dia às 20h para a família</th><td class="n" aria-label="não incluído">—</td><td class="n" aria-label="não incluído">—</td><td class="y" aria-label="incluído">✓</td></tr><tr><th scope="row">Pessoas que recebem os avisos</th><td>1</td><td>2</td><td>até 5</td></tr><tr><th scope="row">Apoio</th><td>Email</td><td>Email</td><td>Telefone, com prioridade</td></tr></tbody>
-                </table>
-            </div>
-        </section>
-        <section class="section-block plans-faq">
-            <div class="section-heading"><div><p class="eyebrow">PERGUNTAS</p><h2>Perguntas frequentes</h2></div></div>
-            <details><summary>Se deixar de pagar, a casa deixa de funcionar?</summary><p>Não. A casa passa para o plano Essencial, sem custo, durante 3 meses, e a segurança (chuva, gás, depósito) e o botão de ajuda continuam sempre a funcionar, porque correm dentro da própria casa.</p></details>
-            <details><summary>Posso mudar de plano?</summary><p>Sim, a qualquer momento. A mudança vale a partir do mês seguinte e não há fidelização.</p></details>
-            <details><summary>Os meus dados saem de casa?</summary><p>Não. As leituras ficam na casa; só saem os avisos que enviar para a família. Antes de vender, o tratamento de dados tem de ser revisto à luz do RGPD.</p></details>
-            <details><summary>O Modo Cuidar substitui a teleassistência?</summary><p>Não. Ajuda a família a saber se está tudo bem, mas numa emergência deve ligar-se o 112.</p></details>
-        </section>
-        <p class="plans-note">Página de demonstração para a PAP: os preços são uma proposta e nenhum pagamento é feito.</p>
-    </section>
-
     <section class="page-view about-page" id="aboutPage" data-page-view="about" aria-hidden="true">
         <section class="about-hero">
             <p class="eyebrow">PROVA DE APTIDÃO PROFISSIONAL · 2026/2027</p>
@@ -1156,15 +888,14 @@
     </div>
     </main>
     <script src="app.js"></script>
-    <script src="interativo.js?v=31"></script>
-    <script src="previsao.js?v=31"></script>
-    <script src="energia.js?v=31"></script>
-    <script src="comandos.js?v=31"></script>
-    <script src="cuidar.js?v=31"></script>
-    <script src="casa.js?v=31"></script>
-    <script src="ecra.js?v=31"></script>
-    <script src="planos.js?v=31"></script>
-    <script src="aovivo.js?v=31"></script>
-    <script src="casa3d.js?v=31"></script>
+    <script src="interativo.js?v=32"></script>
+    <script src="previsao.js?v=32"></script>
+    <script src="energia.js?v=32"></script>
+    <script src="comandos.js?v=32"></script>
+    <script src="cuidar.js?v=32"></script>
+    <script src="casa.js?v=32"></script>
+    <script src="ecra.js?v=32"></script>
+    <script src="aovivo.js?v=32"></script>
+    <script src="casa3d.js?v=32"></script>
 </body>
 </html>

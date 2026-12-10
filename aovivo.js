@@ -93,8 +93,8 @@ async function sendLiveNow() {
 /* ---------- receber ---------- */
 
 // Só aceita mensagens com o formato exato que o Ninho envia
-const LIVE_PAGES = ["home", "plant", "live3d", "equipment", "automations", "schedules", "energy",
-    "statistics", "alerts", "history", "diagnostics", "settings", "plans", "about"];
+const LIVE_PAGES = ["home", "plant", "equipment", "automations", "schedules", "energy",
+    "statistics", "alerts", "history", "diagnostics", "settings", "about"];
 const LIVE_RANGES = { temperatureC: [-30, 60], temperatureOutC: [-30, 60], humidityPercent: [0, 100],
     luminosityLux: [0, 100000], targetTemp: [10, 35], faucetRemainingSeconds: [0, 3600] };
 const isLiveNumber = (value, [low, high]) => typeof value === "number" && Number.isFinite(value) && value >= low && value <= high;

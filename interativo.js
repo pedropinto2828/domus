@@ -556,6 +556,7 @@ function renderHomeHero(state) {
 
 function render3DEnvironment(state) {
     const viewport = $("live3dViewport");
+    if (!viewport) return;   // a maquete isométrica foi retirada a 10/12/2026
     const lux = state ? state.luminosityLux : null;
     const phase = !isFiniteNumber(lux) ? "day" : lux < 50 ? "night" : lux < 400 ? "dusk" : "day";
     ["day", "dusk", "night"].forEach((name) => viewport.classList.toggle(`env-${name}`, phase === name));
@@ -567,9 +568,9 @@ function render3DEnvironment(state) {
 /* ---------- pesquisa rápida (Ctrl+K) ---------- */
 
 const PAGE_LABELS = {
-    home: "Início", plant: "Mapa da casa", live3d: "Simulador", equipment: "Equipamentos",
+    home: "Início", plant: "Mapa da casa", live3d: "Simular tempo e alarmes", equipment: "Equipamentos",
     automations: "Automatizações", schedules: "Horários", energy: "Energia", statistics: "Estatísticas",
-    alerts: "Alertas", history: "Histórico", diagnostics: "Diagnóstico", settings: "Definições", plans: "Planos e preços", about: "Sobre o projeto"
+    alerts: "Alertas", history: "Histórico", diagnostics: "Diagnóstico", settings: "Definições", about: "Sobre o projeto"
 };
 let commandItems = [];
 let commandIndex = 0;

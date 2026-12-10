@@ -640,6 +640,7 @@ function live3DSelectionName() {
 }
 
 function renderLive3D() {
+    if (!$("live3dViewport")) return;   // a maquete isométrica foi retirada a 10/12/2026
     const state = currentState;
     const isConnected = connectionMode === "esp32" && state && state.connected === true;
     const isDemo = connectionMode === "demo";
@@ -815,6 +816,7 @@ function selectLive3DItem(type, id) {
 }
 
 function updateLive3DTransform() {
+    if (!$("live3dStage")) return;
     $("live3dStage").style.transform =
         `perspective(1100px) rotateX(${live3DRotation.x}deg) ` +
         `rotateY(${live3DRotation.y}deg) rotateZ(${live3DRotation.z}deg) ` +
@@ -3486,10 +3488,16 @@ const PAGE_GROUPS = [
     { nav: "automations", tabs: [["automations", "Automatizações"], ["schedules", "Horários"]] },
     { nav: "energy", tabs: [["energy", "Energia"], ["statistics", "Estatísticas"]] },
     { nav: "history", tabs: [["history", "Histórico"], ["alerts", "Alertas"]] },
-    { nav: "settings", tabs: [["settings", "Definições"], ["diagnostics", "Diagnóstico"], ["plans", "Planos"], ["about", "Sobre o projeto"]] }
+    { nav: "settings", tabs: [["settings", "Definições"], ["diagnostics", "Diagnóstico"], ["about", "Sobre o projeto"]] }
 ];
 // Páginas que passaram a ser uma secção de outra
-const PAGE_ALIASES = { plant: { page: "home", section: "floorPlanSection" } };
+// Desde 10/12/2026 o Simulador é uma secção do Início (a casa em 3D ficou no Início)
+// e a página Planos foi retirada; os endereços antigos continuam a funcionar.
+const PAGE_ALIASES = {
+    plant: { page: "home", section: "floorPlanSection" },
+    live3d: { page: "home", section: "simulatorHome" },
+    plans: { page: "settings" }
+};
 
 function pageGroupOf(pageName) {
     return PAGE_GROUPS.find((group) => group.tabs.some(([page]) => page === pageName));
@@ -3571,6 +3579,7 @@ function bindEvents() {
     document.querySelectorAll(".nav-item[data-page]").forEach((button) => {
         button.addEventListener("click", () => navigateToPage(button.dataset.page));
     });
+    if ($("live3dViewport")) {   // só se existir a maquete isométrica (retirada a 10/12/2026)
     $("live3dViewport").addEventListener("click", (event) => {
         if (live3DDragged) {
             live3DDragged = false;
@@ -3635,6 +3644,7 @@ function bindEvents() {
         const value = button.dataset.live3dValue === "true";
         void withBusyButton(button, "A enviar…", () => controlDevice(device, value));
     });
+    }
     document.querySelectorAll("[data-page-link]").forEach((link) => {
         link.addEventListener("click", (event) => {
             event.preventDefault();

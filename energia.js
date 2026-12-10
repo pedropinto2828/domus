@@ -20,7 +20,6 @@ const decimalText = (value, decimals) => Number(value).toLocaleString("pt-PT", {
 // Poupança estimada (como energySavingW() no energia.h do firmware; pressupostos em "Como é calculado")
 const SAVING_SUMMER_W = 500;   // metade do tempo de um ar condicionado de 1000 W
 const SAVING_WINTER_W = 250;   // um quarto do tempo de um aquecedor de 1000 W
-const PLAN_CONFORTO_EUR = 5.99;
 
 function energySavingW(state, target) {
     const tempIn = Number(state.temperatureC);
@@ -205,7 +204,7 @@ function renderEnergy() {
         week.push({ date, key, wh: found ? dayTotalWh(found) : 0, today: back === 0 });
     }
     const weekWh = week.reduce((sum, day) => sum + day.wh, 0);
-    // Poupança estimada: últimos 7 dias e, a este ritmo, num mês; comparada com o plano Conforto
+    // Poupança estimada: últimos 7 dias e, a este ritmo, num mês e num ano
     const savedWeekWh = week.reduce((sum, day) => {
         const found = days.find((item) => item.date === day.key);
         return sum + (found ? Number(found.savedWh) || 0 : 0);
@@ -215,9 +214,7 @@ function renderEnergy() {
     $("energySavingWeek").textContent = formatEuro(savedWeekEur);
     $("energySavingKwh").textContent = `${decimalText(savedWeekWh / 1000, 2)} kWh que a casa evitou gastar`;
     $("energySavingMonth").textContent = `≈ ${formatEuro(savedMonthEur)}`;
-    $("energySavingPlan").textContent = savedMonthEur >= PLAN_CONFORTO_EUR
-        ? `paga o plano Conforto (${decimalText(PLAN_CONFORTO_EUR, 2)} €/mês)`
-        : `${Math.round(savedMonthEur / PLAN_CONFORTO_EUR * 100)} % do plano Conforto (${decimalText(PLAN_CONFORTO_EUR, 2)} €/mês)`;
+    $("energySavingYear").textContent = `≈ ${formatEuro(savedMonthEur * 12)} num ano`;
     $("energyWeekKwh").textContent = `${decimalText(weekWh / 1000, 3)} kWh`;
     $("energyWeekCost").textContent = formatEuro(weekWh / 1000 * price);
 

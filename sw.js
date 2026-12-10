@@ -1,7 +1,7 @@
 /* Ninho — service worker: abre o site mesmo sem ligação (rede primeiro, cópia local como alternativa).
    Os pedidos à API da ESP32 nunca são guardados em cache. */
-const CACHE = "ninho-v32";
-const V = "?v=32";   // igual ao ?v= do index.html
+const CACHE = "ninho-v33";
+const V = "?v=33";   // igual ao ?v= do index.html
 const SHELL = ["./", "index.html", "style.css", "interativo.css", "app.js", "interativo.js" + V, "previsao.js" + V, "energia.js" + V, "comandos.js" + V, "cuidar.js" + V, "casa.js" + V, "ecra.js" + V, "aovivo.js" + V, "casa3d.js" + V, "casa3d.css" + V, "ninho.css" + V, "icon.svg", "manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {

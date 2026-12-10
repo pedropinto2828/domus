@@ -144,5 +144,6 @@ html[data-theme="dark"] .portal-nav .nav-item.active { color: #fff; }
 .simulator-home .simulator-head h2 { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: -.02em; }
 .simulator-home .scenario-chip { border-radius: 999px; background: rgba(255, 255, 255, .7); border: 1px solid var(--glass-border); }
 .simulator-home .scenario-chip:hover { background: #fff; border-color: var(--brand); }
+.simulator-home .scenario-chip.active { background: var(--brand); border-color: var(--brand); color: #fff; }
 .simulator-home .simulator-controls, .simulator-home .simulator-decision { border-radius: 20px; background: rgba(255, 255, 255, .55); padding: 16px; }
 .simulator-home .live3d-disclaimer { margin-top: 14px; font-size: .78rem; color: var(--muted); }
